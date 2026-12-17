@@ -1,0 +1,8 @@
+# Whitelist: track only the items below
+/*
+!/.gitignore
+!/1 SP/
+!/2 SA and SD/
+!/3 系統分析與設計/
+!/軟工會議紀錄/
+!/report.md
