@@ -1,0 +1,725 @@
+<mxfile host="Electron" agent="OpenAI" pages="9">
+  <diagram id="restaurant-usecase-01" name="01 員工、出勤與薪資管理">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="718" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-01" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" vertex="1" parent="1" value="01 員工、出勤與薪資管理">
+          <mxGeometry x="72" y="25" width="1480" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-01" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" vertex="1" parent="1" value="餐廳管理資訊系統 / 01 員工、出勤與薪資管理">
+          <mxGeometry x="235" y="114" width="1150" height="505" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-UC01" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC01  查詢員工資料">
+          <mxGeometry x="295" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-UC02" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC02  編輯員工資料">
+          <mxGeometry x="295" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-UC03" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC03  查詢員工出勤紀錄">
+          <mxGeometry x="295" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-UC04" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC04  審核員工出勤紀錄">
+          <mxGeometry x="295" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-E01" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E01  上下班打卡">
+          <mxGeometry x="845" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-E02" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E02  查詢個人出勤紀錄">
+          <mxGeometry x="845" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-E03" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E03  申請出勤紀錄補登">
+          <mxGeometry x="845" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-01-E04" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E04  查詢個人薪資明細">
+          <mxGeometry x="845" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-01-店長" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="店長">
+          <mxGeometry x="70" y="328.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-01-員工" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="員工">
+          <mxGeometry x="1464" y="328.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-店長-UC01" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-店長" target="uc-01-UC01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-店長-UC02" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.491;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-店長" target="uc-01-UC02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-店長-UC03" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.559;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-店長" target="uc-01-UC03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-店長-UC04" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-店長" target="uc-01-UC04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-員工-E01" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-員工" target="uc-01-E01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-員工-E02" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.491;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-員工" target="uc-01-E02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-員工-E03" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.559;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-員工" target="uc-01-E03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-01-員工-E04" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-01-員工" target="uc-01-E04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-01" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" vertex="1" parent="1" value="註：店長：本店員工資料及出勤管理；員工：個人打卡、補登與薪資查詢（原 10 個人資訊與薪資查詢已併入）。">
+          <mxGeometry x="72" y="653" width="1476" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-02" name="02 菜單管理">
+    <mxGraphModel dx="1262" dy="1066" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="629" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-02" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" value="02 菜單管理" vertex="1">
+          <mxGeometry height="53" width="1480" x="72" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-02" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" value="餐廳管理資訊系統 / 02 菜單管理" vertex="1">
+          <mxGeometry height="505" width="1150" x="235" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02-UC05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC05  查詢菜單" vertex="1">
+          <mxGeometry height="58" width="450" x="585" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02-UC06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC06  查詢食譜" vertex="1">
+          <mxGeometry height="58" width="450" x="585" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02-UC07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC07  管理統一菜單" vertex="1">
+          <mxGeometry height="58" width="450" x="585" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-02-UC08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC08  更新分店菜單供應狀態" vertex="1">
+          <mxGeometry height="58" width="450" x="585" y="479" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-02-總部管理者" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="總部管理者" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-02-店長" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="店長" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="358" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-02-客人" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="客人" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-02-員工" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="員工" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-總部管理者-UC05" edge="1" parent="1" source="actor-02-總部管理者" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" target="uc-02-UC05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-總部管理者-UC06" edge="1" parent="1" source="actor-02-總部管理者" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" target="uc-02-UC06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-總部管理者-UC07" edge="1" parent="1" source="actor-02-總部管理者" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-02-UC07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-店長-UC05" edge="1" parent="1" source="actor-02-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" target="uc-02-UC05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-店長-UC06" edge="1" parent="1" source="actor-02-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" target="uc-02-UC06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-店長-UC08" edge="1" parent="1" source="actor-02-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-02-UC08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-客人-UC05" edge="1" parent="1" source="actor-02-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.525;exitDx=0;exitDy=0;entryX=1;entryY=0.32;entryDx=0;entryDy=0;" target="uc-02-UC05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-員工-UC05" edge="1" parent="1" source="actor-02-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.68;entryDx=0;entryDy=0;" target="uc-02-UC05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-02-員工-UC06" edge="1" parent="1" source="actor-02-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-02-UC06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-02" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" value="註：原 UC05／E10／C07 整併為共用的「查詢菜單」(UC05)、「查詢食譜」(UC06)；客人僅查詢菜單；店長僅 UC05／UC06、UC08；總部僅 UC05／UC06、UC07。" vertex="1">
+          <mxGeometry height="40" width="1476" x="72" y="653" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-03" name="03 排班管理">
+    <mxGraphModel dx="1525" dy="1288" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="896" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-03" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" value="03 排班管理" vertex="1">
+          <mxGeometry height="53" width="1480" x="72" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-03" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" value="餐廳管理資訊系統 / 03 排班管理" vertex="1">
+          <mxGeometry height="683" width="1150" x="235" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC09  查詢員工班表" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC10  自動產生員工班表" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC11  手動編輯員工班表" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC12  審核與發布員工班表" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="479" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC13" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC13  審核換班與代班申請" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-UC14" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC14  設定本店排班規則" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="657" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E05  查詢個人班表" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E06  編輯個人排班需求" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E07  查詢個人排班需求" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E08  申請換班與代班" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="479" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E09" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E09  回應換班與代班邀請" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-03-E10" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E10  查詢換班與代班申請" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="657" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-03-店長" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="店長" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="417.5" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-03-員工" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="員工" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="417.5" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC09" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC10" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.463;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC11" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.504;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC12" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.546;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC13" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.587;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-店長-UC14" edge="1" parent="1" source="actor-03-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.629;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-UC14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E05" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E06" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.463;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E07" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.504;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E08" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.546;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E09" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.587;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-03-員工-E10" edge="1" parent="1" source="actor-03-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.629;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" target="uc-03-E10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-03" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" value="註：店長負責班表核准、發布與排班規則；員工負責個人需求與申請。" vertex="1">
+          <mxGeometry height="40" width="1476" x="72" y="831" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-04" name="04 滿意度問卷與回饋管理">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="590" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-04" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" vertex="1" parent="1" value="04 滿意度問卷與回饋管理">
+          <mxGeometry x="72" y="25" width="1480" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-04" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" vertex="1" parent="1" value="餐廳管理資訊系統 / 04 滿意度問卷與回饋管理">
+          <mxGeometry x="235" y="114" width="1150" height="377" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-04-UC15" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC15  統計與回復">
+          <mxGeometry x="295" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-04-UC16" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="UC16  設定問卷">
+          <mxGeometry x="295" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-04-C01" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C01  填寫滿意度問卷">
+          <mxGeometry x="845" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-04-店長" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="店長">
+          <mxGeometry x="70" y="181" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-04-總部管理者" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="總部管理者">
+          <mxGeometry x="70" y="324" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-04-客人" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="客人">
+          <mxGeometry x="1464" y="284.0" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="link-04-店長-UC15" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-04-店長" target="uc-04-UC15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-04-總部管理者-UC15" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-04-總部管理者" target="uc-04-UC15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-04-總部管理者-UC16" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-04-總部管理者" target="uc-04-UC16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-04-客人-C01" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.525;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-04-客人" target="uc-04-C01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-04" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" vertex="1" parent="1" value="註：原 UC14 已併入 UC15；問卷僅由總部透過 UC16 設定；客人僅填寫問卷（C01）。">
+          <mxGeometry x="72" y="525" width="1476" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-05" name="05 庫存、備料與採購管理">
+    <mxGraphModel dx="1147" dy="1066" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="1118" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-05" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" value="05 庫存、備料與採購管理" vertex="1">
+          <mxGeometry height="53" width="1480" x="72" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-05" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" value="餐廳管理資訊系統 / 05 庫存、備料與採購管理" vertex="1">
+          <mxGeometry height="989" width="1150" x="235" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC17" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC17  查詢原物料庫存" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC18" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC18  維護原物料與庫存資料" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC19" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC19  查詢與處理低庫存警示" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC20" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC20  查詢供應商資料" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="464" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC21" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC21  編輯供應商資料" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="548" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC22" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC22  建立與送出採購單" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC23" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC23  查詢採購單" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC24  到貨狀態" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC25" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC25  登錄進貨驗收" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="884" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC26" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC26  設定本店庫存管理規則" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="968" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-E11" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E11  查詢原物料庫存" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-E12" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="E12  查詢備料通知" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC27  接收採購單" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-05-UC28" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC28  登錄出貨資訊" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="716" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-05-店長" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="店長" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-05-員工" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="員工" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="237" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-05-供應商" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="供應商" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC17" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC18" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.445;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC19" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.468;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC20" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.491;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC21" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.514;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC22" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.536;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC23" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.559;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC23">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC24" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.582;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC25" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.605;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-店長-UC26" edge="1" parent="1" source="actor-05-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC26">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-員工-E11" edge="1" parent="1" source="actor-05-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-E11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-員工-E12" edge="1" parent="1" source="actor-05-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-E12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-供應商-UC27" edge="1" parent="1" source="actor-05-供應商" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-供應商-UC24" edge="1" parent="1" source="actor-05-供應商" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.525;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC24">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-05-供應商-UC28" edge="1" parent="1" source="actor-05-供應商" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-05-UC28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-05" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" value="註：UC18 透過異動紀錄調整庫存；歷史已確認紀錄不得直接改寫。UC24 由店長與供應商共用（供應商更新出貨／到貨狀態，店長查詢）；UC25 登錄進貨驗收僅由店長執行；供應商以 UC27 接收採購單、UC28 登錄出貨資訊；授權員工已併入員工。" vertex="1">
+          <mxGeometry height="40" width="1476" x="72" y="1137" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-06" name="06 座位預約與候位管理">
+    <mxGraphModel dx="1511" dy="1405" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="896" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-06" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" value="06 座位預約與候位管理" vertex="1">
+          <mxGeometry height="53" width="1480" x="72" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-06" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" value="餐廳管理資訊系統 / 06 座位預約與候位管理" vertex="1">
+          <mxGeometry height="772" width="1150" x="235" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C02" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C02  查詢可預約時段" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C03" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C03  建立座位預約" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C04" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C04  查詢個人預約" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C05" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C05  修改座位預約" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="479" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C06" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C06  取消座位預約" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C07" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C07  線上登記候位" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="657" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-C08" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="C08  查詢候位狀態" vertex="1">
+          <mxGeometry height="58" width="450" x="295" y="746" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-UC29" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC29  查詢預約與候位狀態" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-UC30" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC30  管理預約與到店報到" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-06-UC31" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC31  管理候位、叫號與安排座位" vertex="1">
+          <mxGeometry height="58" width="450" x="845" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-06-客人" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="客人" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="462" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-06-員工" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="員工" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C02" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C03" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.456;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C04" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.491;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C05" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C06" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.559;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C07" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.594;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-客人-C08" edge="1" parent="1" source="actor-06-客人" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-C08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-員工-UC29" edge="1" parent="1" source="actor-06-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-員工-UC30" edge="1" parent="1" source="actor-06-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.463;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-員工-UC31" edge="1" parent="1" source="actor-06-員工" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.504;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-06-店長" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="店長" vertex="1">
+          <mxGeometry height="80" width="86" x="1464" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-店長-UC29" edge="1" parent="1" source="actor-06-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-店長-UC30" edge="1" parent="1" source="actor-06-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.504;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC30">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-06-店長-UC31" edge="1" parent="1" source="actor-06-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.587;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="uc-06-UC31">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-06" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" value="註：客人可線上預約與登記候位；店長、員工共用 UC29–UC31 處理門市預約、到店報到、候位、叫號與安排座位。" vertex="1">
+          <mxGeometry height="40" width="1476" x="72" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-07" name="07 點餐與結帳管理">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="896" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-07" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" vertex="1" parent="1" value="07 點餐與結帳管理">
+          <mxGeometry x="72" y="25" width="1480" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-07" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" vertex="1" parent="1" value="餐廳管理資訊系統 / 07 點餐與結帳管理">
+          <mxGeometry x="235" y="114" width="1150" height="772" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-E13" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E13  建立訂單">
+          <mxGeometry x="295" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-E14" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E14  查詢訂單">
+          <mxGeometry x="295" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-E15" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E15  修改訂單">
+          <mxGeometry x="295" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-E16" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="E16  協助顧客結帳">
+          <mxGeometry x="295" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C09" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C09  建立網路訂單">
+          <mxGeometry x="845" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C10" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C10  查詢個人訂單">
+          <mxGeometry x="845" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C11" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C11  修改訂單">
+          <mxGeometry x="845" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C12" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C12  查詢結帳金額">
+          <mxGeometry x="845" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C15" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C15  查詢付款紀錄">
+          <mxGeometry x="845" y="568" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C13" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C13  提出線上支付申請">
+          <mxGeometry x="845" y="657" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-07-C14" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1" value="C14  確認線上支付申請">
+          <mxGeometry x="845" y="746" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-07-員工" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="員工">
+          <mxGeometry x="70" y="328.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-07-客人" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="客人">
+          <mxGeometry x="1464" y="417.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-07-第三方金流平台" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1" value="第三方金流平台">
+          <mxGeometry x="1464" y="729.0" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-員工-E13" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-員工" target="uc-07-E13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-員工-E14" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.491;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-員工" target="uc-07-E14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-員工-E15" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.559;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-員工" target="uc-07-E15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-員工-E16" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-員工" target="uc-07-E16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C09" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C10" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.463;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C11" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.504;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C12" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.546;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C15" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.587;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-客人-C13" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-客人" target="uc-07-C13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-07-第三方金流平台-C14" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.525;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-07-第三方金流平台" target="uc-07-C14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-07" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" vertex="1" parent="1" value="註：員工以 E13 建立訂單、客人以 C09 建立網路訂單；E16／C13 可跨模組套用會員權益；付款成功後由系統自動集點；C14 由第三方金流平台確認支付申請。">
+          <mxGeometry x="72" y="920" width="1476" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-08" name="08 會員與優惠管理">
+    <mxGraphModel dx="1800" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1620" pageHeight="807" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-08" value="08 會員與優惠管理" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="72" y="25" width="1480" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-08" value="餐廳管理資訊系統 / 08 會員與優惠管理" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" vertex="1" parent="1">
+          <mxGeometry x="235" y="114" width="1150" height="594" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-UC32" value="UC32  查詢會員資料" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="295" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-UC33" value="UC33  管理會員帳號狀態" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="295" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-UC34" value="UC34  管理會員制度與優惠活動" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="295" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-E17" value="E17  查詢與識別顧客會員" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="295" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-E18" value="E18  核銷會員點數與優惠" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="295" y="568" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-C16" value="C16  註冊會員" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="845" y="212" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-C17" value="C17  管理個人會員資料" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="845" y="301" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-C18" value="C18  查詢會員權益" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="845" y="390" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-08-C19" value="C19  兌換會員優惠券" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="845" y="479" width="450" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-08-店長" value="店長" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1">
+          <mxGeometry x="70" y="195.0" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-08-總部管理者" value="總部管理者" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1">
+          <mxGeometry x="70" y="338.0" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-08-員工" value="員工" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1">
+          <mxGeometry x="70" y="506.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-08-客人" value="客人" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" vertex="1" parent="1">
+          <mxGeometry x="1464" y="328.5" width="86" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-總部管理者-UC32" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.320;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-總部管理者" target="uc-08-UC32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-店長-UC32" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.680;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-店長" target="uc-08-UC32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-總部管理者-UC33" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.525;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-總部管理者" target="uc-08-UC33">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-總部管理者-UC34" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-總部管理者" target="uc-08-UC34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-員工-E17" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-員工" target="uc-08-E17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-員工-E18" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-員工" target="uc-08-E18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-客人-C16" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.422;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-客人" target="uc-08-C16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-客人-C17" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.491;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-客人" target="uc-08-C17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-客人-C18" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.559;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-客人" target="uc-08-C18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-08-客人-C19" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=0;exitY=0.628;exitDx=0;exitDy=0;entryX=1;entryY=0.500;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor-08-客人" target="uc-08-C19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note-08" value="註：UC33 僅總部；店長只查詢（UC32）。E18 合併點數／優惠使用，C17、C18 合併相關查詢。" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" vertex="1" parent="1">
+          <mxGeometry x="72" y="742" width="1476" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="restaurant-usecase-09" name="09 營運分析與股東報表">
+    <mxGraphModel dx="1147" dy="1066" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="807" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title-09" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Noto Sans CJK TC;fontSize=28;fontColor=#172b45;fontStyle=1;" value="09 營運分析與股東報表" vertex="1">
+          <mxGeometry height="53" width="1320" x="72" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary-09" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7793b6;strokeWidth=2;align=left;verticalAlign=top;spacingTop=24;spacingLeft=25;fontFamily=Noto Sans CJK TC;fontSize=18;fontStyle=1;fontColor=#172b45;" value="餐廳管理資訊系統 / 09 營運分析與股東報表" vertex="1">
+          <mxGeometry height="505" width="1105" x="270" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-09-UC35" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC35  查詢營運分析報表" vertex="1">
+          <mxGeometry height="58" width="710" x="428" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-09-UC36" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC36  匯出營運分析報表" vertex="1">
+          <mxGeometry height="58" width="710" x="428" y="301" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-09-UC37" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC37  查詢整體營運績效" vertex="1">
+          <mxGeometry height="58" width="710" x="428" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-09-UC38" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eef4fc;strokeColor=#4c75ab;strokeWidth=1.8;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;align=center;verticalAlign=middle;" value="UC38  匯出營運績效報表" vertex="1">
+          <mxGeometry height="58" width="710" x="428" y="479" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-09-總部管理者" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="總部管理者" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-09-店長" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="店長" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="note-09" parent="1" style="text;html=1;whiteSpace=wrap;fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#62748e;fontFamily=Noto Sans CJK TC;" value="註：依資料範圍區分角色：店長僅看本店、總部可看全部（各分店與整體，含匯出）、股東僅看整體營運績效。原「查詢分店營運績效」已刪除，分店資料由 UC35 依角色範圍提供。" vertex="1">
+          <mxGeometry height="40" width="1316" x="72" y="653" as="geometry" />
+        </mxCell>
+        <mxCell id="actor-09-股東" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;strokeColor=#172b45;strokeWidth=1.8;fillColor=#ffffff;fontFamily=Noto Sans CJK TC;fontSize=17;fontColor=#172b45;" value="股東" vertex="1">
+          <mxGeometry height="80" width="86" x="70" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-總部管理者-UC35" edge="1" parent="1" source="actor-09-總部管理者" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" target="uc-09-UC35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-總部管理者-UC36" edge="1" parent="1" source="actor-09-總部管理者" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.473;exitDx=0;exitDy=0;entryX=0;entryY=0.32;entryDx=0;entryDy=0;" target="uc-09-UC36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-店長-UC35" edge="1" parent="1" source="actor-09-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" target="uc-09-UC35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-店長-UC36" edge="1" parent="1" source="actor-09-店長" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.491;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" target="uc-09-UC36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-股東-UC37" edge="1" parent="1" source="actor-09-股東" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.422;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" target="uc-09-UC37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-09-股東-UC38" edge="1" parent="1" source="actor-09-股東" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#9eafc5;strokeWidth=1.6;exitX=1;exitY=0.628;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="uc-09-UC38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
