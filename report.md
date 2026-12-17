@@ -451,7 +451,7 @@ $$\text{年度淨效益} = \text{年度效益} - \text{年度營運支出} = 2{,
 
 本節用以界定餐廳管理資訊系統的利害關係人範圍與其關切重點。依下圖，利害關係人以「**內部／外部**」與「**操作性（Operational）／執行性（Executive）**」兩個構面區分為四大類：內部操作性者為系統的日常操作人員，內部執行性者掌握資源與決策權，外部操作性者為直接與系統互動之服務對象或合作夥伴，外部執行性者則影響系統導入的外部制度與資源條件。
 
-<p><img src="stakeholders.png" width="800" alt="圖 3-1 利害關係人分析圖"></p>
+<p><img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.1-requirements-investigation/stakeholders.png" width="800" alt="圖 3-1 利害關係人分析圖"></p>
 
 > 可編輯原稿：stakeholders.excalidraw（同資料夾）
 
@@ -939,7 +939,7 @@ flowchart LR
 
 ##### System Sequence Diagram
 
-原圖：<img src="E13_建立訂單_SSD.png" width="600" alt="圖　E13 建立訂單 System Sequence Diagram">
+原圖：<img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.2-use-cases/E13_%E5%BB%BA%E7%AB%8B%E8%A8%82%E5%96%AE_SSD.png" width="600" alt="圖　E13 建立訂單 System Sequence Diagram">
 
 - 依講義定義：SSD 只畫**外部 actor ↔ 系統**，系統是**黑箱**（一條 lifeline），訊息就是員工對系統的 input 與系統回傳的 output。
 - 只描述「主成功情境」，例外情況見上方 Exception conditions。
@@ -1049,7 +1049,7 @@ sequenceDiagram
 
 #### （1）E13 建立訂單
 
-<img src="wAzU9V7BIYTmwAAAABJRU5ErkJggg.png" width="600" alt="圖 3-2 E13 建立訂單活動圖">
+<img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.3-activity-diagrams/wAzU9V7BIYTmwAAAABJRU5ErkJggg.png" width="600" alt="圖 3-2 E13 建立訂單活動圖">
 
 **圖 3-2　E13 建立訂單活動圖**
 
@@ -1065,7 +1065,7 @@ sequenceDiagram
 
 #### （2）E16 協助顧客結帳
 
-<img src="DQqYAAAAASUVORK5CYII.png" width="600" alt="圖 3-3 E16 協助顧客結帳活動圖">
+<img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.3-activity-diagrams/DQqYAAAAASUVORK5CYII.png" width="600" alt="圖 3-3 E16 協助顧客結帳活動圖">
 
 **圖 3-3　E16 協助顧客結帳活動圖**
 
@@ -2712,7 +2712,7 @@ sequenceDiagram
 
 訂單狀態機描述訂單由顧客送出、經門市確認與備餐，至完成或取消的狀態轉換。
 
-原圖：<img src="9e0cb10a671cd779.png" width="600">
+原圖：<img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.6-state-machine-diagrams/9e0cb10a671cd779.png" width="600">
 
 ```mermaid
 stateDiagram-v2
@@ -2737,7 +2737,7 @@ stateDiagram-v2
 
 排班申請狀態機描述員工提出換班／代班申請後，經受邀員工回覆、主管審核，至各終止狀態的轉換。
 
-原圖：<img src="cc438d20c2c57148.png" width="600">
+原圖：<img src="https://raw.githubusercontent.com/5teveLAN/restaurant-management-information-system/main/3%20%E7%B3%BB%E7%B5%B1%E5%88%86%E6%9E%90%E8%88%87%E8%A8%AD%E8%A8%88/3.6-state-machine-diagrams/cc438d20c2c57148.png" width="600">
 
 ```mermaid
 stateDiagram-v2
