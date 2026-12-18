@@ -1,0 +1,313 @@
+/* ==== Claude Editorial（全組唯一風格）====
+    Claude 自己寫投影片預設會長出來的樣子：
+    暖奶油紙 #F4F1EA、近黑墨 #191817、單一赤陶橙 #D97757 / #C96442 當強調；
+    襯線大標（Tiempos / Georgia、Noto Serif TC）＋人文無襯線內文（Inter / Noto Sans TC）；
+    扁平無陰影、用底色層次與髮絲線分隔、圓角 8px 的小卡片、大量留白、編輯雜誌的節奏。
+    字重：標題 600、內文 500、粗體 700（不用細字重）。
+    （來源：Anthropic 的 frontend-design 指引與社群整理的「Claude / Anthropic Warm Editorial」設計系統。） */
+
+:root {
+  --paper: #F4F1EA;
+  --paper-2: #EDEAE1;
+  --ink: #191817;
+  --ink-2: #5a554e;
+  --ink-3: #8a847a;
+  --terracotta: #D97757;
+  --terracotta-deep: #C96442;
+  --terracotta-soft: #F3E2D9;
+  --border: #D8D3C8;
+  --green: #6B7A3D;
+
+  --font-serif: "Tiempos Headline", "Iowan Old Style", "Noto Serif TC", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Styrene A", "Inter", "Noto Sans TC", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "GT America Mono", ui-monospace, "JetBrains Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #1b1a18;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck { display: flex; flex-direction: column; height: 100vh; }
+
+.progress { height: 3px; background: #2a2825; }
+.progress > div { height: 100%; background: var(--terracotta); width: 0; transition: width .25s; }
+
+.slide-frame {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.slide {
+  display: none;
+  position: relative;
+  width: min(100%, calc((100vh - 120px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  padding: 4.6% 5.6%;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  overflow: hidden;
+  flex-direction: column;
+  font-size: clamp(13px, 1.22vw, 21px);
+  font-weight: 500;
+  line-height: 1.7;
+}
+.slide.active { display: flex; }
+
+/* ---------- 封面：左對齊、大留白、一處赤陶 ---------- */
+.slide.cover {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  padding: 6% 7.5%;
+  background: var(--paper);
+}
+
+.slide.cover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 100%;
+  background: var(--terracotta);
+}
+
+.slide.cover .kicker {
+  font-family: var(--font-sans);
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--ink-3);
+  margin-bottom: 1.6em;
+}
+
+.slide.cover h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 3.6em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 .35em;
+  max-width: 86%;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.slide.cover h1 em {
+  font-style: normal;
+  color: var(--terracotta-deep);
+}
+
+.slide.cover .rule {
+  width: 56px;
+  height: 2px;
+  background: var(--terracotta);
+  margin: .4em 0 1.3em;
+}
+
+.slide.cover .subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.15em;
+  color: var(--ink-2);
+  max-width: 70%;
+  line-height: 1.7;
+}
+
+/* ---------- 標題階層 ---------- */
+.slide h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.5em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 .35em;
+  color: var(--ink);
+}
+
+/* 內容頁標題：襯線、下方留白而非粗線；斜體小標 */
+.slide h2 {
+  position: relative;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.95em;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.15em;
+  padding: 0 0 .55em;
+  border: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* h2 上方的小標：不是全大寫、不是 mono，是淡墨色的短句 */
+.slide h2::before {
+  content: attr(data-kicker);
+  display: block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .44em;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--terracotta-deep);
+  margin-bottom: 1.4em;
+}
+
+/* 標題下方一條短髮絲線，低調地收住標題 */
+.slide h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+.slide h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.15em;
+  line-height: 1.3;
+  margin: 0 0 .4em;
+  color: var(--ink);
+}
+
+.slide p { margin: .4em 0; color: var(--ink-2); font-weight: 500; }
+.slide small, .slide .note { color: var(--ink-3); font-size: .82em; font-weight: 500; }
+
+.slide .body { flex: 1; min-height: 0; overflow: hidden; }
+
+/* ---------- 清單：內文色、赤陶小點 ---------- */
+.slide ul, .slide ol { margin: .3em 0; padding: 0 0 0 1.15em; }
+.slide li { margin: .45em 0; color: var(--ink-2); font-weight: 500; }
+.slide ul > li::marker { color: var(--terracotta); }
+.slide ol > li::marker { color: var(--terracotta-deep); font-family: var(--font-serif); }
+.slide li strong { color: var(--ink); font-weight: 700; }
+
+/* ---------- 欄 / 卡片：柔底無框無陰影，圓角 8px ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
+
+.card {
+  padding: 1.3em 1.4em;
+  background: var(--paper-2);
+  border: 0;
+  border-radius: 8px;
+}
+.card.accent {
+  background: var(--terracotta-soft);
+}
+.card h3:first-child { margin-top: 0; }
+.card.accent h3 { color: var(--terracotta-deep); }
+
+/* ---------- 表格：斑馬列在 second surface、表頭淡墨 ---------- */
+.slide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .95em;
+  margin: .2em 0;
+}
+.slide th, .slide td {
+  padding: .6em .8em;
+  text-align: center;
+  border: 0;
+  color: var(--ink-2);
+}
+.slide th {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .78em;
+  letter-spacing: .06em;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+}
+.slide tbody tr:nth-child(even) td { background: var(--paper-2); }
+.slide td:first-child { text-align: left; font-family: var(--font-serif); font-weight: 600; color: var(--ink); font-size: 1.05em; }
+.slide .ok { color: var(--terracotta-deep); font-weight: 600; }
+.slide .ng { color: var(--ink-3); font-weight: 600; }
+
+/* ---------- 強調與程式 ---------- */
+.slide mark { background: var(--terracotta-soft); color: var(--ink); padding: 0 .2em; }
+.slide strong { color: var(--ink); font-weight: 700; }
+.slide em { color: var(--terracotta-deep); font-style: italic; }
+.slide code {
+  padding: .1em .4em;
+  background: var(--paper-2);
+  color: var(--terracotta-deep);
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: .85em;
+}
+.slide pre {
+  margin: .4em 0;
+  padding: .9em 1.1em;
+  background: #191817;
+  color: #F4F1EA;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: .78em;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow: auto;
+}
+.slide pre code { padding: 0; background: none; color: inherit; }
+
+.slide blockquote {
+  margin: .7em 0;
+  padding: .1em 0 .1em 1.2em;
+  border-left: 2px solid var(--terracotta);
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.25em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- 導覽列 ---------- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  background: #1b1a18;
+  color: #b9b2a6;
+  border-top: 1px solid #2a2825;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  user-select: none;
+}
+.navbar button {
+  padding: 6px 16px;
+  background: transparent;
+  color: #EDEAE1;
+  border: 1px solid #4a4640;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+.navbar button:hover { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.navbar .page { font-variant-numeric: tabular-nums; }
+.navbar .title { flex: 1; text-align: center; color: #EDEAE1; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media print {
+  html, body, .deck { height: auto; background: #fff; }
+  .navbar, .progress { display: none; }
+  .slide-frame { padding: 0; display: block; }
+  .slide { display: flex !important; width: 100%; aspect-ratio: auto; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; font-size: 15pt; }
+}
