@@ -7,3 +7,8 @@
 !/軟工會議紀錄/
 !/report.md
 !/slides/
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/pages.yml
