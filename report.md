@@ -1319,37 +1319,46 @@ sequenceDiagram
 
 ### 3.4 設計類別圖（Design Class Diagrams）
 
-本節依《餐廳管理資訊系統_Thing彙整表》的 64 項 Thing 建立設計類別圖[9]。為便於閱讀，先呈現主要類別的總覽，再依功能分為七張模組圖。完整類別圖收錄於附錄 B。
+詳細類別圖以 `-` 表示私有屬性，以 `+` 表示公開方法。方法依各類別的業務用途提出設計建議，括號內列出操作所需的資料。
 
-圖中實線箭頭表示包含，虛線表示參照或計算來源。關係線兩端標示數量基數。跨模組類別在相關圖中以名稱呈現，完整屬性見其所屬模組。
+本節依《餐廳管理資訊系統_Thing彙整表》的 64 項 Thing 建立設計類別圖[9]，另以 5 個服務類別協調跨類別流程。服務類別不代表資料表。為便於閱讀，先呈現主要類別的總覽，再依功能分為七張模組圖。完整類別圖收錄於附錄 B。
+
+資料類別間的實線箭頭表示包含，虛線表示參照或計算來源。服務類別的虛線箭頭表示使用依賴。關係線兩端標示數量基數。各模組保留跨模組所需類別，類別編號、屬性、方法與關係均對應附錄 B。
 
 #### 3.4.1 類別圖總覽
 
-如圖 3-16 所示，總店與分店連結人員、菜單、訂單、庫存及採購等主要類別。總覽省略屬性與部分關係，詳細內容見後續模組圖。
+如圖 3-16 所示，總店與分店連結人員、菜單、訂單、庫存及採購等主要類別。五個服務類別分別協調排班、結帳、預約候位、庫存採購及報表查詢。總覽省略屬性與部分關係，詳細內容見後續模組圖。會員連結預約、候位與報表來源，原物料連結分店庫存及餐點品項。
 
 ```mermaid
 classDiagram
 direction LR
-  class D001["總店"]
-  class D002["分店"]
-  class D003["員工"]
-  class D010["班表"]
-  class D019["菜單"]
-  class D020["餐點品項"]
-  class D026["桌位"]
-  class D028["座位預約"]
-  class D029["候位紀錄"]
-  class D030["訂單"]
-  class D031["訂單明細"]
-  class D034["結帳紀錄"]
-  class D035["付款交易"]
-  class D039["會員"]
-  class D044["滿意度問卷"]
-  class D050["原物料"]
-  class D051["分店庫存"]
-  class D055["供應商"]
-  class D057["採購單"]
-  class D062["營運分析報表（計算結果）"]
+
+class D001["總店"]
+class D002["分店"]
+class D003["員工"]
+class D010["班表"]
+class D019["菜單"]
+class D020["餐點品項"]
+class D026["桌位"]
+class D028["座位預約"]
+class D029["候位紀錄"]
+class D030["訂單"]
+class D031["訂單明細"]
+class D034["結帳紀錄"]
+class D035["付款交易"]
+class D039["會員"]
+class D044["滿意度問卷"]
+class D050["原物料"]
+class D051["分店庫存"]
+class D055["供應商"]
+class D057["採購單"]
+class D062["營運分析報表（計算結果）"]
+class S001["排班服務"]
+class S002["訂單結帳服務"]
+class S003["預約候位服務"]
+class S004["庫存採購服務"]
+class S005["報表查詢服務"]
+
 D001 "1" --> "*" D002 : 一對多（總店－分店）
 D001 "1" --> "*" D019 : 一對多（總店－菜單）
 D001 "1" --> "*" D044 : 一對多（總店－問卷）
@@ -1366,6 +1375,25 @@ D026 "1" --> "*" D030 : 一對多（桌位－訂單）
 D030 "1" --> "*" D031 : 一對多（訂單－訂單明細）
 D030 "1" --> "1" D034 : 一對一（訂單－結帳紀錄，推定）
 D034 "1" --> "*" D035 : 一對多（結帳－付款交易）
+D039 "1" .. "*" D028 : 一對多（會員－座位預約）
+D039 "1" .. "*" D029 : 一對多（會員－候位紀錄）
+D020 "1" .. "*" D031 : 一對多（餐點品項－訂單明細）
+D050 "1" .. "*" D051 : 一對多（原物料－分店庫存）
+D055 "1" .. "*" D057 : 一對多（供應商－採購單）
+D020 "*" .. "*" D050 : 多對多（餐點品項－原物料，經食譜明細）
+D030 "*" .. "*" D062 : 多對多（訂單－營運分析報表）
+D010 "*" .. "*" D062 : 多對多（班表－營運分析報表）
+D051 "*" .. "*" D062 : 多對多（庫存－營運分析報表）
+D039 "*" .. "*" D062 : 多對多（會員－營運分析報表）
+S001 ..> D010
+S002 ..> D030
+S002 ..> D034
+S002 ..> D035
+S003 ..> D028
+S003 ..> D029
+S004 ..> D051
+S004 ..> D057
+S005 ..> D062
 ```
 
 **圖 3-16　餐廳管理資訊系統主要類別總覽**
@@ -1377,109 +1405,155 @@ D034 "1" --> "*" D035 : 一對多（結帳－付款交易）
 ```mermaid
 classDiagram
 direction LR
+
 class D001["總店"]
-D001 : +BIGINT 總店ID
-D001 : +VARCHAR（255） 總店名稱
+D001 : -BIGINT 總店ID
+D001 : -VARCHAR（255） 總店名稱
+D001 : +查詢分店(分店ID)
+D001 : +更新總店名稱(名稱)
 class D002["分店"]
-D002 : +BIGINT 分店ID
-D002 : +VARCHAR（255） 分店名稱
-D002 : +VARCHAR（255） 分店地址
-D002 : +VARCHAR（255） 聯絡電話
-D002 : +VARCHAR（40） 營業狀態
+D002 : -BIGINT 分店ID
+D002 : -VARCHAR（255） 分店名稱
+D002 : -VARCHAR（255） 分店地址
+D002 : -VARCHAR（255） 聯絡電話
+D002 : -VARCHAR（40） 營業狀態
+D002 : +更新營業狀態(狀態)
+D002 : +更新分店資料(地址,電話)
 class D003["員工"]
-D003 : +BIGINT 員工ID
-D003 : +BIGINT 分店ID
-D003 : +VARCHAR（255） 姓名
-D003 : +VARCHAR（40） 聯絡方式
-D003 : +DATE 到職日期
-D003 : +VARCHAR（40） 在職狀態
+D003 : -BIGINT 員工ID
+D003 : -BIGINT 分店ID
+D003 : -VARCHAR（255） 姓名
+D003 : -VARCHAR（40） 聯絡方式
+D003 : -DATE 到職日期
+D003 : -VARCHAR（40） 在職狀態
+D003 : +更新員工資料(姓名,聯絡方式)
+D003 : +更新在職狀態(狀態)
+D003 : +判斷在職(日期)
 class D004["角色"]
-D004 : +BIGINT 角色ID
-D004 : +VARCHAR（255） 角色名稱
-D004 : +TEXT 權限範圍
+D004 : -BIGINT 角色ID
+D004 : -VARCHAR（255） 角色名稱
+D004 : -TEXT 權限範圍
+D004 : +檢查權限(操作類型)
+D004 : +取得權限範圍()
 class D005["員工角色"]
-D005 : +BIGINT 員工ID
-D005 : +BIGINT 角色ID
-D005 : +BIGINT 分店ID
-D005 : +DATE 生效日期
-D005 : +DATE 失效日期
+D005 : -BIGINT 員工ID
+D005 : -BIGINT 角色ID
+D005 : -BIGINT 分店ID
+D005 : -DATE 生效日期
+D005 : -DATE 失效日期
+D005 : +判斷角色有效(日期)
+D005 : +判斷分店角色(分店ID,日期)
 class D006["薪資規則"]
-D006 : +BIGINT 薪資規則ID
-D006 : +VARCHAR（255） 職位
-D006 : +NUMRANGE 薪資級距
-D006 : +NUMERIC（12，2） 時薪標準
-D006 : +DATE 生效日期
-D006 : +DATE 失效日期
+D006 : -BIGINT 薪資規則ID
+D006 : -VARCHAR（255） 職位
+D006 : -NUMRANGE 薪資級距
+D006 : -NUMERIC（12，2） 時薪標準
+D006 : -DATE 生效日期
+D006 : -DATE 失效日期
+D006 : +計算薪資(工時)
+D006 : +判斷規則有效(日期)
 class D007["薪資紀錄"]
-D007 : +BIGINT 薪資紀錄ID
-D007 : +BIGINT 員工ID
-D007 : +DATERANGE 結算期間
-D007 : +NUMERIC（12，3） 工時
-D007 : +NUMERIC（12，2） 計算金額
-D007 : +VARCHAR（40） 核發狀態
-D007 : +TIMESTAMPTZ 核發時間
+D007 : -BIGINT 薪資紀錄ID
+D007 : -BIGINT 員工ID
+D007 : -DATERANGE 結算期間
+D007 : -NUMERIC（12，3） 工時
+D007 : -NUMERIC（12，2） 計算金額
+D007 : -VARCHAR（40） 核發狀態
+D007 : -TIMESTAMPTZ 核發時間
+D007 : +核發薪資(核發時間)
+D007 : +檢查核發狀態()
 class D008["出勤紀錄"]
-D008 : +BIGINT 出勤紀錄ID
-D008 : +BIGINT 員工ID
-D008 : +TIMESTAMPTZ 上班時間
-D008 : +TIMESTAMPTZ 下班時間
-D008 : +VARCHAR（40） 出勤狀態
-D008 : +TEXT 異常註記
+D008 : -BIGINT 出勤紀錄ID
+D008 : -BIGINT 員工ID
+D008 : -TIMESTAMPTZ 上班時間
+D008 : -TIMESTAMPTZ 下班時間
+D008 : -VARCHAR（40） 出勤狀態
+D008 : -TEXT 異常註記
+D008 : +記錄下班(下班時間)
+D008 : +記錄上班(上班時間)
+D008 : +計算工時()
 class D009["出勤補登申請"]
-D009 : +BIGINT 補登申請ID
-D009 : +BIGINT 員工ID
-D009 : +DATE 申請日期
-D009 : +TEXT 修正內容
-D009 : +TEXT 申請原因
-D009 : +VARCHAR（40） 審核狀態
-D009 : +TEXT 審核人
-D009 : +TIMESTAMPTZ 審核時間
+D009 : -BIGINT 補登申請ID
+D009 : -BIGINT 員工ID
+D009 : -DATE 申請日期
+D009 : -TEXT 修正內容
+D009 : -TEXT 申請原因
+D009 : -VARCHAR（40） 審核狀態
+D009 : -TEXT 審核人
+D009 : -TIMESTAMPTZ 審核時間
+D009 : +審核補登(審核結果)
+D009 : +提出補登(修正內容,原因)
+D009 : +撤回申請()
 class D010["班表"]
-D010 : +BIGINT 班表ID
-D010 : +BIGINT 分店ID
-D010 : +DATERANGE 排班期間
-D010 : +VARCHAR（40） 發布狀態
-D010 : +TIMESTAMPTZ 發布時間
+D010 : -BIGINT 班表ID
+D010 : -BIGINT 分店ID
+D010 : -DATERANGE 排班期間
+D010 : -VARCHAR（40） 發布狀態
+D010 : -TIMESTAMPTZ 發布時間
+D010 : +發布班表(發布時間)
+D010 : +新增排班紀錄(排班紀錄)
+D010 : +檢查發布條件()
 class D011["班次"]
-D011 : +BIGINT 班次ID
-D011 : +VARCHAR（40） 班次名稱
-D011 : +TIME 上班時間
-D011 : +TIME 下班時間
-D011 : +INTERVAL 休息時間
+D011 : -BIGINT 班次ID
+D011 : -VARCHAR（40） 班次名稱
+D011 : -TIME 上班時間
+D011 : -TIME 下班時間
+D011 : -INTERVAL 休息時間
+D011 : +計算班次工時()
+D011 : +判斷時段重疊(班次)
 class D012["排班紀錄"]
-D012 : +BIGINT 排班紀錄ID
-D012 : +BIGINT 班表ID
-D012 : +BIGINT 員工ID
-D012 : +BIGINT 班次ID
-D012 : +DATE 排班日期
-D012 : +VARCHAR（40） 排班狀態
+D012 : -BIGINT 排班紀錄ID
+D012 : -BIGINT 班表ID
+D012 : -BIGINT 員工ID
+D012 : -BIGINT 班次ID
+D012 : -DATE 排班日期
+D012 : -VARCHAR（40） 排班狀態
+D012 : +調整班次(班次ID)
+D012 : +取消排班()
 class D013["員工排班需求"]
-D013 : +BIGINT 需求ID
-D013 : +BIGINT 員工ID
-D013 : +DATE 指定上班日
-D013 : +DATE 指定休息日
-D013 : +VARCHAR（40） 可工作時段
-D013 : +TIMESTAMPTZ 提交時間
+D013 : -BIGINT 需求ID
+D013 : -BIGINT 員工ID
+D013 : -DATE 指定上班日
+D013 : -DATE 指定休息日
+D013 : -VARCHAR（40） 可工作時段
+D013 : -TIMESTAMPTZ 提交時間
+D013 : +提交需求(提交時間)
+D013 : +更新可工作時段(時段)
+D013 : +檢查需求衝突()
 class D014["排班規則"]
-D014 : +BIGINT 規則ID
-D014 : +BIGINT 分店ID
-D014 : +NUMERIC（12，3） 工時上限
-D014 : +INTEGER 連續上班天數
-D014 : +VARCHAR（40） 時段人力需求
+D014 : -BIGINT 規則ID
+D014 : -BIGINT 分店ID
+D014 : -NUMERIC（12，3） 工時上限
+D014 : -INTEGER 連續上班天數
+D014 : -VARCHAR（40） 時段人力需求
+D014 : +檢查排班限制(排班紀錄)
+D014 : +檢查工時上限(工時)
+D014 : +檢查人力需求(排班紀錄)
 class D015["換班代班申請"]
-D015 : +BIGINT 申請ID
-D015 : +BIGINT 原排班紀錄ID
-D015 : +BIGINT 申請員工ID
-D015 : +BIGINT 受邀員工ID
-D015 : +VARCHAR（40） 申請類型
-D015 : +VARCHAR（40） 申請狀態
-D015 : +TIMESTAMPTZ 申請時間
+D015 : -BIGINT 申請ID
+D015 : -BIGINT 原排班紀錄ID
+D015 : -BIGINT 申請員工ID
+D015 : -BIGINT 受邀員工ID
+D015 : -VARCHAR（40） 申請類型
+D015 : -VARCHAR（40） 申請狀態
+D015 : -TIMESTAMPTZ 申請時間
+D015 : +提出換班申請(申請資料)
+D015 : +撤回申請()
+D015 : +審核申請(審核結果)
+D015 : +檢查申請狀態()
 class D016["換班代班回應"]
-D016 : +BIGINT 回應ID
-D016 : +BIGINT 申請ID
-D016 : +BIGINT 回應員工ID
-D016 : +VARCHAR（40） 回應結果
-D016 : +TIMESTAMPTZ 回應時間
+D016 : -BIGINT 回應ID
+D016 : -BIGINT 申請ID
+D016 : -BIGINT 回應員工ID
+D016 : -VARCHAR（40） 回應結果
+D016 : -TIMESTAMPTZ 回應時間
+D016 : +回覆申請(回應結果)
+D016 : +判斷是否同意()
+class S001["排班服務"]
+S001 : +產生建議班表(分店ID,期間)
+S001 : +審核換班申請(申請ID,結果)
+S001 : +發布班表(班表ID)
+
 D001 "1" --> "*" D002 : 一對多（總店－分店）
 D002 "1" --> "*" D003 : 一對多（分店－員工）
 D002 "1" --> "*" D010 : 一對多（分店－班表）
@@ -1495,6 +1569,9 @@ D015 "1" --> "0..1" D016 : 一對一（申請－回應，至多一筆）
 D004 "1" .. "*" D005 : 一對多（角色－員工角色）
 D011 "1" .. "*" D012 : 一對多（班次－排班紀錄）
 D003 "*" .. "*" D004 : 多對多（員工－角色，經員工角色）
+D007 ..> D006 : 計算依據（依職位與生效期間適用薪資規則）
+S001 ..> D010
+S001 ..> D015
 ```
 
 **圖 3-17　組織、人員與排班設計類別圖**
@@ -1506,58 +1583,139 @@ D003 "*" .. "*" D004 : 多對多（員工－角色，經員工角色）
 ```mermaid
 classDiagram
 direction LR
+
+class D001["總店"]
+D001 : -BIGINT 總店ID
+D001 : -VARCHAR（255） 總店名稱
+D001 : +查詢分店(分店ID)
+D001 : +更新總店名稱(名稱)
+class D002["分店"]
+D002 : -BIGINT 分店ID
+D002 : -VARCHAR（255） 分店名稱
+D002 : -VARCHAR（255） 分店地址
+D002 : -VARCHAR（255） 聯絡電話
+D002 : -VARCHAR（40） 營業狀態
+D002 : +更新營業狀態(狀態)
+D002 : +更新分店資料(地址,電話)
 class D019["菜單"]
-D019 : +BIGINT 菜單ID
-D019 : +BIGINT 總店ID
-D019 : +VARCHAR（255） 菜單名稱
-D019 : +TEXT 版本
-D019 : +DATERANGE 生效期間
-D019 : +VARCHAR（40） 發布狀態
+D019 : -BIGINT 菜單ID
+D019 : -BIGINT 總店ID
+D019 : -VARCHAR（255） 菜單名稱
+D019 : -TEXT 版本
+D019 : -DATERANGE 生效期間
+D019 : -VARCHAR（40） 發布狀態
+D019 : +發布菜單(生效期間)
+D019 : +新增品項(餐點品項)
+D019 : +停止發布()
 class D020["餐點品項"]
-D020 : +BIGINT 品項ID
-D020 : +BIGINT 菜單ID
-D020 : +BIGINT 分類ID
-D020 : +VARCHAR（255） 餐點名稱
-D020 : +TEXT 餐點說明
-D020 : +VARCHAR（40） 品項狀態
+D020 : -BIGINT 品項ID
+D020 : -BIGINT 菜單ID
+D020 : -BIGINT 分類ID
+D020 : -VARCHAR（255） 餐點名稱
+D020 : -TEXT 餐點說明
+D020 : -VARCHAR（40） 品項狀態
+D020 : +更新品項狀態(狀態)
+D020 : +更新餐點資料(名稱,說明)
+D020 : +判斷可點餐(供應狀態)
 class D021["餐點分類"]
-D021 : +BIGINT 分類ID
-D021 : +VARCHAR（255） 分類名稱
-D021 : +INTEGER 排序
+D021 : -BIGINT 分類ID
+D021 : -VARCHAR（255） 分類名稱
+D021 : -INTEGER 排序
+D021 : +調整排序(順序)
+D021 : +更新分類名稱(名稱)
 class D022["價格紀錄"]
-D022 : +BIGINT 價格紀錄ID
-D022 : +BIGINT 品項ID
-D022 : +NUMERIC（12，2） 售價
-D022 : +TIMESTAMPTZ 生效時間
-D022 : +TIMESTAMPTZ 失效時間
+D022 : -BIGINT 價格紀錄ID
+D022 : -BIGINT 品項ID
+D022 : -NUMERIC（12，2） 售價
+D022 : -TIMESTAMPTZ 生效時間
+D022 : -TIMESTAMPTZ 失效時間
+D022 : +判斷價格有效(時間)
+D022 : +設定失效時間(時間)
+D022 : +取得售價()
 class D023["分店供應狀態"]
-D023 : +BIGINT 供應狀態ID
-D023 : +BIGINT 分店ID
-D023 : +BIGINT 品項ID
-D023 : +VARCHAR（40） 供應狀態
-D023 : +TIMESTAMPTZ 更新時間
+D023 : -BIGINT 供應狀態ID
+D023 : -BIGINT 分店ID
+D023 : -BIGINT 品項ID
+D023 : -VARCHAR（40） 供應狀態
+D023 : -TIMESTAMPTZ 更新時間
+D023 : +更新供應狀態(狀態)
+D023 : +判斷是否可供應()
 class D024["食譜明細"]
-D024 : +BIGINT 食譜明細ID
-D024 : +BIGINT 品項ID
-D024 : +BIGINT 原物料ID
-D024 : +NUMERIC（12，3） 每份用量
-D024 : +VARCHAR（40） 計量單位
+D024 : -BIGINT 食譜明細ID
+D024 : -BIGINT 品項ID
+D024 : -BIGINT 原物料ID
+D024 : -NUMERIC（12，3） 每份用量
+D024 : -VARCHAR（40） 計量單位
+D024 : +計算原料用量(份數)
+D024 : +更新每份用量(用量)
 class D025["促銷活動"]
-D025 : +BIGINT 活動ID
-D025 : +VARCHAR（255） 活動名稱
-D025 : +TEXT 優惠條件
-D025 : +TIMESTAMPTZ 開始時間
-D025 : +TIMESTAMPTZ 結束時間
-D025 : +VARCHAR（40） 活動狀態
-  class D001["總店"]
-  class D002["分店"]
+D025 : -BIGINT 活動ID
+D025 : -VARCHAR（255） 活動名稱
+D025 : -TEXT 優惠條件
+D025 : -TIMESTAMPTZ 開始時間
+D025 : -TIMESTAMPTZ 結束時間
+D025 : -VARCHAR（40） 活動狀態
+D025 : +檢查優惠資格(訂單)
+D025 : +判斷活動有效(時間)
+class D030["訂單"]
+D030 : -BIGINT 訂單ID
+D030 : -BIGINT 分店ID
+D030 : -BIGINT 桌位ID
+D030 : -TIMESTAMPTZ 建立時間
+D030 : -VARCHAR（40） 訂單狀態
+D030 : +新增明細(訂單明細)
+D030 : +確認訂單()
+D030 : +開始製作()
+D030 : +完成出餐()
+D030 : +完成訂單()
+D030 : +取消訂單()
+D030 : +檢查可修改()
+class D031["訂單明細"]
+D031 : -BIGINT 明細ID
+D031 : -BIGINT 訂單ID
+D031 : -BIGINT 品項ID
+D031 : -BIGINT 會員ID
+D031 : -VARCHAR（255） 餐點名稱快照
+D031 : -NUMERIC（12，2） 下單單價
+D031 : -NUMERIC（12，3） 數量
+D031 : -TEXT 客製需求
+D031 : +計算明細金額()
+D031 : +調整數量(數量)
+D031 : +更新客製需求(需求)
+class D042["優惠券"]
+D042 : -BIGINT 優惠券ID
+D042 : -BIGINT 會員ID
+D042 : -BIGINT 活動ID
+D042 : -TEXT 優惠內容
+D042 : -TEXT 使用條件
+D042 : -TIMESTAMPTZ 生效時間
+D042 : -TIMESTAMPTZ 到期時間
+D042 : -VARCHAR（40） 使用狀態
+D042 : +檢查使用條件(訂單)
+D042 : +判斷優惠券有效(時間)
+D042 : +標記已使用()
+class D043["優惠券核銷紀錄"]
+D043 : -BIGINT 核銷ID
+D043 : -BIGINT 優惠券ID
+D043 : -BIGINT 會員ID
+D043 : -BIGINT 訂單ID
+D043 : -TIMESTAMPTZ 核銷時間
+D043 : +記錄核銷(訂單ID)
+D043 : +檢查重複核銷(訂單ID)
+
+D001 "1" --> "*" D002 : 一對多（總店－分店）
 D001 "1" --> "*" D019 : 一對多（總店－菜單）
 D002 "1" --> "*" D023 : 一對多（分店－分店供應狀態）
 D019 "1" --> "*" D020 : 一對多（菜單－餐點品項）
 D020 "1" --> "*" D022 : 一對多（品項－價格紀錄）
 D020 "1" --> "*" D023 : 一對多（品項－分店供應狀態）
 D020 "1" --> "*" D024 : 一對多（品項－食譜明細）
+D030 "1" --> "*" D031 : 一對多（訂單－訂單明細）
 D021 "1" .. "*" D020 : 一對多（分類－餐點品項）
+D025 "1" .. "*" D042 : 一對多（活動－優惠券）
+D020 "1" .. "*" D031 : 一對多（餐點品項－訂單明細）
+D042 "1" --> "0..1" D043 : 一對一（優惠券－核銷紀錄，至多一筆）
+D030 "1" .. "*" D043 : 一對多（訂單－優惠券核銷紀錄）
 ```
 
 **圖 3-18　菜單與餐點管理設計類別圖**
@@ -1569,70 +1727,120 @@ D021 "1" .. "*" D020 : 一對多（分類－餐點品項）
 ```mermaid
 classDiagram
 direction LR
+
+class D020["餐點品項"]
+D020 : -BIGINT 品項ID
+D020 : -BIGINT 菜單ID
+D020 : -BIGINT 分類ID
+D020 : -VARCHAR（255） 餐點名稱
+D020 : -TEXT 餐點說明
+D020 : -VARCHAR（40） 品項狀態
+D020 : +更新品項狀態(狀態)
+D020 : +更新餐點資料(名稱,說明)
+D020 : +判斷可點餐(供應狀態)
+class D026["桌位"]
+D026 : -BIGINT 桌位ID
+D026 : -BIGINT 分店ID
+D026 : -VARCHAR（255） 桌號
+D026 : -INTEGER 容納人數
+D026 : -VARCHAR（40） 桌位狀態
+D026 : +更新桌位狀態(狀態)
+D026 : +檢查容納人數(人數)
 class D030["訂單"]
-D030 : +BIGINT 訂單ID
-D030 : +BIGINT 分店ID
-D030 : +BIGINT 桌位ID
-D030 : +TIMESTAMPTZ 建立時間
-D030 : +VARCHAR（40） 訂單狀態
+D030 : -BIGINT 訂單ID
+D030 : -BIGINT 分店ID
+D030 : -BIGINT 桌位ID
+D030 : -TIMESTAMPTZ 建立時間
+D030 : -VARCHAR（40） 訂單狀態
+D030 : +新增明細(訂單明細)
+D030 : +確認訂單()
+D030 : +開始製作()
+D030 : +完成出餐()
+D030 : +完成訂單()
+D030 : +取消訂單()
+D030 : +檢查可修改()
 class D031["訂單明細"]
-D031 : +BIGINT 明細ID
-D031 : +BIGINT 訂單ID
-D031 : +BIGINT 品項ID
-D031 : +BIGINT 會員ID
-D031 : +VARCHAR（255） 餐點名稱快照
-D031 : +NUMERIC（12，2） 下單單價
-D031 : +NUMERIC（12，3） 數量
-D031 : +TEXT 客製需求
+D031 : -BIGINT 明細ID
+D031 : -BIGINT 訂單ID
+D031 : -BIGINT 品項ID
+D031 : -BIGINT 會員ID
+D031 : -VARCHAR（255） 餐點名稱快照
+D031 : -NUMERIC（12，2） 下單單價
+D031 : -NUMERIC（12，3） 數量
+D031 : -TEXT 客製需求
+D031 : +計算明細金額()
+D031 : +調整數量(數量)
+D031 : +更新客製需求(需求)
 class D032["訂單異動紀錄"]
-D032 : +BIGINT 異動ID
-D032 : +BIGINT 訂單ID
-D032 : +VARCHAR（40） 異動類型
-D032 : +TEXT 異動內容
-D032 : +TEXT 操作人
-D032 : +TIMESTAMPTZ 異動時間
+D032 : -BIGINT 異動ID
+D032 : -BIGINT 訂單ID
+D032 : -VARCHAR（40） 異動類型
+D032 : -TEXT 異動內容
+D032 : -TEXT 操作人
+D032 : -TIMESTAMPTZ 異動時間
+D032 : +建立訂單異動(異動內容)
+D032 : +建立異動紀錄(異動內容)
 class D033["出餐工作"]
-D033 : +BIGINT 出餐工作ID
-D033 : +BIGINT 訂單明細ID
-D033 : +VARCHAR（40） 出餐狀態
-D033 : +TIMESTAMPTZ 開始時間
-D033 : +TIMESTAMPTZ 完成時間
+D033 : -BIGINT 出餐工作ID
+D033 : -BIGINT 訂單明細ID
+D033 : -VARCHAR（40） 出餐狀態
+D033 : -TIMESTAMPTZ 開始時間
+D033 : -TIMESTAMPTZ 完成時間
+D033 : +更新出餐狀態(狀態)
+D033 : +開始出餐(時間)
+D033 : +完成出餐(時間)
 class D034["結帳紀錄"]
-D034 : +BIGINT 結帳ID
-D034 : +BIGINT 訂單ID
-D034 : +TEXT 小計
-D034 : +NUMERIC（12，2） 折扣金額
-D034 : +NUMERIC（12，2） 應付金額
-D034 : +NUMERIC（12，2） 實付金額
-D034 : +TIMESTAMPTZ 結帳時間
+D034 : -BIGINT 結帳ID
+D034 : -BIGINT 訂單ID
+D034 : -TEXT 小計
+D034 : -NUMERIC（12，2） 折扣金額
+D034 : -NUMERIC（12，2） 應付金額
+D034 : -NUMERIC（12，2） 實付金額
+D034 : -TIMESTAMPTZ 結帳時間
+D034 : +計算應付金額()
+D034 : +計算折扣(優惠資料)
+D034 : +檢查付款完成(付款交易)
 class D035["付款交易"]
-D035 : +BIGINT 付款交易ID
-D035 : +BIGINT 結帳ID
-D035 : +VARCHAR（40） 付款方式
-D035 : +NUMERIC（12，2） 付款金額
-D035 : +VARCHAR（40） 交易狀態
-D035 : +TIMESTAMPTZ 交易時間
+D035 : -BIGINT 付款交易ID
+D035 : -BIGINT 結帳ID
+D035 : -VARCHAR（40） 付款方式
+D035 : -NUMERIC（12，2） 付款金額
+D035 : -VARCHAR（40） 交易狀態
+D035 : -TIMESTAMPTZ 交易時間
+D035 : +更新交易狀態(交易結果)
+D035 : +判斷付款成功()
+D035 : +記錄付款失敗()
 class D036["金流交易"]
-D036 : +BIGINT 金流交易ID
-D036 : +BIGINT 付款交易ID
-D036 : +VARCHAR（100） 平台交易編號
-D036 : +VARCHAR（100） 請求識別碼
-D036 : +VARCHAR（40） 授權結果
-D036 : +TIMESTAMPTZ 回傳時間
+D036 : -BIGINT 金流交易ID
+D036 : -BIGINT 付款交易ID
+D036 : -VARCHAR（100） 平台交易編號
+D036 : -VARCHAR（100） 請求識別碼
+D036 : -VARCHAR（40） 授權結果
+D036 : -TIMESTAMPTZ 回傳時間
+D036 : +記錄授權結果(授權結果)
+D036 : +檢查請求識別碼(識別碼)
 class D037["付款憑證"]
-D037 : +BIGINT 憑證ID
-D037 : +BIGINT 付款交易ID
-D037 : +VARCHAR（100） 憑證編號
-D037 : +VARCHAR（40） 憑證類型
-D037 : +TIMESTAMPTZ 開立時間
+D037 : -BIGINT 憑證ID
+D037 : -BIGINT 付款交易ID
+D037 : -VARCHAR（100） 憑證編號
+D037 : -VARCHAR（40） 憑證類型
+D037 : -TIMESTAMPTZ 開立時間
+D037 : +記錄憑證資訊(開立時間)
+D037 : +取得憑證資訊()
 class D038["POS交易"]
-D038 : +BIGINT POS交易ID
-D038 : +BIGINT 訂單ID
-D038 : +VARCHAR（100） POS單號
-D038 : +VARCHAR（40） 同步狀態
-D038 : +TIMESTAMPTZ 同步時間
-  class D020["餐點品項"]
-  class D026["桌位"]
+D038 : -BIGINT POS交易ID
+D038 : -BIGINT 訂單ID
+D038 : -VARCHAR（100） POS單號
+D038 : -VARCHAR（40） 同步狀態
+D038 : -TIMESTAMPTZ 同步時間
+D038 : +同步交易(訂單資料)
+D038 : +記錄同步結果(狀態,時間)
+class S002["訂單結帳服務"]
+S002 : +建立訂單(訂單資料)
+S002 : +套用會員優惠(訂單ID,會員ID)
+S002 : +提出付款申請(結帳ID,付款方式)
+S002 : +處理付款回傳(交易結果)
+
 D026 "1" --> "*" D030 : 一對多（桌位－訂單）
 D030 "1" --> "*" D031 : 一對多（訂單－訂單明細）
 D030 "1" --> "*" D032 : 一對多（訂單－異動紀錄）
@@ -1644,6 +1852,9 @@ D034 "1" --> "*" D035 : 一對多（結帳－付款交易）
 D035 "1" --> "0..1" D036 : 一對一（付款－金流交易，至多一筆）
 D035 "1" --> "0..1" D037 : 一對一（付款－付款憑證，至多一筆）
 D020 "1" .. "*" D031 : 一對多（餐點品項－訂單明細）
+S002 ..> D030
+S002 ..> D034
+S002 ..> D035
 ```
 
 **圖 3-19　訂單與結帳管理設計類別圖**
@@ -1655,46 +1866,85 @@ D020 "1" .. "*" D031 : 一對多（餐點品項－訂單明細）
 ```mermaid
 classDiagram
 direction LR
+
+class D002["分店"]
+D002 : -BIGINT 分店ID
+D002 : -VARCHAR（255） 分店名稱
+D002 : -VARCHAR（255） 分店地址
+D002 : -VARCHAR（255） 聯絡電話
+D002 : -VARCHAR（40） 營業狀態
+D002 : +更新營業狀態(狀態)
+D002 : +更新分店資料(地址,電話)
 class D026["桌位"]
-D026 : +BIGINT 桌位ID
-D026 : +BIGINT 分店ID
-D026 : +VARCHAR（255） 桌號
-D026 : +INTEGER 容納人數
-D026 : +VARCHAR（40） 桌位狀態
+D026 : -BIGINT 桌位ID
+D026 : -BIGINT 分店ID
+D026 : -VARCHAR（255） 桌號
+D026 : -INTEGER 容納人數
+D026 : -VARCHAR（40） 桌位狀態
+D026 : +更新桌位狀態(狀態)
+D026 : +檢查容納人數(人數)
 class D027["預約時段"]
-D027 : +BIGINT 時段ID
-D027 : +BIGINT 分店ID
-D027 : +TIMESTAMPTZ 開始時間
-D027 : +TIMESTAMPTZ 結束時間
-D027 : +INTEGER 可預約容量
+D027 : -BIGINT 時段ID
+D027 : -BIGINT 分店ID
+D027 : -TIMESTAMPTZ 開始時間
+D027 : -TIMESTAMPTZ 結束時間
+D027 : -INTEGER 可預約容量
+D027 : +檢查剩餘容量(人數)
+D027 : +判斷時段有效(時間)
 class D028["座位預約"]
-D028 : +BIGINT 預約ID
-D028 : +BIGINT 會員ID
-D028 : +BIGINT 分店ID
-D028 : +BIGINT 預約時段ID
-D028 : +INTEGER 用餐人數
-D028 : +VARCHAR（255） 聯絡資訊
-D028 : +VARCHAR（40） 預約狀態
-D028 : +TIMESTAMPTZ 建立時間
+D028 : -BIGINT 預約ID
+D028 : -BIGINT 會員ID
+D028 : -BIGINT 分店ID
+D028 : -BIGINT 預約時段ID
+D028 : -INTEGER 用餐人數
+D028 : -VARCHAR（255） 聯絡資訊
+D028 : -VARCHAR（40） 預約狀態
+D028 : -TIMESTAMPTZ 建立時間
+D028 : +取消預約()
+D028 : +建立預約(預約資料)
+D028 : +修改預約(時段,人數)
+D028 : +辦理報到()
 class D029["候位紀錄"]
-D029 : +BIGINT 候位ID
-D029 : +BIGINT 會員ID
-D029 : +BIGINT 分店ID
-D029 : +INTEGER 候位號碼
-D029 : +INTEGER 用餐人數
-D029 : +TIMESTAMPTZ 登記時間
-D029 : +VARCHAR（40） 候位狀態
+D029 : -BIGINT 候位ID
+D029 : -BIGINT 會員ID
+D029 : -BIGINT 分店ID
+D029 : -INTEGER 候位號碼
+D029 : -INTEGER 用餐人數
+D029 : -TIMESTAMPTZ 登記時間
+D029 : -VARCHAR（40） 候位狀態
+D029 : +更新候位狀態(狀態)
+D029 : +登記候位(用餐人數)
+D029 : +叫號()
+D029 : +安排入座(桌位ID)
+D029 : +取消候位()
+class D039["會員"]
+D039 : -BIGINT 會員ID
+D039 : -VARCHAR（255） 姓名
+D039 : -VARCHAR（255） 聯絡電話
+D039 : -VARCHAR（255） 電子郵件
+D039 : -VARCHAR（40） 帳號狀態
+D039 : -TIMESTAMPTZ 註冊時間
+D039 : +更新會員資料(聯絡資訊)
+D039 : +更新帳號狀態(狀態)
+D039 : +更新聯絡資料(電話,郵件)
 class D063["可預約座位資訊（計算結果）"]
-D063 : +BIGINT 預約時段ID
-D063 : +INTEGER 可預約名額
-D063 : +TIMESTAMPTZ 計算時間
+D063 : -BIGINT 預約時段ID
+D063 : -INTEGER 可預約名額
+D063 : -TIMESTAMPTZ 計算時間
+D063 : +計算可預約名額(時段)
+D063 : +更新可預約名額(來源資料)
 class D064["候位進度與叫號資訊（計算結果）"]
-D064 : +BIGINT 候位ID
-D064 : +INTEGER 目前叫號
-D064 : +INTERVAL 預估等待時間
-D064 : +TIMESTAMPTZ 計算時間
-  class D002["分店"]
-  class D039["會員"]
+D064 : -BIGINT 候位ID
+D064 : -INTEGER 目前叫號
+D064 : -INTERVAL 預估等待時間
+D064 : -TIMESTAMPTZ 計算時間
+D064 : +更新預估等待時間(候位紀錄)
+D064 : +取得目前叫號()
+class S003["預約候位服務"]
+S003 : +建立預約(時段ID,人數)
+S003 : +登記候位(分店ID,人數)
+S003 : +安排入座(候位ID,桌位ID)
+
 D002 "1" --> "*" D026 : 一對多（分店－桌位）
 D002 "1" --> "*" D027 : 一對多（分店－預約時段）
 D002 "1" --> "*" D028 : 一對多（分店－座位預約）
@@ -1705,6 +1955,8 @@ D039 "1" .. "*" D029 : 一對多（會員－候位紀錄）
 D027 "*" .. "*" D063 : 多對多（預約時段－可預約座位資訊）
 D028 "*" .. "*" D063 : 多對多（座位預約－可預約座位資訊）
 D029 "*" .. "*" D064 : 多對多（候位紀錄－候位進度資訊）
+S003 ..> D028
+S003 ..> D029
 ```
 
 **圖 3-20　預約與候位管理設計類別圖**
@@ -1716,83 +1968,133 @@ D029 "*" .. "*" D064 : 多對多（候位紀錄－候位進度資訊）
 ```mermaid
 classDiagram
 direction LR
+
+class D001["總店"]
+D001 : -BIGINT 總店ID
+D001 : -VARCHAR（255） 總店名稱
+D001 : +查詢分店(分店ID)
+D001 : +更新總店名稱(名稱)
+class D003["員工"]
+D003 : -BIGINT 員工ID
+D003 : -BIGINT 分店ID
+D003 : -VARCHAR（255） 姓名
+D003 : -VARCHAR（40） 聯絡方式
+D003 : -DATE 到職日期
+D003 : -VARCHAR（40） 在職狀態
+D003 : +更新員工資料(姓名,聯絡方式)
+D003 : +更新在職狀態(狀態)
+D003 : +判斷在職(日期)
+class D025["促銷活動"]
+D025 : -BIGINT 活動ID
+D025 : -VARCHAR（255） 活動名稱
+D025 : -TEXT 優惠條件
+D025 : -TIMESTAMPTZ 開始時間
+D025 : -TIMESTAMPTZ 結束時間
+D025 : -VARCHAR（40） 活動狀態
+D025 : +檢查優惠資格(訂單)
+D025 : +判斷活動有效(時間)
 class D039["會員"]
-D039 : +BIGINT 會員ID
-D039 : +VARCHAR（255） 姓名
-D039 : +VARCHAR（255） 聯絡電話
-D039 : +VARCHAR（255） 電子郵件
-D039 : +VARCHAR（40） 帳號狀態
-D039 : +TIMESTAMPTZ 註冊時間
+D039 : -BIGINT 會員ID
+D039 : -VARCHAR（255） 姓名
+D039 : -VARCHAR（255） 聯絡電話
+D039 : -VARCHAR（255） 電子郵件
+D039 : -VARCHAR（40） 帳號狀態
+D039 : -TIMESTAMPTZ 註冊時間
+D039 : +更新會員資料(聯絡資訊)
+D039 : +更新帳號狀態(狀態)
+D039 : +更新聯絡資料(電話,郵件)
 class D040["會員點數紀錄"]
-D040 : +BIGINT 點數紀錄ID
-D040 : +BIGINT 會員ID
-D040 : +BIGINT 訂單ID
-D040 : +VARCHAR（40） 異動類型
-D040 : +NUMERIC（12，3） 點數數量
-D040 : +TIMESTAMPTZ 異動時間
-D040 : +TIMESTAMPTZ 到期時間
+D040 : -BIGINT 點數紀錄ID
+D040 : -BIGINT 會員ID
+D040 : -BIGINT 訂單ID
+D040 : -VARCHAR（40） 異動類型
+D040 : -NUMERIC（12，3） 點數數量
+D040 : -TIMESTAMPTZ 異動時間
+D040 : -TIMESTAMPTZ 到期時間
+D040 : +計算有效點數(日期)
+D040 : +判斷點數到期(日期)
 class D041["集點規則"]
-D041 : +BIGINT 規則ID
-D041 : +TEXT 消費門檻
-D041 : +NUMERIC（12，3） 點數數量
-D041 : +TEXT 兌換規則
-D041 : +TIMESTAMPTZ 生效時間
-D041 : +TIMESTAMPTZ 到期時間
+D041 : -BIGINT 規則ID
+D041 : -TEXT 消費門檻
+D041 : -NUMERIC（12，3） 點數數量
+D041 : -TEXT 兌換規則
+D041 : -TIMESTAMPTZ 生效時間
+D041 : -TIMESTAMPTZ 到期時間
+D041 : +計算可得點數(消費金額)
+D041 : +檢查兌換條件(點數)
 class D042["優惠券"]
-D042 : +BIGINT 優惠券ID
-D042 : +BIGINT 會員ID
-D042 : +BIGINT 活動ID
-D042 : +TEXT 優惠內容
-D042 : +TEXT 使用條件
-D042 : +TIMESTAMPTZ 生效時間
-D042 : +TIMESTAMPTZ 到期時間
-D042 : +VARCHAR（40） 使用狀態
+D042 : -BIGINT 優惠券ID
+D042 : -BIGINT 會員ID
+D042 : -BIGINT 活動ID
+D042 : -TEXT 優惠內容
+D042 : -TEXT 使用條件
+D042 : -TIMESTAMPTZ 生效時間
+D042 : -TIMESTAMPTZ 到期時間
+D042 : -VARCHAR（40） 使用狀態
+D042 : +檢查使用條件(訂單)
+D042 : +判斷優惠券有效(時間)
+D042 : +標記已使用()
 class D043["優惠券核銷紀錄"]
-D043 : +BIGINT 核銷ID
-D043 : +BIGINT 優惠券ID
-D043 : +BIGINT 會員ID
-D043 : +BIGINT 訂單ID
-D043 : +TIMESTAMPTZ 核銷時間
+D043 : -BIGINT 核銷ID
+D043 : -BIGINT 優惠券ID
+D043 : -BIGINT 會員ID
+D043 : -BIGINT 訂單ID
+D043 : -TIMESTAMPTZ 核銷時間
+D043 : +記錄核銷(訂單ID)
+D043 : +檢查重複核銷(訂單ID)
 class D044["滿意度問卷"]
-D044 : +BIGINT 問卷ID
-D044 : +BIGINT 總店ID
-D044 : +VARCHAR（255） 問卷名稱
-D044 : +VARCHAR（40） 發布狀態
-D044 : +TIMESTAMPTZ 生效時間
-D044 : +TIMESTAMPTZ 到期時間
+D044 : -BIGINT 問卷ID
+D044 : -BIGINT 總店ID
+D044 : -VARCHAR（255） 問卷名稱
+D044 : -VARCHAR（40） 發布狀態
+D044 : -TIMESTAMPTZ 生效時間
+D044 : -TIMESTAMPTZ 到期時間
+D044 : +發布問卷(生效時間)
+D044 : +新增題目(題目)
+D044 : +停止發布()
 class D045["問卷題目"]
-D045 : +BIGINT 題目ID
-D045 : +BIGINT 問卷ID
-D045 : +TEXT 題目內容
-D045 : +VARCHAR（40） 題目類型
-D045 : +INTEGER 排序
+D045 : -BIGINT 題目ID
+D045 : -BIGINT 問卷ID
+D045 : -TEXT 題目內容
+D045 : -VARCHAR（40） 題目類型
+D045 : -INTEGER 排序
+D045 : +更新題目(題目內容)
+D045 : +新增選項(選項)
+D045 : +檢查題目類型()
 class D046["題目選項"]
-D046 : +BIGINT 選項ID
-D046 : +BIGINT 題目ID
-D046 : +TEXT 選項內容
-D046 : +INTEGER 排序
+D046 : -BIGINT 選項ID
+D046 : -BIGINT 題目ID
+D046 : -TEXT 選項內容
+D046 : -INTEGER 排序
+D046 : +調整選項排序(順序)
+D046 : +更新選項內容(內容)
 class D047["問卷填答"]
-D047 : +BIGINT 填答ID
-D047 : +BIGINT 問卷ID
-D047 : +BIGINT 會員ID
-D047 : +BIGINT 分店ID
-D047 : +BIGINT 訂單ID
-D047 : +TIMESTAMPTZ 填答時間
+D047 : -BIGINT 填答ID
+D047 : -BIGINT 問卷ID
+D047 : -BIGINT 會員ID
+D047 : -BIGINT 分店ID
+D047 : -BIGINT 訂單ID
+D047 : -TIMESTAMPTZ 填答時間
+D047 : +提交填答(答案)
+D047 : +檢查填答完整性(題目清單)
 class D048["問卷答案"]
-D048 : +BIGINT 答案ID
-D048 : +BIGINT 填答ID
-D048 : +BIGINT 題目ID
-D048 : +BIGINT 選項ID
-D048 : +TEXT 文字意見
+D048 : -BIGINT 答案ID
+D048 : -BIGINT 填答ID
+D048 : -BIGINT 題目ID
+D048 : -BIGINT 選項ID
+D048 : -TEXT 文字意見
+D048 : +檢查答案(題目)
+D048 : +儲存文字意見(意見)
+D048 : +設定選項(選項ID)
 class D049["問卷回覆"]
-D049 : +BIGINT 回覆ID
-D049 : +BIGINT 填答ID
-D049 : +BIGINT 員工ID
-D049 : +TEXT 回覆內容
-D049 : +TIMESTAMPTZ 回覆時間
-  class D001["總店"]
-  class D003["員工"]
-  class D025["促銷活動"]
+D049 : -BIGINT 回覆ID
+D049 : -BIGINT 填答ID
+D049 : -BIGINT 員工ID
+D049 : -TEXT 回覆內容
+D049 : -TIMESTAMPTZ 回覆時間
+D049 : +新增回覆(回覆內容)
+D049 : +判斷是否已回覆()
+
 D001 "1" --> "*" D041 : 一對多（總店－集點規則）
 D001 "1" --> "*" D044 : 一對多（總店－問卷）
 D025 "1" .. "*" D042 : 一對多（活動－優惠券）
@@ -1819,93 +2121,156 @@ D003 "1" .. "*" D049 : 一對多（員工－問卷回覆）
 ```mermaid
 classDiagram
 direction LR
+
+class D001["總店"]
+D001 : -BIGINT 總店ID
+D001 : -VARCHAR（255） 總店名稱
+D001 : +查詢分店(分店ID)
+D001 : +更新總店名稱(名稱)
+class D002["分店"]
+D002 : -BIGINT 分店ID
+D002 : -VARCHAR（255） 分店名稱
+D002 : -VARCHAR（255） 分店地址
+D002 : -VARCHAR（255） 聯絡電話
+D002 : -VARCHAR（40） 營業狀態
+D002 : +更新營業狀態(狀態)
+D002 : +更新分店資料(地址,電話)
+class D020["餐點品項"]
+D020 : -BIGINT 品項ID
+D020 : -BIGINT 菜單ID
+D020 : -BIGINT 分類ID
+D020 : -VARCHAR（255） 餐點名稱
+D020 : -TEXT 餐點說明
+D020 : -VARCHAR（40） 品項狀態
+D020 : +更新品項狀態(狀態)
+D020 : +更新餐點資料(名稱,說明)
+D020 : +判斷可點餐(供應狀態)
 class D050["原物料"]
-D050 : +BIGINT 原物料ID
-D050 : +VARCHAR（255） 原物料名稱
-D050 : +VARCHAR（40） 計量單位
-D050 : +VARCHAR（40） 原物料狀態
+D050 : -BIGINT 原物料ID
+D050 : -VARCHAR（255） 原物料名稱
+D050 : -VARCHAR（40） 計量單位
+D050 : -VARCHAR（40） 原物料狀態
+D050 : +更新原物料狀態(狀態)
+D050 : +更新計量單位(單位)
 class D051["分店庫存"]
-D051 : +BIGINT 庫存ID
-D051 : +BIGINT 分店ID
-D051 : +BIGINT 原物料ID
-D051 : +NUMERIC（12，3） 現有數量
-D051 : +NUMERIC（12，3） 安全庫存水位
-D051 : +TIMESTAMPTZ 最後盤點時間
+D051 : -BIGINT 庫存ID
+D051 : -BIGINT 分店ID
+D051 : -BIGINT 原物料ID
+D051 : -NUMERIC（12，3） 現有數量
+D051 : -NUMERIC（12，3） 安全庫存水位
+D051 : -TIMESTAMPTZ 最後盤點時間
+D051 : +檢查低庫存()
+D051 : +調整庫存(異動數量)
+D051 : +更新安全水位(水位)
+D051 : +檢查可用數量(需求量)
 class D052["庫存異動紀錄"]
-D052 : +BIGINT 異動ID
-D052 : +BIGINT 庫存ID
-D052 : +VARCHAR（40） 異動類型
-D052 : +NUMERIC（12，3） 異動數量
-D052 : +BIGINT 來源單據ID
-D052 : +TEXT 操作人
-D052 : +TIMESTAMPTZ 異動時間
+D052 : -BIGINT 異動ID
+D052 : -BIGINT 庫存ID
+D052 : -VARCHAR（40） 異動類型
+D052 : -NUMERIC（12，3） 異動數量
+D052 : -BIGINT 來源單據ID
+D052 : -TEXT 操作人
+D052 : -TIMESTAMPTZ 異動時間
+D052 : +記錄庫存異動(異動數量)
+D052 : +檢查異動來源(來源單據ID)
 class D053["低庫存警示"]
-D053 : +BIGINT 警示ID
-D053 : +BIGINT 庫存ID
-D053 : +NUMERIC（12，3） 觸發數量
-D053 : +VARCHAR（40） 處理狀態
-D053 : +TIMESTAMPTZ 建立時間
-D053 : +TIMESTAMPTZ 處理時間
+D053 : -BIGINT 警示ID
+D053 : -BIGINT 庫存ID
+D053 : -NUMERIC（12，3） 觸發數量
+D053 : -VARCHAR（40） 處理狀態
+D053 : -TIMESTAMPTZ 建立時間
+D053 : -TIMESTAMPTZ 處理時間
+D053 : +確認警示(處理狀態)
+D053 : +解除警示()
+D053 : +忽略警示()
 class D054["備料通知"]
-D054 : +BIGINT 備料通知ID
-D054 : +BIGINT 分店ID
-D054 : +BIGINT 採購單ID
-D054 : +BIGINT 原物料ID
-D054 : +NUMERIC（12，3） 需求數量
-D054 : +VARCHAR（40） 通知狀態
-D054 : +TIMESTAMPTZ 建立時間
+D054 : -BIGINT 備料通知ID
+D054 : -BIGINT 分店ID
+D054 : -BIGINT 採購單ID
+D054 : -BIGINT 原物料ID
+D054 : -NUMERIC（12，3） 需求數量
+D054 : -VARCHAR（40） 通知狀態
+D054 : -TIMESTAMPTZ 建立時間
+D054 : +記錄送出時間(通知時間)
+D054 : +確認通知()
+D054 : +完成備料()
 class D055["供應商"]
-D055 : +BIGINT 供應商ID
-D055 : +BIGINT 總店ID
-D055 : +VARCHAR（255） 供應商名稱
-D055 : +VARCHAR（255） 聯絡資訊
-D055 : +VARCHAR（40） 供應商狀態
+D055 : -BIGINT 供應商ID
+D055 : -BIGINT 總店ID
+D055 : -VARCHAR（255） 供應商名稱
+D055 : -VARCHAR（255） 聯絡資訊
+D055 : -VARCHAR（40） 供應商狀態
+D055 : +更新合作狀態(狀態)
+D055 : +更新聯絡資訊(聯絡資訊)
 class D056["供應商品項"]
-D056 : +BIGINT 供應商品項ID
-D056 : +BIGINT 供應商ID
-D056 : +BIGINT 原物料ID
-D056 : +NUMERIC（12，2） 供應商報價
-D056 : +TEXT 最小訂購量
-D056 : +INTEGER 供貨天數
+D056 : -BIGINT 供應商品項ID
+D056 : -BIGINT 供應商ID
+D056 : -BIGINT 原物料ID
+D056 : -NUMERIC（12，2） 供應商報價
+D056 : -TEXT 最小訂購量
+D056 : -INTEGER 供貨天數
+D056 : +計算供貨金額(數量)
+D056 : +更新報價(報價)
+D056 : +檢查最小訂購量(數量)
 class D057["採購單"]
-D057 : +BIGINT 採購單ID
-D057 : +BIGINT 分店ID
-D057 : +BIGINT 供應商ID
-D057 : +BIGINT 員工ID
-D057 : +DATE 採購日期
-D057 : +VARCHAR（40） 採購狀態
-D057 : +DATE 預計到貨日
+D057 : -BIGINT 採購單ID
+D057 : -BIGINT 分店ID
+D057 : -BIGINT 供應商ID
+D057 : -BIGINT 員工ID
+D057 : -DATE 採購日期
+D057 : -VARCHAR（40） 採購狀態
+D057 : -DATE 預計到貨日
+D057 : +送審採購單()
+D057 : +核准採購()
+D057 : +拒絕採購()
+D057 : +取消採購()
+D057 : +更新到貨進度(驗收明細)
 class D058["採購明細"]
-D058 : +BIGINT 採購明細ID
-D058 : +BIGINT 採購單ID
-D058 : +BIGINT 原物料ID
-D058 : +NUMERIC（12，3） 採購數量
-D058 : +NUMERIC（12，2） 採購單價
+D058 : -BIGINT 採購明細ID
+D058 : -BIGINT 採購單ID
+D058 : -BIGINT 原物料ID
+D058 : -NUMERIC（12，3） 採購數量
+D058 : -NUMERIC（12，2） 採購單價
+D058 : +計算採購金額()
+D058 : +調整採購數量(數量)
+D058 : +檢查到貨數量(實到數量)
 class D059["出貨紀錄"]
-D059 : +BIGINT 出貨紀錄ID
-D059 : +BIGINT 採購單ID
-D059 : +BIGINT 供應商ID
-D059 : +VARCHAR（255） 原物料名稱快照
-D059 : +TIMESTAMPTZ 出貨時間
-D059 : +DATE 預計到貨日
-D059 : +VARCHAR（40） 到貨狀態
+D059 : -BIGINT 出貨紀錄ID
+D059 : -BIGINT 採購單ID
+D059 : -BIGINT 供應商ID
+D059 : -VARCHAR（255） 原物料名稱快照
+D059 : -TIMESTAMPTZ 出貨時間
+D059 : -DATE 預計到貨日
+D059 : -VARCHAR（40） 到貨狀態
+D059 : +更新到貨狀態(狀態)
+D059 : +登錄出貨(出貨資料)
+D059 : +更新預計到貨日(日期)
 class D060["進貨驗收單"]
-D060 : +BIGINT 驗收單ID
-D060 : +BIGINT 採購單ID
-D060 : +BIGINT 分店ID
-D060 : +BIGINT 員工ID
-D060 : +TIMESTAMPTZ 到貨時間
-D060 : +VARCHAR（40） 驗收狀態
+D060 : -BIGINT 驗收單ID
+D060 : -BIGINT 採購單ID
+D060 : -BIGINT 分店ID
+D060 : -BIGINT 員工ID
+D060 : -TIMESTAMPTZ 到貨時間
+D060 : -VARCHAR（40） 驗收狀態
+D060 : +確認驗收結果(驗收結果)
+D060 : +開始驗收()
+D060 : +彙整驗收明細(明細清單)
 class D061["進貨驗收明細"]
-D061 : +BIGINT 驗收明細ID
-D061 : +BIGINT 驗收單ID
-D061 : +BIGINT 採購明細ID
-D061 : +NUMERIC（12，3） 實到數量
-D061 : +NUMERIC（12，3） 驗收數量
-D061 : +VARCHAR（40） 驗收結果
-  class D001["總店"]
-  class D002["分店"]
-  class D020["餐點品項"]
+D061 : -BIGINT 驗收明細ID
+D061 : -BIGINT 驗收單ID
+D061 : -BIGINT 採購明細ID
+D061 : -NUMERIC（12，3） 實到數量
+D061 : -NUMERIC（12，3） 驗收數量
+D061 : -VARCHAR（40） 驗收結果
+D061 : +計算合格數量()
+D061 : +記錄實到數量(數量)
+D061 : +判斷驗收結果()
+class S004["庫存採購服務"]
+S004 : +建立採購單(供應商ID,明細)
+S004 : +完成進貨驗收(驗收單ID)
+S004 : +依訂單計算備料需求(訂單ID)
+
+D001 "1" --> "*" D002 : 一對多（總店－分店）
 D001 "1" --> "*" D055 : 一對多（總店－供應商）
 D002 "1" --> "*" D051 : 一對多（分店－分店庫存）
 D002 "1" --> "*" D057 : 一對多（分店－採購單）
@@ -1922,50 +2287,126 @@ D055 "1" .. "*" D057 : 一對多（供應商－採購單）
 D057 "1" .. "*" D054 : 一對多（採購單－備料通知）
 D050 "1" .. "*" D054 : 一對多（原物料－備料通知）
 D020 "*" .. "*" D050 : 多對多（餐點品項－原物料，經食譜明細）
+S004 ..> D051
+S004 ..> D057
+S004 ..> D060
 ```
 
 **圖 3-22　庫存與採購管理設計類別圖**
 
 #### 3.4.8 報表與稽核
 
-如圖 3-23 所示，報表匯出與操作稽核紀錄參照員工，營運分析報表則由相關營運資料計算。
+如圖 3-23 所示，報表匯出與操作稽核紀錄參照員工，並透過排班紀錄與班表建立關聯。營運分析報表由相關營運資料計算。
 
 ```mermaid
 classDiagram
 direction LR
+
+class D003["員工"]
+D003 : -BIGINT 員工ID
+D003 : -BIGINT 分店ID
+D003 : -VARCHAR（255） 姓名
+D003 : -VARCHAR（40） 聯絡方式
+D003 : -DATE 到職日期
+D003 : -VARCHAR（40） 在職狀態
+D003 : +更新員工資料(姓名,聯絡方式)
+D003 : +更新在職狀態(狀態)
+D003 : +判斷在職(日期)
+class D010["班表"]
+D010 : -BIGINT 班表ID
+D010 : -BIGINT 分店ID
+D010 : -DATERANGE 排班期間
+D010 : -VARCHAR（40） 發布狀態
+D010 : -TIMESTAMPTZ 發布時間
+D010 : +發布班表(發布時間)
+D010 : +新增排班紀錄(排班紀錄)
+D010 : +檢查發布條件()
+class D012["排班紀錄"]
+D012 : -BIGINT 排班紀錄ID
+D012 : -BIGINT 班表ID
+D012 : -BIGINT 員工ID
+D012 : -BIGINT 班次ID
+D012 : -DATE 排班日期
+D012 : -VARCHAR（40） 排班狀態
+D012 : +調整班次(班次ID)
+D012 : +取消排班()
 class D017["報表匯出紀錄"]
-D017 : +BIGINT 匯出紀錄ID
-D017 : +BIGINT 員工ID
-D017 : +VARCHAR（40） 報表類型
-D017 : +DATERANGE 資料期間
-D017 : +TIMESTAMPTZ 匯出時間
-D017 : +VARCHAR（255） 檔案參照
+D017 : -BIGINT 匯出紀錄ID
+D017 : -BIGINT 員工ID
+D017 : -VARCHAR（40） 報表類型
+D017 : -DATERANGE 資料期間
+D017 : -TIMESTAMPTZ 匯出時間
+D017 : -VARCHAR（255） 檔案參照
+D017 : +記錄匯出(報表資料)
+D017 : +記錄匯出結果(檔案參照)
 class D018["操作稽核紀錄"]
-D018 : +BIGINT 稽核紀錄ID
-D018 : +BIGINT 員工ID
-D018 : +VARCHAR（40） 操作類型
-D018 : +VARCHAR（40） 資料類型
-D018 : +VARCHAR（100） 資料識別碼
-D018 : +TEXT 操作內容
-D018 : +VARCHAR（40） 操作結果
-D018 : +TIMESTAMPTZ 操作時間
+D018 : -BIGINT 稽核紀錄ID
+D018 : -BIGINT 員工ID
+D018 : -VARCHAR（40） 操作類型
+D018 : -VARCHAR（40） 資料類型
+D018 : -VARCHAR（100） 資料識別碼
+D018 : -TEXT 操作內容
+D018 : -VARCHAR（40） 操作結果
+D018 : -TIMESTAMPTZ 操作時間
+D018 : +記錄操作(操作內容)
+D018 : +記錄操作結果(結果)
+class D030["訂單"]
+D030 : -BIGINT 訂單ID
+D030 : -BIGINT 分店ID
+D030 : -BIGINT 桌位ID
+D030 : -TIMESTAMPTZ 建立時間
+D030 : -VARCHAR（40） 訂單狀態
+D030 : +新增明細(訂單明細)
+D030 : +確認訂單()
+D030 : +開始製作()
+D030 : +完成出餐()
+D030 : +完成訂單()
+D030 : +取消訂單()
+D030 : +檢查可修改()
+class D039["會員"]
+D039 : -BIGINT 會員ID
+D039 : -VARCHAR（255） 姓名
+D039 : -VARCHAR（255） 聯絡電話
+D039 : -VARCHAR（255） 電子郵件
+D039 : -VARCHAR（40） 帳號狀態
+D039 : -TIMESTAMPTZ 註冊時間
+D039 : +更新會員資料(聯絡資訊)
+D039 : +更新帳號狀態(狀態)
+D039 : +更新聯絡資料(電話,郵件)
+class D051["分店庫存"]
+D051 : -BIGINT 庫存ID
+D051 : -BIGINT 分店ID
+D051 : -BIGINT 原物料ID
+D051 : -NUMERIC（12，3） 現有數量
+D051 : -NUMERIC（12，3） 安全庫存水位
+D051 : -TIMESTAMPTZ 最後盤點時間
+D051 : +檢查低庫存()
+D051 : +調整庫存(異動數量)
+D051 : +更新安全水位(水位)
+D051 : +檢查可用數量(需求量)
 class D062["營運分析報表（計算結果）"]
-D062 : +DATERANGE 報表期間
-D062 : +NUMERIC（12，2） 營業額
-D062 : +JSONB 熱銷品項
-D062 : +JSONB 人力統計
-D062 : +JSONB 庫存統計
-  class D003["員工"]
-  class D010["班表"]
-  class D030["訂單"]
-  class D039["會員"]
-  class D051["分店庫存"]
+D062 : -DATERANGE 報表期間
+D062 : -NUMERIC（12，2） 營業額
+D062 : -JSONB 熱銷品項
+D062 : -JSONB 人力統計
+D062 : -JSONB 庫存統計
+D062 : +彙整營運指標(期間)
+D062 : +計算營業額(訂單資料)
+D062 : +統計熱銷品項(訂單資料)
+class S005["報表查詢服務"]
+S005 : +查詢營運報表(期間,授權範圍)
+S005 : +匯出營運報表(報表資料)
+S005 : +檢查查詢權限(員工ID,範圍)
+
 D003 "1" --> "*" D017 : 一對多（員工－報表匯出紀錄）
 D003 "1" --> "*" D018 : 一對多（員工－操作稽核紀錄）
+D010 "1" --> "*" D012 : 一對多（班表－排班紀錄）
 D030 "*" .. "*" D062 : 多對多（訂單－營運分析報表）
 D010 "*" .. "*" D062 : 多對多（班表－營運分析報表）
 D051 "*" .. "*" D062 : 多對多（庫存－營運分析報表）
 D039 "*" .. "*" D062 : 多對多（會員－營運分析報表）
+S005 ..> D062
+S005 ..> D017
 ```
 
 **圖 3-23　報表與稽核設計類別圖**
@@ -2347,444 +2788,631 @@ stateDiagram-v2
 
 ## 附錄 B 完整設計類別圖
 
-完整圖呈現 64 個類別及其關係，供核對模組間連結。各模組的屬性與關係亦可參閱第 3.4 節。
+完整圖呈現 64 個資料類別、5 個服務類別及其關係，供核對第 3.4 節總覽與七張模組圖。相同編號代表相同類別，服務類別以 S001 至 S005 標示。
 
 ```mermaid
 classDiagram
 direction LR
 
 class D001["總店"]
-D001 : +BIGINT 總店ID
-D001 : +VARCHAR（255） 總店名稱
+D001 : -BIGINT 總店ID
+D001 : -VARCHAR（255） 總店名稱
+D001 : +查詢分店(分店ID)
+D001 : +更新總店名稱(名稱)
 class D002["分店"]
-D002 : +BIGINT 分店ID
-D002 : +VARCHAR（255） 分店名稱
-D002 : +VARCHAR（255） 分店地址
-D002 : +VARCHAR（255） 聯絡電話
-D002 : +VARCHAR（40） 營業狀態
+D002 : -BIGINT 分店ID
+D002 : -VARCHAR（255） 分店名稱
+D002 : -VARCHAR（255） 分店地址
+D002 : -VARCHAR（255） 聯絡電話
+D002 : -VARCHAR（40） 營業狀態
+D002 : +更新營業狀態(狀態)
+D002 : +更新分店資料(地址,電話)
 class D003["員工"]
-D003 : +BIGINT 員工ID
-D003 : +BIGINT 分店ID
-D003 : +VARCHAR（255） 姓名
-D003 : +VARCHAR（40） 聯絡方式
-D003 : +DATE 到職日期
-D003 : +VARCHAR（40） 在職狀態
+D003 : -BIGINT 員工ID
+D003 : -BIGINT 分店ID
+D003 : -VARCHAR（255） 姓名
+D003 : -VARCHAR（40） 聯絡方式
+D003 : -DATE 到職日期
+D003 : -VARCHAR（40） 在職狀態
+D003 : +更新員工資料(姓名,聯絡方式)
+D003 : +更新在職狀態(狀態)
+D003 : +判斷在職(日期)
 class D004["角色"]
-D004 : +BIGINT 角色ID
-D004 : +VARCHAR（255） 角色名稱
-D004 : +TEXT 權限範圍
+D004 : -BIGINT 角色ID
+D004 : -VARCHAR（255） 角色名稱
+D004 : -TEXT 權限範圍
+D004 : +檢查權限(操作類型)
+D004 : +取得權限範圍()
 class D005["員工角色"]
-D005 : +BIGINT 員工ID
-D005 : +BIGINT 角色ID
-D005 : +BIGINT 分店ID
-D005 : +DATE 生效日期
-D005 : +DATE 失效日期
+D005 : -BIGINT 員工ID
+D005 : -BIGINT 角色ID
+D005 : -BIGINT 分店ID
+D005 : -DATE 生效日期
+D005 : -DATE 失效日期
+D005 : +判斷角色有效(日期)
+D005 : +判斷分店角色(分店ID,日期)
 class D006["薪資規則"]
-D006 : +BIGINT 薪資規則ID
-D006 : +VARCHAR（255） 職位
-D006 : +NUMRANGE 薪資級距
-D006 : +NUMERIC（12，2） 時薪標準
-D006 : +DATE 生效日期
-D006 : +DATE 失效日期
+D006 : -BIGINT 薪資規則ID
+D006 : -VARCHAR（255） 職位
+D006 : -NUMRANGE 薪資級距
+D006 : -NUMERIC（12，2） 時薪標準
+D006 : -DATE 生效日期
+D006 : -DATE 失效日期
+D006 : +計算薪資(工時)
+D006 : +判斷規則有效(日期)
 class D007["薪資紀錄"]
-D007 : +BIGINT 薪資紀錄ID
-D007 : +BIGINT 員工ID
-D007 : +DATERANGE 結算期間
-D007 : +NUMERIC（12，3） 工時
-D007 : +NUMERIC（12，2） 計算金額
-D007 : +VARCHAR（40） 核發狀態
-D007 : +TIMESTAMPTZ 核發時間
+D007 : -BIGINT 薪資紀錄ID
+D007 : -BIGINT 員工ID
+D007 : -DATERANGE 結算期間
+D007 : -NUMERIC（12，3） 工時
+D007 : -NUMERIC（12，2） 計算金額
+D007 : -VARCHAR（40） 核發狀態
+D007 : -TIMESTAMPTZ 核發時間
+D007 : +核發薪資(核發時間)
+D007 : +檢查核發狀態()
 class D008["出勤紀錄"]
-D008 : +BIGINT 出勤紀錄ID
-D008 : +BIGINT 員工ID
-D008 : +TIMESTAMPTZ 上班時間
-D008 : +TIMESTAMPTZ 下班時間
-D008 : +VARCHAR（40） 出勤狀態
-D008 : +TEXT 異常註記
+D008 : -BIGINT 出勤紀錄ID
+D008 : -BIGINT 員工ID
+D008 : -TIMESTAMPTZ 上班時間
+D008 : -TIMESTAMPTZ 下班時間
+D008 : -VARCHAR（40） 出勤狀態
+D008 : -TEXT 異常註記
+D008 : +記錄下班(下班時間)
+D008 : +記錄上班(上班時間)
+D008 : +計算工時()
 class D009["出勤補登申請"]
-D009 : +BIGINT 補登申請ID
-D009 : +BIGINT 員工ID
-D009 : +DATE 申請日期
-D009 : +TEXT 修正內容
-D009 : +TEXT 申請原因
-D009 : +VARCHAR（40） 審核狀態
-D009 : +TEXT 審核人
-D009 : +TIMESTAMPTZ 審核時間
+D009 : -BIGINT 補登申請ID
+D009 : -BIGINT 員工ID
+D009 : -DATE 申請日期
+D009 : -TEXT 修正內容
+D009 : -TEXT 申請原因
+D009 : -VARCHAR（40） 審核狀態
+D009 : -TEXT 審核人
+D009 : -TIMESTAMPTZ 審核時間
+D009 : +審核補登(審核結果)
+D009 : +提出補登(修正內容,原因)
+D009 : +撤回申請()
 class D010["班表"]
-D010 : +BIGINT 班表ID
-D010 : +BIGINT 分店ID
-D010 : +DATERANGE 排班期間
-D010 : +VARCHAR（40） 發布狀態
-D010 : +TIMESTAMPTZ 發布時間
+D010 : -BIGINT 班表ID
+D010 : -BIGINT 分店ID
+D010 : -DATERANGE 排班期間
+D010 : -VARCHAR（40） 發布狀態
+D010 : -TIMESTAMPTZ 發布時間
+D010 : +發布班表(發布時間)
+D010 : +新增排班紀錄(排班紀錄)
+D010 : +檢查發布條件()
 class D011["班次"]
-D011 : +BIGINT 班次ID
-D011 : +VARCHAR（40） 班次名稱
-D011 : +TIME 上班時間
-D011 : +TIME 下班時間
-D011 : +INTERVAL 休息時間
+D011 : -BIGINT 班次ID
+D011 : -VARCHAR（40） 班次名稱
+D011 : -TIME 上班時間
+D011 : -TIME 下班時間
+D011 : -INTERVAL 休息時間
+D011 : +計算班次工時()
+D011 : +判斷時段重疊(班次)
 class D012["排班紀錄"]
-D012 : +BIGINT 排班紀錄ID
-D012 : +BIGINT 班表ID
-D012 : +BIGINT 員工ID
-D012 : +BIGINT 班次ID
-D012 : +DATE 排班日期
-D012 : +VARCHAR（40） 排班狀態
+D012 : -BIGINT 排班紀錄ID
+D012 : -BIGINT 班表ID
+D012 : -BIGINT 員工ID
+D012 : -BIGINT 班次ID
+D012 : -DATE 排班日期
+D012 : -VARCHAR（40） 排班狀態
+D012 : +調整班次(班次ID)
+D012 : +取消排班()
 class D013["員工排班需求"]
-D013 : +BIGINT 需求ID
-D013 : +BIGINT 員工ID
-D013 : +DATE 指定上班日
-D013 : +DATE 指定休息日
-D013 : +VARCHAR（40） 可工作時段
-D013 : +TIMESTAMPTZ 提交時間
+D013 : -BIGINT 需求ID
+D013 : -BIGINT 員工ID
+D013 : -DATE 指定上班日
+D013 : -DATE 指定休息日
+D013 : -VARCHAR（40） 可工作時段
+D013 : -TIMESTAMPTZ 提交時間
+D013 : +提交需求(提交時間)
+D013 : +更新可工作時段(時段)
+D013 : +檢查需求衝突()
 class D014["排班規則"]
-D014 : +BIGINT 規則ID
-D014 : +BIGINT 分店ID
-D014 : +NUMERIC（12，3） 工時上限
-D014 : +INTEGER 連續上班天數
-D014 : +VARCHAR（40） 時段人力需求
+D014 : -BIGINT 規則ID
+D014 : -BIGINT 分店ID
+D014 : -NUMERIC（12，3） 工時上限
+D014 : -INTEGER 連續上班天數
+D014 : -VARCHAR（40） 時段人力需求
+D014 : +檢查排班限制(排班紀錄)
+D014 : +檢查工時上限(工時)
+D014 : +檢查人力需求(排班紀錄)
 class D015["換班代班申請"]
-D015 : +BIGINT 申請ID
-D015 : +BIGINT 原排班紀錄ID
-D015 : +BIGINT 申請員工ID
-D015 : +BIGINT 受邀員工ID
-D015 : +VARCHAR（40） 申請類型
-D015 : +VARCHAR（40） 申請狀態
-D015 : +TIMESTAMPTZ 申請時間
+D015 : -BIGINT 申請ID
+D015 : -BIGINT 原排班紀錄ID
+D015 : -BIGINT 申請員工ID
+D015 : -BIGINT 受邀員工ID
+D015 : -VARCHAR（40） 申請類型
+D015 : -VARCHAR（40） 申請狀態
+D015 : -TIMESTAMPTZ 申請時間
+D015 : +提出換班申請(申請資料)
+D015 : +撤回申請()
+D015 : +審核申請(審核結果)
+D015 : +檢查申請狀態()
 class D016["換班代班回應"]
-D016 : +BIGINT 回應ID
-D016 : +BIGINT 申請ID
-D016 : +BIGINT 回應員工ID
-D016 : +VARCHAR（40） 回應結果
-D016 : +TIMESTAMPTZ 回應時間
+D016 : -BIGINT 回應ID
+D016 : -BIGINT 申請ID
+D016 : -BIGINT 回應員工ID
+D016 : -VARCHAR（40） 回應結果
+D016 : -TIMESTAMPTZ 回應時間
+D016 : +回覆申請(回應結果)
+D016 : +判斷是否同意()
 class D017["報表匯出紀錄"]
-D017 : +BIGINT 匯出紀錄ID
-D017 : +BIGINT 員工ID
-D017 : +VARCHAR（40） 報表類型
-D017 : +DATERANGE 資料期間
-D017 : +TIMESTAMPTZ 匯出時間
-D017 : +VARCHAR（255） 檔案參照
+D017 : -BIGINT 匯出紀錄ID
+D017 : -BIGINT 員工ID
+D017 : -VARCHAR（40） 報表類型
+D017 : -DATERANGE 資料期間
+D017 : -TIMESTAMPTZ 匯出時間
+D017 : -VARCHAR（255） 檔案參照
+D017 : +記錄匯出(報表資料)
+D017 : +記錄匯出結果(檔案參照)
 class D018["操作稽核紀錄"]
-D018 : +BIGINT 稽核紀錄ID
-D018 : +BIGINT 員工ID
-D018 : +VARCHAR（40） 操作類型
-D018 : +VARCHAR（40） 資料類型
-D018 : +VARCHAR（100） 資料識別碼
-D018 : +TEXT 操作內容
-D018 : +VARCHAR（40） 操作結果
-D018 : +TIMESTAMPTZ 操作時間
-
+D018 : -BIGINT 稽核紀錄ID
+D018 : -BIGINT 員工ID
+D018 : -VARCHAR（40） 操作類型
+D018 : -VARCHAR（40） 資料類型
+D018 : -VARCHAR（100） 資料識別碼
+D018 : -TEXT 操作內容
+D018 : -VARCHAR（40） 操作結果
+D018 : -TIMESTAMPTZ 操作時間
+D018 : +記錄操作(操作內容)
+D018 : +記錄操作結果(結果)
 class D019["菜單"]
-D019 : +BIGINT 菜單ID
-D019 : +BIGINT 總店ID
-D019 : +VARCHAR（255） 菜單名稱
-D019 : +TEXT 版本
-D019 : +DATERANGE 生效期間
-D019 : +VARCHAR（40） 發布狀態
+D019 : -BIGINT 菜單ID
+D019 : -BIGINT 總店ID
+D019 : -VARCHAR（255） 菜單名稱
+D019 : -TEXT 版本
+D019 : -DATERANGE 生效期間
+D019 : -VARCHAR（40） 發布狀態
+D019 : +發布菜單(生效期間)
+D019 : +新增品項(餐點品項)
+D019 : +停止發布()
 class D020["餐點品項"]
-D020 : +BIGINT 品項ID
-D020 : +BIGINT 菜單ID
-D020 : +BIGINT 分類ID
-D020 : +VARCHAR（255） 餐點名稱
-D020 : +TEXT 餐點說明
-D020 : +VARCHAR（40） 品項狀態
+D020 : -BIGINT 品項ID
+D020 : -BIGINT 菜單ID
+D020 : -BIGINT 分類ID
+D020 : -VARCHAR（255） 餐點名稱
+D020 : -TEXT 餐點說明
+D020 : -VARCHAR（40） 品項狀態
+D020 : +更新品項狀態(狀態)
+D020 : +更新餐點資料(名稱,說明)
+D020 : +判斷可點餐(供應狀態)
 class D021["餐點分類"]
-D021 : +BIGINT 分類ID
-D021 : +VARCHAR（255） 分類名稱
-D021 : +INTEGER 排序
+D021 : -BIGINT 分類ID
+D021 : -VARCHAR（255） 分類名稱
+D021 : -INTEGER 排序
+D021 : +調整排序(順序)
+D021 : +更新分類名稱(名稱)
 class D022["價格紀錄"]
-D022 : +BIGINT 價格紀錄ID
-D022 : +BIGINT 品項ID
-D022 : +NUMERIC（12，2） 售價
-D022 : +TIMESTAMPTZ 生效時間
-D022 : +TIMESTAMPTZ 失效時間
+D022 : -BIGINT 價格紀錄ID
+D022 : -BIGINT 品項ID
+D022 : -NUMERIC（12，2） 售價
+D022 : -TIMESTAMPTZ 生效時間
+D022 : -TIMESTAMPTZ 失效時間
+D022 : +判斷價格有效(時間)
+D022 : +設定失效時間(時間)
+D022 : +取得售價()
 class D023["分店供應狀態"]
-D023 : +BIGINT 供應狀態ID
-D023 : +BIGINT 分店ID
-D023 : +BIGINT 品項ID
-D023 : +VARCHAR（40） 供應狀態
-D023 : +TIMESTAMPTZ 更新時間
+D023 : -BIGINT 供應狀態ID
+D023 : -BIGINT 分店ID
+D023 : -BIGINT 品項ID
+D023 : -VARCHAR（40） 供應狀態
+D023 : -TIMESTAMPTZ 更新時間
+D023 : +更新供應狀態(狀態)
+D023 : +判斷是否可供應()
 class D024["食譜明細"]
-D024 : +BIGINT 食譜明細ID
-D024 : +BIGINT 品項ID
-D024 : +BIGINT 原物料ID
-D024 : +NUMERIC（12，3） 每份用量
-D024 : +VARCHAR（40） 計量單位
+D024 : -BIGINT 食譜明細ID
+D024 : -BIGINT 品項ID
+D024 : -BIGINT 原物料ID
+D024 : -NUMERIC（12，3） 每份用量
+D024 : -VARCHAR（40） 計量單位
+D024 : +計算原料用量(份數)
+D024 : +更新每份用量(用量)
 class D025["促銷活動"]
-D025 : +BIGINT 活動ID
-D025 : +VARCHAR（255） 活動名稱
-D025 : +TEXT 優惠條件
-D025 : +TIMESTAMPTZ 開始時間
-D025 : +TIMESTAMPTZ 結束時間
-D025 : +VARCHAR（40） 活動狀態
+D025 : -BIGINT 活動ID
+D025 : -VARCHAR（255） 活動名稱
+D025 : -TEXT 優惠條件
+D025 : -TIMESTAMPTZ 開始時間
+D025 : -TIMESTAMPTZ 結束時間
+D025 : -VARCHAR（40） 活動狀態
+D025 : +檢查優惠資格(訂單)
+D025 : +判斷活動有效(時間)
 class D026["桌位"]
-D026 : +BIGINT 桌位ID
-D026 : +BIGINT 分店ID
-D026 : +VARCHAR（255） 桌號
-D026 : +INTEGER 容納人數
-D026 : +VARCHAR（40） 桌位狀態
+D026 : -BIGINT 桌位ID
+D026 : -BIGINT 分店ID
+D026 : -VARCHAR（255） 桌號
+D026 : -INTEGER 容納人數
+D026 : -VARCHAR（40） 桌位狀態
+D026 : +更新桌位狀態(狀態)
+D026 : +檢查容納人數(人數)
 class D027["預約時段"]
-D027 : +BIGINT 時段ID
-D027 : +BIGINT 分店ID
-D027 : +TIMESTAMPTZ 開始時間
-D027 : +TIMESTAMPTZ 結束時間
-D027 : +INTEGER 可預約容量
+D027 : -BIGINT 時段ID
+D027 : -BIGINT 分店ID
+D027 : -TIMESTAMPTZ 開始時間
+D027 : -TIMESTAMPTZ 結束時間
+D027 : -INTEGER 可預約容量
+D027 : +檢查剩餘容量(人數)
+D027 : +判斷時段有效(時間)
 class D028["座位預約"]
-D028 : +BIGINT 預約ID
-D028 : +BIGINT 會員ID
-D028 : +BIGINT 分店ID
-D028 : +BIGINT 預約時段ID
-D028 : +INTEGER 用餐人數
-D028 : +VARCHAR（255） 聯絡資訊
-D028 : +VARCHAR（40） 預約狀態
-D028 : +TIMESTAMPTZ 建立時間
+D028 : -BIGINT 預約ID
+D028 : -BIGINT 會員ID
+D028 : -BIGINT 分店ID
+D028 : -BIGINT 預約時段ID
+D028 : -INTEGER 用餐人數
+D028 : -VARCHAR（255） 聯絡資訊
+D028 : -VARCHAR（40） 預約狀態
+D028 : -TIMESTAMPTZ 建立時間
+D028 : +取消預約()
+D028 : +建立預約(預約資料)
+D028 : +修改預約(時段,人數)
+D028 : +辦理報到()
 class D029["候位紀錄"]
-D029 : +BIGINT 候位ID
-D029 : +BIGINT 會員ID
-D029 : +BIGINT 分店ID
-D029 : +INTEGER 候位號碼
-D029 : +INTEGER 用餐人數
-D029 : +TIMESTAMPTZ 登記時間
-D029 : +VARCHAR（40） 候位狀態
+D029 : -BIGINT 候位ID
+D029 : -BIGINT 會員ID
+D029 : -BIGINT 分店ID
+D029 : -INTEGER 候位號碼
+D029 : -INTEGER 用餐人數
+D029 : -TIMESTAMPTZ 登記時間
+D029 : -VARCHAR（40） 候位狀態
+D029 : +更新候位狀態(狀態)
+D029 : +登記候位(用餐人數)
+D029 : +叫號()
+D029 : +安排入座(桌位ID)
+D029 : +取消候位()
 class D030["訂單"]
-D030 : +BIGINT 訂單ID
-D030 : +BIGINT 分店ID
-D030 : +BIGINT 桌位ID
-D030 : +TIMESTAMPTZ 建立時間
-D030 : +VARCHAR（40） 訂單狀態
+D030 : -BIGINT 訂單ID
+D030 : -BIGINT 分店ID
+D030 : -BIGINT 桌位ID
+D030 : -TIMESTAMPTZ 建立時間
+D030 : -VARCHAR（40） 訂單狀態
+D030 : +新增明細(訂單明細)
+D030 : +確認訂單()
+D030 : +開始製作()
+D030 : +完成出餐()
+D030 : +完成訂單()
+D030 : +取消訂單()
+D030 : +檢查可修改()
 class D031["訂單明細"]
-D031 : +BIGINT 明細ID
-D031 : +BIGINT 訂單ID
-D031 : +BIGINT 品項ID
-D031 : +BIGINT 會員ID
-D031 : +VARCHAR（255） 餐點名稱快照
-D031 : +NUMERIC（12，2） 下單單價
-D031 : +NUMERIC（12，3） 數量
-D031 : +TEXT 客製需求
+D031 : -BIGINT 明細ID
+D031 : -BIGINT 訂單ID
+D031 : -BIGINT 品項ID
+D031 : -BIGINT 會員ID
+D031 : -VARCHAR（255） 餐點名稱快照
+D031 : -NUMERIC（12，2） 下單單價
+D031 : -NUMERIC（12，3） 數量
+D031 : -TEXT 客製需求
+D031 : +計算明細金額()
+D031 : +調整數量(數量)
+D031 : +更新客製需求(需求)
 class D032["訂單異動紀錄"]
-D032 : +BIGINT 異動ID
-D032 : +BIGINT 訂單ID
-D032 : +VARCHAR（40） 異動類型
-D032 : +TEXT 異動內容
-D032 : +TEXT 操作人
-D032 : +TIMESTAMPTZ 異動時間
+D032 : -BIGINT 異動ID
+D032 : -BIGINT 訂單ID
+D032 : -VARCHAR（40） 異動類型
+D032 : -TEXT 異動內容
+D032 : -TEXT 操作人
+D032 : -TIMESTAMPTZ 異動時間
+D032 : +建立訂單異動(異動內容)
+D032 : +建立異動紀錄(異動內容)
 class D033["出餐工作"]
-D033 : +BIGINT 出餐工作ID
-D033 : +BIGINT 訂單明細ID
-D033 : +VARCHAR（40） 出餐狀態
-D033 : +TIMESTAMPTZ 開始時間
-D033 : +TIMESTAMPTZ 完成時間
+D033 : -BIGINT 出餐工作ID
+D033 : -BIGINT 訂單明細ID
+D033 : -VARCHAR（40） 出餐狀態
+D033 : -TIMESTAMPTZ 開始時間
+D033 : -TIMESTAMPTZ 完成時間
+D033 : +更新出餐狀態(狀態)
+D033 : +開始出餐(時間)
+D033 : +完成出餐(時間)
 class D034["結帳紀錄"]
-D034 : +BIGINT 結帳ID
-D034 : +BIGINT 訂單ID
-D034 : +TEXT 小計
-D034 : +NUMERIC（12，2） 折扣金額
-D034 : +NUMERIC（12，2） 應付金額
-D034 : +NUMERIC（12，2） 實付金額
-D034 : +TIMESTAMPTZ 結帳時間
+D034 : -BIGINT 結帳ID
+D034 : -BIGINT 訂單ID
+D034 : -TEXT 小計
+D034 : -NUMERIC（12，2） 折扣金額
+D034 : -NUMERIC（12，2） 應付金額
+D034 : -NUMERIC（12，2） 實付金額
+D034 : -TIMESTAMPTZ 結帳時間
+D034 : +計算應付金額()
+D034 : +計算折扣(優惠資料)
+D034 : +檢查付款完成(付款交易)
 class D035["付款交易"]
-D035 : +BIGINT 付款交易ID
-D035 : +BIGINT 結帳ID
-D035 : +VARCHAR（40） 付款方式
-D035 : +NUMERIC（12，2） 付款金額
-D035 : +VARCHAR（40） 交易狀態
-D035 : +TIMESTAMPTZ 交易時間
+D035 : -BIGINT 付款交易ID
+D035 : -BIGINT 結帳ID
+D035 : -VARCHAR（40） 付款方式
+D035 : -NUMERIC（12，2） 付款金額
+D035 : -VARCHAR（40） 交易狀態
+D035 : -TIMESTAMPTZ 交易時間
+D035 : +更新交易狀態(交易結果)
+D035 : +判斷付款成功()
+D035 : +記錄付款失敗()
 class D036["金流交易"]
-D036 : +BIGINT 金流交易ID
-D036 : +BIGINT 付款交易ID
-D036 : +VARCHAR（100） 平台交易編號
-D036 : +VARCHAR（100） 請求識別碼
-D036 : +VARCHAR（40） 授權結果
-D036 : +TIMESTAMPTZ 回傳時間
+D036 : -BIGINT 金流交易ID
+D036 : -BIGINT 付款交易ID
+D036 : -VARCHAR（100） 平台交易編號
+D036 : -VARCHAR（100） 請求識別碼
+D036 : -VARCHAR（40） 授權結果
+D036 : -TIMESTAMPTZ 回傳時間
+D036 : +記錄授權結果(授權結果)
+D036 : +檢查請求識別碼(識別碼)
 class D037["付款憑證"]
-D037 : +BIGINT 憑證ID
-D037 : +BIGINT 付款交易ID
-D037 : +VARCHAR（100） 憑證編號
-D037 : +VARCHAR（40） 憑證類型
-D037 : +TIMESTAMPTZ 開立時間
+D037 : -BIGINT 憑證ID
+D037 : -BIGINT 付款交易ID
+D037 : -VARCHAR（100） 憑證編號
+D037 : -VARCHAR（40） 憑證類型
+D037 : -TIMESTAMPTZ 開立時間
+D037 : +記錄憑證資訊(開立時間)
+D037 : +取得憑證資訊()
 class D038["POS交易"]
-D038 : +BIGINT POS交易ID
-D038 : +BIGINT 訂單ID
-D038 : +VARCHAR（100） POS單號
-D038 : +VARCHAR（40） 同步狀態
-D038 : +TIMESTAMPTZ 同步時間
-
+D038 : -BIGINT POS交易ID
+D038 : -BIGINT 訂單ID
+D038 : -VARCHAR（100） POS單號
+D038 : -VARCHAR（40） 同步狀態
+D038 : -TIMESTAMPTZ 同步時間
+D038 : +同步交易(訂單資料)
+D038 : +記錄同步結果(狀態,時間)
 class D039["會員"]
-D039 : +BIGINT 會員ID
-D039 : +VARCHAR（255） 姓名
-D039 : +VARCHAR（255） 聯絡電話
-D039 : +VARCHAR（255） 電子郵件
-D039 : +VARCHAR（40） 帳號狀態
-D039 : +TIMESTAMPTZ 註冊時間
+D039 : -BIGINT 會員ID
+D039 : -VARCHAR（255） 姓名
+D039 : -VARCHAR（255） 聯絡電話
+D039 : -VARCHAR（255） 電子郵件
+D039 : -VARCHAR（40） 帳號狀態
+D039 : -TIMESTAMPTZ 註冊時間
+D039 : +更新會員資料(聯絡資訊)
+D039 : +更新帳號狀態(狀態)
+D039 : +更新聯絡資料(電話,郵件)
 class D040["會員點數紀錄"]
-D040 : +BIGINT 點數紀錄ID
-D040 : +BIGINT 會員ID
-D040 : +BIGINT 訂單ID
-D040 : +VARCHAR（40） 異動類型
-D040 : +NUMERIC（12，3） 點數數量
-D040 : +TIMESTAMPTZ 異動時間
-D040 : +TIMESTAMPTZ 到期時間
+D040 : -BIGINT 點數紀錄ID
+D040 : -BIGINT 會員ID
+D040 : -BIGINT 訂單ID
+D040 : -VARCHAR（40） 異動類型
+D040 : -NUMERIC（12，3） 點數數量
+D040 : -TIMESTAMPTZ 異動時間
+D040 : -TIMESTAMPTZ 到期時間
+D040 : +計算有效點數(日期)
+D040 : +判斷點數到期(日期)
 class D041["集點規則"]
-D041 : +BIGINT 規則ID
-D041 : +TEXT 消費門檻
-D041 : +NUMERIC（12，3） 點數數量
-D041 : +TEXT 兌換規則
-D041 : +TIMESTAMPTZ 生效時間
-D041 : +TIMESTAMPTZ 到期時間
+D041 : -BIGINT 規則ID
+D041 : -TEXT 消費門檻
+D041 : -NUMERIC（12，3） 點數數量
+D041 : -TEXT 兌換規則
+D041 : -TIMESTAMPTZ 生效時間
+D041 : -TIMESTAMPTZ 到期時間
+D041 : +計算可得點數(消費金額)
+D041 : +檢查兌換條件(點數)
 class D042["優惠券"]
-D042 : +BIGINT 優惠券ID
-D042 : +BIGINT 會員ID
-D042 : +BIGINT 活動ID
-D042 : +TEXT 優惠內容
-D042 : +TEXT 使用條件
-D042 : +TIMESTAMPTZ 生效時間
-D042 : +TIMESTAMPTZ 到期時間
-D042 : +VARCHAR（40） 使用狀態
+D042 : -BIGINT 優惠券ID
+D042 : -BIGINT 會員ID
+D042 : -BIGINT 活動ID
+D042 : -TEXT 優惠內容
+D042 : -TEXT 使用條件
+D042 : -TIMESTAMPTZ 生效時間
+D042 : -TIMESTAMPTZ 到期時間
+D042 : -VARCHAR（40） 使用狀態
+D042 : +檢查使用條件(訂單)
+D042 : +判斷優惠券有效(時間)
+D042 : +標記已使用()
 class D043["優惠券核銷紀錄"]
-D043 : +BIGINT 核銷ID
-D043 : +BIGINT 優惠券ID
-D043 : +BIGINT 會員ID
-D043 : +BIGINT 訂單ID
-D043 : +TIMESTAMPTZ 核銷時間
+D043 : -BIGINT 核銷ID
+D043 : -BIGINT 優惠券ID
+D043 : -BIGINT 會員ID
+D043 : -BIGINT 訂單ID
+D043 : -TIMESTAMPTZ 核銷時間
+D043 : +記錄核銷(訂單ID)
+D043 : +檢查重複核銷(訂單ID)
 class D044["滿意度問卷"]
-D044 : +BIGINT 問卷ID
-D044 : +BIGINT 總店ID
-D044 : +VARCHAR（255） 問卷名稱
-D044 : +VARCHAR（40） 發布狀態
-D044 : +TIMESTAMPTZ 生效時間
-D044 : +TIMESTAMPTZ 到期時間
+D044 : -BIGINT 問卷ID
+D044 : -BIGINT 總店ID
+D044 : -VARCHAR（255） 問卷名稱
+D044 : -VARCHAR（40） 發布狀態
+D044 : -TIMESTAMPTZ 生效時間
+D044 : -TIMESTAMPTZ 到期時間
+D044 : +發布問卷(生效時間)
+D044 : +新增題目(題目)
+D044 : +停止發布()
 class D045["問卷題目"]
-D045 : +BIGINT 題目ID
-D045 : +BIGINT 問卷ID
-D045 : +TEXT 題目內容
-D045 : +VARCHAR（40） 題目類型
-D045 : +INTEGER 排序
+D045 : -BIGINT 題目ID
+D045 : -BIGINT 問卷ID
+D045 : -TEXT 題目內容
+D045 : -VARCHAR（40） 題目類型
+D045 : -INTEGER 排序
+D045 : +更新題目(題目內容)
+D045 : +新增選項(選項)
+D045 : +檢查題目類型()
 class D046["題目選項"]
-D046 : +BIGINT 選項ID
-D046 : +BIGINT 題目ID
-D046 : +TEXT 選項內容
-D046 : +INTEGER 排序
+D046 : -BIGINT 選項ID
+D046 : -BIGINT 題目ID
+D046 : -TEXT 選項內容
+D046 : -INTEGER 排序
+D046 : +調整選項排序(順序)
+D046 : +更新選項內容(內容)
 class D047["問卷填答"]
-D047 : +BIGINT 填答ID
-D047 : +BIGINT 問卷ID
-D047 : +BIGINT 會員ID
-D047 : +BIGINT 分店ID
-D047 : +BIGINT 訂單ID
-D047 : +TIMESTAMPTZ 填答時間
+D047 : -BIGINT 填答ID
+D047 : -BIGINT 問卷ID
+D047 : -BIGINT 會員ID
+D047 : -BIGINT 分店ID
+D047 : -BIGINT 訂單ID
+D047 : -TIMESTAMPTZ 填答時間
+D047 : +提交填答(答案)
+D047 : +檢查填答完整性(題目清單)
 class D048["問卷答案"]
-D048 : +BIGINT 答案ID
-D048 : +BIGINT 填答ID
-D048 : +BIGINT 題目ID
-D048 : +BIGINT 選項ID
-D048 : +TEXT 文字意見
+D048 : -BIGINT 答案ID
+D048 : -BIGINT 填答ID
+D048 : -BIGINT 題目ID
+D048 : -BIGINT 選項ID
+D048 : -TEXT 文字意見
+D048 : +檢查答案(題目)
+D048 : +儲存文字意見(意見)
+D048 : +設定選項(選項ID)
 class D049["問卷回覆"]
-D049 : +BIGINT 回覆ID
-D049 : +BIGINT 填答ID
-D049 : +BIGINT 員工ID
-D049 : +TEXT 回覆內容
-D049 : +TIMESTAMPTZ 回覆時間
-
+D049 : -BIGINT 回覆ID
+D049 : -BIGINT 填答ID
+D049 : -BIGINT 員工ID
+D049 : -TEXT 回覆內容
+D049 : -TIMESTAMPTZ 回覆時間
+D049 : +新增回覆(回覆內容)
+D049 : +判斷是否已回覆()
 class D050["原物料"]
-D050 : +BIGINT 原物料ID
-D050 : +VARCHAR（255） 原物料名稱
-D050 : +VARCHAR（40） 計量單位
-D050 : +VARCHAR（40） 原物料狀態
+D050 : -BIGINT 原物料ID
+D050 : -VARCHAR（255） 原物料名稱
+D050 : -VARCHAR（40） 計量單位
+D050 : -VARCHAR（40） 原物料狀態
+D050 : +更新原物料狀態(狀態)
+D050 : +更新計量單位(單位)
 class D051["分店庫存"]
-D051 : +BIGINT 庫存ID
-D051 : +BIGINT 分店ID
-D051 : +BIGINT 原物料ID
-D051 : +NUMERIC（12，3） 現有數量
-D051 : +NUMERIC（12，3） 安全庫存水位
-D051 : +TIMESTAMPTZ 最後盤點時間
+D051 : -BIGINT 庫存ID
+D051 : -BIGINT 分店ID
+D051 : -BIGINT 原物料ID
+D051 : -NUMERIC（12，3） 現有數量
+D051 : -NUMERIC（12，3） 安全庫存水位
+D051 : -TIMESTAMPTZ 最後盤點時間
+D051 : +檢查低庫存()
+D051 : +調整庫存(異動數量)
+D051 : +更新安全水位(水位)
+D051 : +檢查可用數量(需求量)
 class D052["庫存異動紀錄"]
-D052 : +BIGINT 異動ID
-D052 : +BIGINT 庫存ID
-D052 : +VARCHAR（40） 異動類型
-D052 : +NUMERIC（12，3） 異動數量
-D052 : +BIGINT 來源單據ID
-D052 : +TEXT 操作人
-D052 : +TIMESTAMPTZ 異動時間
+D052 : -BIGINT 異動ID
+D052 : -BIGINT 庫存ID
+D052 : -VARCHAR（40） 異動類型
+D052 : -NUMERIC（12，3） 異動數量
+D052 : -BIGINT 來源單據ID
+D052 : -TEXT 操作人
+D052 : -TIMESTAMPTZ 異動時間
+D052 : +記錄庫存異動(異動數量)
+D052 : +檢查異動來源(來源單據ID)
 class D053["低庫存警示"]
-D053 : +BIGINT 警示ID
-D053 : +BIGINT 庫存ID
-D053 : +NUMERIC（12，3） 觸發數量
-D053 : +VARCHAR（40） 處理狀態
-D053 : +TIMESTAMPTZ 建立時間
-D053 : +TIMESTAMPTZ 處理時間
+D053 : -BIGINT 警示ID
+D053 : -BIGINT 庫存ID
+D053 : -NUMERIC（12，3） 觸發數量
+D053 : -VARCHAR（40） 處理狀態
+D053 : -TIMESTAMPTZ 建立時間
+D053 : -TIMESTAMPTZ 處理時間
+D053 : +確認警示(處理狀態)
+D053 : +解除警示()
+D053 : +忽略警示()
 class D054["備料通知"]
-D054 : +BIGINT 備料通知ID
-D054 : +BIGINT 分店ID
-D054 : +BIGINT 採購單ID
-D054 : +BIGINT 原物料ID
-D054 : +NUMERIC（12，3） 需求數量
-D054 : +VARCHAR（40） 通知狀態
-D054 : +TIMESTAMPTZ 建立時間
+D054 : -BIGINT 備料通知ID
+D054 : -BIGINT 分店ID
+D054 : -BIGINT 採購單ID
+D054 : -BIGINT 原物料ID
+D054 : -NUMERIC（12，3） 需求數量
+D054 : -VARCHAR（40） 通知狀態
+D054 : -TIMESTAMPTZ 建立時間
+D054 : +記錄送出時間(通知時間)
+D054 : +確認通知()
+D054 : +完成備料()
 class D055["供應商"]
-D055 : +BIGINT 供應商ID
-D055 : +BIGINT 總店ID
-D055 : +VARCHAR（255） 供應商名稱
-D055 : +VARCHAR（255） 聯絡資訊
-D055 : +VARCHAR（40） 供應商狀態
+D055 : -BIGINT 供應商ID
+D055 : -BIGINT 總店ID
+D055 : -VARCHAR（255） 供應商名稱
+D055 : -VARCHAR（255） 聯絡資訊
+D055 : -VARCHAR（40） 供應商狀態
+D055 : +更新合作狀態(狀態)
+D055 : +更新聯絡資訊(聯絡資訊)
 class D056["供應商品項"]
-D056 : +BIGINT 供應商品項ID
-D056 : +BIGINT 供應商ID
-D056 : +BIGINT 原物料ID
-D056 : +NUMERIC（12，2） 供應商報價
-D056 : +TEXT 最小訂購量
-D056 : +INTEGER 供貨天數
+D056 : -BIGINT 供應商品項ID
+D056 : -BIGINT 供應商ID
+D056 : -BIGINT 原物料ID
+D056 : -NUMERIC（12，2） 供應商報價
+D056 : -TEXT 最小訂購量
+D056 : -INTEGER 供貨天數
+D056 : +計算供貨金額(數量)
+D056 : +更新報價(報價)
+D056 : +檢查最小訂購量(數量)
 class D057["採購單"]
-D057 : +BIGINT 採購單ID
-D057 : +BIGINT 分店ID
-D057 : +BIGINT 供應商ID
-D057 : +BIGINT 員工ID
-D057 : +DATE 採購日期
-D057 : +VARCHAR（40） 採購狀態
-D057 : +DATE 預計到貨日
+D057 : -BIGINT 採購單ID
+D057 : -BIGINT 分店ID
+D057 : -BIGINT 供應商ID
+D057 : -BIGINT 員工ID
+D057 : -DATE 採購日期
+D057 : -VARCHAR（40） 採購狀態
+D057 : -DATE 預計到貨日
+D057 : +送審採購單()
+D057 : +核准採購()
+D057 : +拒絕採購()
+D057 : +取消採購()
+D057 : +更新到貨進度(驗收明細)
 class D058["採購明細"]
-D058 : +BIGINT 採購明細ID
-D058 : +BIGINT 採購單ID
-D058 : +BIGINT 原物料ID
-D058 : +NUMERIC（12，3） 採購數量
-D058 : +NUMERIC（12，2） 採購單價
+D058 : -BIGINT 採購明細ID
+D058 : -BIGINT 採購單ID
+D058 : -BIGINT 原物料ID
+D058 : -NUMERIC（12，3） 採購數量
+D058 : -NUMERIC（12，2） 採購單價
+D058 : +計算採購金額()
+D058 : +調整採購數量(數量)
+D058 : +檢查到貨數量(實到數量)
 class D059["出貨紀錄"]
-D059 : +BIGINT 出貨紀錄ID
-D059 : +BIGINT 採購單ID
-D059 : +BIGINT 供應商ID
-D059 : +VARCHAR（255） 原物料名稱快照
-D059 : +TIMESTAMPTZ 出貨時間
-D059 : +DATE 預計到貨日
-D059 : +VARCHAR（40） 到貨狀態
+D059 : -BIGINT 出貨紀錄ID
+D059 : -BIGINT 採購單ID
+D059 : -BIGINT 供應商ID
+D059 : -VARCHAR（255） 原物料名稱快照
+D059 : -TIMESTAMPTZ 出貨時間
+D059 : -DATE 預計到貨日
+D059 : -VARCHAR（40） 到貨狀態
+D059 : +更新到貨狀態(狀態)
+D059 : +登錄出貨(出貨資料)
+D059 : +更新預計到貨日(日期)
 class D060["進貨驗收單"]
-D060 : +BIGINT 驗收單ID
-D060 : +BIGINT 採購單ID
-D060 : +BIGINT 分店ID
-D060 : +BIGINT 員工ID
-D060 : +TIMESTAMPTZ 到貨時間
-D060 : +VARCHAR（40） 驗收狀態
+D060 : -BIGINT 驗收單ID
+D060 : -BIGINT 採購單ID
+D060 : -BIGINT 分店ID
+D060 : -BIGINT 員工ID
+D060 : -TIMESTAMPTZ 到貨時間
+D060 : -VARCHAR（40） 驗收狀態
+D060 : +確認驗收結果(驗收結果)
+D060 : +開始驗收()
+D060 : +彙整驗收明細(明細清單)
 class D061["進貨驗收明細"]
-D061 : +BIGINT 驗收明細ID
-D061 : +BIGINT 驗收單ID
-D061 : +BIGINT 採購明細ID
-D061 : +NUMERIC（12，3） 實到數量
-D061 : +NUMERIC（12，3） 驗收數量
-D061 : +VARCHAR（40） 驗收結果
-
+D061 : -BIGINT 驗收明細ID
+D061 : -BIGINT 驗收單ID
+D061 : -BIGINT 採購明細ID
+D061 : -NUMERIC（12，3） 實到數量
+D061 : -NUMERIC（12，3） 驗收數量
+D061 : -VARCHAR（40） 驗收結果
+D061 : +計算合格數量()
+D061 : +記錄實到數量(數量)
+D061 : +判斷驗收結果()
 class D062["營運分析報表（計算結果）"]
-D062 : +DATERANGE 報表期間
-D062 : +NUMERIC（12，2） 營業額
-D062 : +JSONB 熱銷品項
-D062 : +JSONB 人力統計
-D062 : +JSONB 庫存統計
+D062 : -DATERANGE 報表期間
+D062 : -NUMERIC（12，2） 營業額
+D062 : -JSONB 熱銷品項
+D062 : -JSONB 人力統計
+D062 : -JSONB 庫存統計
+D062 : +彙整營運指標(期間)
+D062 : +計算營業額(訂單資料)
+D062 : +統計熱銷品項(訂單資料)
 class D063["可預約座位資訊（計算結果）"]
-D063 : +BIGINT 預約時段ID
-D063 : +INTEGER 可預約名額
-D063 : +TIMESTAMPTZ 計算時間
+D063 : -BIGINT 預約時段ID
+D063 : -INTEGER 可預約名額
+D063 : -TIMESTAMPTZ 計算時間
+D063 : +計算可預約名額(時段)
+D063 : +更新可預約名額(來源資料)
 class D064["候位進度與叫號資訊（計算結果）"]
-D064 : +BIGINT 候位ID
-D064 : +INTEGER 目前叫號
-D064 : +INTERVAL 預估等待時間
-D064 : +TIMESTAMPTZ 計算時間
+D064 : -BIGINT 候位ID
+D064 : -INTEGER 目前叫號
+D064 : -INTERVAL 預估等待時間
+D064 : -TIMESTAMPTZ 計算時間
+D064 : +更新預估等待時間(候位紀錄)
+D064 : +取得目前叫號()
+class S001["排班服務"]
+S001 : +產生建議班表(分店ID,期間)
+S001 : +審核換班申請(申請ID,結果)
+S001 : +發布班表(班表ID)
+class S002["訂單結帳服務"]
+S002 : +建立訂單(訂單資料)
+S002 : +套用會員優惠(訂單ID,會員ID)
+S002 : +提出付款申請(結帳ID,付款方式)
+S002 : +處理付款回傳(交易結果)
+class S003["預約候位服務"]
+S003 : +建立預約(時段ID,人數)
+S003 : +登記候位(分店ID,人數)
+S003 : +安排入座(候位ID,桌位ID)
+class S004["庫存採購服務"]
+S004 : +建立採購單(供應商ID,明細)
+S004 : +完成進貨驗收(驗收單ID)
+S004 : +依訂單計算備料需求(訂單ID)
+class S005["報表查詢服務"]
+S005 : +查詢營運報表(期間,授權範圍)
+S005 : +匯出營運報表(報表資料)
+S005 : +檢查查詢權限(員工ID,範圍)
 
-%% 組織、人員與排班：基數標示在關係線兩端；* 表示多筆
 D001 "1" --> "*" D002 : 一對多（總店－分店）
 D001 "1" --> "*" D019 : 一對多（總店－菜單）
 D001 "1" --> "*" D041 : 一對多（總店－集點規則）
@@ -2812,8 +3440,6 @@ D010 "1" --> "*" D012 : 一對多（班表－排班紀錄）
 D015 "1" --> "0..1" D016 : 一對一（申請－回應，至多一筆）
 D004 "1" .. "*" D005 : 一對多（角色－員工角色）
 D011 "1" .. "*" D012 : 一對多（班次－排班紀錄）
-
-%% 菜單、訂單與到店服務
 D019 "1" --> "*" D020 : 一對多（菜單－餐點品項）
 D020 "1" --> "*" D022 : 一對多（品項－價格紀錄）
 D020 "1" --> "*" D023 : 一對多（品項－分店供應狀態）
@@ -2834,8 +3460,6 @@ D027 "1" .. "*" D028 : 一對多（預約時段－座位預約）
 D039 "1" .. "*" D028 : 一對多（會員－座位預約）
 D039 "1" .. "*" D029 : 一對多（會員－候位紀錄）
 D020 "1" .. "*" D031 : 一對多（餐點品項－訂單明細）
-
-%% 會員與滿意度問卷
 D039 "1" --> "*" D040 : 一對多（會員－點數紀錄）
 D039 "1" --> "*" D042 : 一對多（會員－優惠券）
 D042 "1" --> "0..1" D043 : 一對一（優惠券－核銷紀錄，至多一筆）
@@ -2848,8 +3472,6 @@ D039 "1" .. "*" D047 : 一對多（會員－問卷填答）
 D045 "1" .. "*" D048 : 一對多（題目－問卷答案）
 D046 "1" .. "*" D048 : 一對多（選項－問卷答案）
 D003 "1" .. "*" D049 : 一對多（員工－問卷回覆）
-
-%% 庫存、供應商與採購
 D051 "1" --> "*" D052 : 一對多（庫存－異動紀錄）
 D051 "1" --> "*" D053 : 一對多（庫存－低庫存警示）
 D055 "1" --> "*" D056 : 一對多（供應商－供應商品項）
@@ -2864,8 +3486,6 @@ D057 "1" .. "*" D054 : 一對多（採購單－備料通知）
 D050 "1" .. "*" D054 : 一對多（原物料－備料通知）
 D003 "*" .. "*" D004 : 多對多（員工－角色，經員工角色）
 D020 "*" .. "*" D050 : 多對多（餐點品項－原物料，經食譜明細）
-
-%% 計算結果依賴多筆來源資料；虛線表示來源關聯
 D030 "*" .. "*" D062 : 多對多（訂單－營運分析報表）
 D010 "*" .. "*" D062 : 多對多（班表－營運分析報表）
 D051 "*" .. "*" D062 : 多對多（庫存－營運分析報表）
@@ -2873,6 +3493,20 @@ D039 "*" .. "*" D062 : 多對多（會員－營運分析報表）
 D027 "*" .. "*" D063 : 多對多（預約時段－可預約座位資訊）
 D028 "*" .. "*" D063 : 多對多（座位預約－可預約座位資訊）
 D029 "*" .. "*" D064 : 多對多（候位紀錄－候位進度資訊）
+D007 ..> D006 : 計算依據（依職位與生效期間適用薪資規則）
+D030 "1" .. "*" D043 : 一對多（訂單－優惠券核銷紀錄）
+S001 ..> D010
+S001 ..> D015
+S002 ..> D030
+S002 ..> D034
+S002 ..> D035
+S003 ..> D028
+S003 ..> D029
+S004 ..> D051
+S004 ..> D057
+S004 ..> D060
+S005 ..> D062
+S005 ..> D017
 ```
 
 **圖 B-1　餐廳管理資訊系統完整設計類別圖**
