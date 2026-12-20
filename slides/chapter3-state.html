@@ -1,0 +1,76 @@
+<!-- chapter3-state.html — 3-3-3 狀態圖：訂單
+     獨立成檔，避免和 chapter3.html 的其他人編輯衝突。index.html 的 CHAPTERS 已在 chapter3 之後載入。 -->
+
+<section class="slide">
+  <h2 data-kicker="3-3-3 狀態圖 · 訂單">一筆訂單從送出到結帳，只會走五個狀態。</h2>
+  <div class="body">
+    <svg viewBox="0 0 1100 290" style="width:100%;height:auto" font-family="Noto Sans TC, sans-serif" font-size="17">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#5a554e"/>
+        </marker>
+      </defs>
+      <g stroke="#5a554e" stroke-width="2" fill="none" marker-end="url(#ar)">
+        <path d="M32 85 H78"/>
+        <path d="M190 85 H298"/>
+        <path d="M410 85 H518"/>
+        <path d="M630 85 H738"/>
+        <path d="M850 85 H958"/>
+        <path d="M135 110 V188"/>
+        <path d="M795 60 C795 0 905 0 905 55" />
+        <path d="M1015 110 V196"/>
+      </g>
+      <circle cx="22" cy="85" r="10" fill="#5a554e"/>
+      <g fill="#F3E2D9" stroke="#C96442" stroke-width="2">
+        <rect x="80" y="60" width="110" height="50" rx="10"/>
+        <rect x="300" y="60" width="110" height="50" rx="10"/>
+        <rect x="520" y="60" width="110" height="50" rx="10"/>
+        <rect x="740" y="60" width="110" height="50" rx="10"/>
+        <rect x="960" y="60" width="110" height="50" rx="10"/>
+      </g>
+      <rect x="80" y="190" width="110" height="50" rx="10" fill="#EDEAE1" stroke="#8a847a" stroke-width="2"/>
+      <g fill="#191817" text-anchor="middle" font-weight="600">
+        <text x="135" y="91">已送出</text>
+        <text x="355" y="91">製作中</text>
+        <text x="575" y="91">已出餐</text>
+        <text x="795" y="91">待結帳</text>
+        <text x="1015" y="91">已結帳</text>
+        <text x="135" y="221">已取消</text>
+      </g>
+      <g fill="#5a554e" text-anchor="middle" font-size="15">
+        <text x="244" y="72">開始備餐</text>
+        <text x="464" y="72">餐點完成</text>
+        <text x="684" y="72">開始結帳</text>
+        <text x="904" y="72">付款成功</text>
+        <text x="190" y="155" text-anchor="start" dx="-125">門市取消</text>
+        <text x="850" y="14">付款／核銷失敗 → 重試</text>
+        <text x="1015" y="150" text-anchor="start" dx="10">結束</text>
+      </g>
+      <circle cx="1015" cy="215" r="10" fill="#fff" stroke="#5a554e" stroke-width="2"/>
+      <circle cx="1015" cy="215" r="5" fill="#5a554e"/>
+    </svg>
+    <p class="note">起點：E13 員工確認訂單 → 「已送出」；終點：E16 付款與核銷成功 → 「已結帳」。</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="設計重點">狀態圖直接對應 E13、E16，也對應類別圖的方法。</h2>
+  <div class="body cols">
+    <div class="card accent">
+      <h3>狀態怎麼來</h3>
+      <ul>
+        <li><strong>已送出：</strong>E13 建立訂單後的初始狀態</li>
+        <li><strong>製作中 → 已出餐：</strong>內場備餐、出餐</li>
+        <li><strong>待結帳 → 已結帳：</strong>E16 付款成功且核銷更新成功</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>例外與待補</h3>
+      <ul>
+        <li>付款授權失敗／逾時、核銷失敗：<strong>維持待結帳</strong>，回復後重試</li>
+        <li>「已取消」只畫在已送出之後，取消條件待補詳細使用案例</li>
+        <li>類別圖「訂單」的 <code>確認訂單()</code>、<code>開始製作()</code>、<code>完成出餐()</code>、<code>取消訂單()</code> 對應各轉移</li>
+      </ul>
+    </div>
+  </div>
+</section>
