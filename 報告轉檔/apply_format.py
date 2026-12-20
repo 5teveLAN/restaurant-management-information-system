@@ -311,6 +311,21 @@ def patch_styles(xml, has_front=True):
             "paragraph",
             para_props(align="center", keep_together=True) + text_props(12),
         ),
+        # 圖說後面緊接「註：」/「資料來源」等說明段時，改用 keep-with-next 把三段綁一起
+        "FigureCaptionKeep": (
+            "paragraph",
+            para_props(align="center", keep=True, keep_together=True) + text_props(12),
+        ),
+        # 標題後的短說明段 + 緊接的圖（如圖 3-23 所示…）：與標題、圖、圖說同頁
+        "FigureIntro": (
+            "paragraph",
+            para_props(align="justify", keep=True, keep_together=True) + text_props(12),
+        ),
+        # 使用案例圖前的粗體小標（`08 會員與優惠管理`）：與下一張圖同頁
+        "FigureLabel": (
+            "paragraph",
+            para_props(align="left", keep=True, keep_together=True) + text_props(12),
+        ),
         "TableCaption": (
             "paragraph",
             para_props(align="center", keep=True, keep_together=True) + text_props(12),
@@ -324,6 +339,27 @@ def patch_styles(xml, has_front=True):
     }
     for name, (family, inner) in styles.items():
         xml = set_style(xml, name, family, inner)
+
+    # Markdown blockquote（`> 註：…` → Quotations 樣式）加不分割，圖說明段不會被切頁
+    def keep_quotations(m):
+        block = m.group(0)
+        if "fo:keep-together" in block:
+            return block
+        if "<style:paragraph-properties" in block:
+            return block.replace(
+                "<style:paragraph-properties",
+                '<style:paragraph-properties fo:keep-together="always"',
+                1,
+            )
+        return block
+
+    xml = re.sub(
+        r'<style:style style:name="Quotations"[^>]*>.*?</style:style>',
+        keep_quotations,
+        xml,
+        count=1,
+        flags=re.S,
+    )
 
     # 5) 頁碼分段用的樣式
     #    FrontPageTitle（目錄／圖目錄／表目錄）→ FrontMaster（羅馬數字頁碼）
@@ -485,10 +521,10 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
     max_w_in = CONTENT_W_CM / 2.54
     # 圖片高度上限 = 版心高（A4 29.7cm − 上下邊界 5.08cm = 24.62cm）
     #               − 圖說（12pt、1.5 倍行高，保留兩行）− 圖片段落下緣 6pt
-    #               − 1.5cm 安全量（頁尾動態高度、行框與換行容許誤差）
+    #               − 4.8cm 安全量（圖前小標、標題、圖後註最多 4 行、頁尾頁碼佔用高度與行框容許誤差）
     # 這樣「圖 + 圖說」一定放得進同一頁，不會被迫分頁。
     caption_line_cm = 12 * 1.5 / 72 * 2.54
-    max_h_in = (CONTENT_H_CM - 2 * caption_line_cm - 6 / 72 * 2.54 - 1.5) / 2.54
+    max_h_in = (CONTENT_H_CM - 2 * caption_line_cm - 6 / 72 * 2.54 - 4.8) / 2.54
 
     def fit_frame(m):
         frame = m.group(0)
@@ -834,6 +870,32 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
         r'<text:p text:style-name="SourceNote">\1</text:p>',
         xml,
     )
+    # 圖說後緊接 Quotations（`> 註：…`）→ 圖說改用 FigureCaptionKeep，圖＋圖說＋註同一頁
+    # （用 (?!</text:p>) 確保只比對緊接下一段，不會跨過其他段落誤配）
+    xml = re.sub(
+        r'(<text:p text:style-name=")FigureCaption(">(?:(?!</text:p>).)*?</text:p>\s*<text:p text:style-name="Quotations")',
+        r'\1FigureCaptionKeep\2',
+        xml,
+        flags=re.S,
+    )
+    # 標題後緊接的說明段、且後面就是圖 → FigureIntro，串成「標題→說明段→圖→圖說」同一頁
+    def intro_repl(m):
+        return f'{m.group(1)}<text:p text:style-name="FigureIntro">{m.group(2)}</text:p>{m.group(3)}'
+
+    xml = re.sub(
+        r'(<text:h text:style-name="Heading_20_[3-6]"[^>]*>.*?</text:h>\s*)'
+        r'<text:p text:style-name="Text_20_body">((?:(?!</text:p>).)*?)</text:p>'
+        r'(\s*<text:p text:style-name="FigureHolder")',
+        intro_repl,
+        xml,
+        flags=re.S,
+    )
+    # 圖前的兩碼粗體小標（`08 會員與優惠管理`）→ FigureLabel，與下一張圖同頁
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">([0-9]{2} [^<]*)</text:p>(\s*<text:p text:style-name="FigureHolder")',
+        r'<text:p text:style-name="FigureLabel">\1</text:p>\2',
+        xml,
+    )
     xml = re.sub(
         r'<text:p text:style-name="Text_20_body">([^<]*（式\s*\d+-\d+）)</text:p>',
         r'<text:p text:style-name="Equation">\1</text:p>',
@@ -842,6 +904,12 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
 
     # 6) LaTeX 數學式 → 內嵌公式物件（MathML）
     xml = convert_latex_math(xml, formulas)
+    # 去掉文末多餘的空段落（Markdown 匯入留下的），否則圖表佔滿最後一頁時會多印一頁空白
+    xml = re.sub(
+        r'(?:<text:p\b[^>]*/>|<text:p\b[^>]*>(?:\s|<text:soft-page-break/>)*</text:p>)+(?=</office:text>)',
+        "",
+        xml,
+    )
     return xml
 
 
