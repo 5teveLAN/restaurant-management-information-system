@@ -578,6 +578,12 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
                 count=1,
                 flags=re.S,
             )
+        # 單一列不可被切一半：每一列都套「整列不分割」的列樣式
+        block = re.sub(
+            r"<table:table-row(?![^>]*table:style-name)",
+            '<table:table-row table:style-name="TableRowKeep"',
+            block,
+        )
         table_break[sm.group(1)] = "true" if long_table else "false"
         return block
 
@@ -614,6 +620,16 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
             xml,
             count=1,
             flags=re.S,
+        )
+    # 表格列樣式：fo:keep-together="always"（Writer：列不可跨頁切斷）
+    if table_break and 'style:name="TableRowKeep"' not in xml:
+        xml = xml.replace(
+            "<office:automatic-styles>",
+            "<office:automatic-styles>"
+            '<style:style style:name="TableRowKeep" style:family="table-row">'
+            '<style:table-row-properties fo:keep-together="always"/>'
+            "</style:style>",
+            1,
         )
 
     # 3b) 表格內文字置中、標楷體 12pt。
