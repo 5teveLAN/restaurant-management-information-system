@@ -11,6 +11,9 @@
 | `insert_indexes.py` | 用 UNO 在「目錄／圖目錄／表目錄」標題後插入 Writer 索引並更新頁碼 |
 | `render_mermaid.py` | 把 md 裡的 ` ```mermaid ` 區塊渲染成 PNG（有 `%% swimlane` 標記的改走 `render_swimlane.py`） |
 | `render_swimlane.py` | mermaid flowchart → **直式雙泳道活動圖** PNG（版型同 E16 原圖、配色沿用 mermaid 預設主題） |
+| `latex_mathml.py` | LaTeX 數學式 → MathML（給 ODT 內嵌公式物件用） |
+| `apply_format.py` | 另負責把 `$$...$$`／`$...$` 換成 ODT 內嵌公式物件（Object N） |
+| `formula-settings.xml` | 內嵌公式物件的 settings 範本（`FontNameText` 改成標楷體，避免中文量寬錯誤、字重疊） |
 | `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → 插入目錄索引 → pdf` |
 | `tools/` | `@mermaid-js/mermaid-cli` 與設定（`puppeteer-config.json`、`mermaid-config.json`） |
 
@@ -71,6 +74,28 @@ flowchart LR
   ```
 
 - 圖產生後一律放在 `報告轉檔/mermaid/mermaid_<雜湊>.png`，未改內容時下次 build 會直接重用。
+
+## LaTeX 數學式（自動轉成 ODT 公式物件）
+
+md 裡可以直接寫 LaTeX，`build.sh`（`apply_format.py`）會轉成 Writer 可編輯的內嵌公式物件：
+
+````markdown
+行內公式 $x_i^2 + \frac{a}{b} \leq 1$
+
+$$\text{年度淨效益} = \text{年度效益} - \text{年度營運支出} = 2{,}168{,}000 \text{ 元／年}$$
+````
+
+- 區塊公式（整段只有 `$$...$$`）：段落改用 `Equation` 樣式（置中），內容是內嵌 Math 物件
+  （`Object N/content.xml` 的 MathML，另附 `settings.xml`）；`insert_indexes.py`／LibreOffice
+  會自動量測公式大小，所以 frame 不用寫死寬高。
+- 行內公式：段落文字裡的 `$...$`（`\(...\)` 在 LibreOffice 匯入 Markdown 時會被當跳脫字元處理）
+  會換成 `text:anchor-type="as-char"` 的公式物件，跟文字同一行。
+- 支援的 LaTeX：`\text{…}`（可含中文）、`\times` `\cdot` `\div` `\pm` 等符號、希臘字母、
+  上下標與 `\frac` `\sqrt` `\overline`、`\begin{cases}`／`pmatrix`／`matrix` 等常見環境；
+  不完整的 LaTeX（自訂巨集、套件）不保證。
+- 公式內的 `\text{中文}` 用標楷體（`DFKai-SB`）排版：`formula-settings.xml` 把公式的
+  `FontNameText` 設成標楷體，否則 LibreOffice Math 會用 Liberation Serif 的度量排中文，字會重疊。
+- 其它檔案：`latex_mathml.py`（LaTeX → MathML）；`formula-settings.xml`（公式 settings 範本）。
 
 
 ## 雙泳道活動圖（`%% swimlane`，`render_swimlane.py`）
@@ -218,7 +243,7 @@ md 開頭的 front matter 會由 `render_mermaid.py` 產生封面與 `# 目錄`�
 | 外部圖片 URL（`https://...`） | 不會下載，會留在 ODT 當連結（可能顯示破圖） |
 | YAML front matter（`--- title: ... ---`） | **不支援**，會被當文字轉成水平線＋標題，請避免 |
 | 腳註 `[^1]` / `[^1]: 內容` | **不支援**，LibreOffice 匯入會誤判成圖片連結（腳本會警告並略過，不 crash）；要腳註請在 Writer 補 |
-| 數學 `$x^2$` | **不支援**，原樣輸出文字；公式請在 Writer 用「插入 → 公式」 |
+| 數學 `$x^2$`、`$$...$$` | 由 `apply_format.py` 轉成 ODT 內嵌公式物件（見「LaTeX 數學式」）；不認得的指令原樣輸出文字 |
 | 行內 HTML（`<br>` 等） | 不保證支援 |
 | 沒有封面、直接從 `# 第一章` 開始 | 可以，正常 1 頁起排，不會多空白頁（沒有 FrontPageTitle 時不插目錄索引，頁碼維持單一阿拉伯數字） |
 | 每個 `#` 標題 | 會套用報告「標題 1」樣式（18pt 粗體置中）並強制另起新頁 |
@@ -235,7 +260,7 @@ md 開頭的 front matter 會由 `render_mermaid.py` 產生封面與 `# 目錄`�
    是 Heading 2，目錄會縮排在「附錄 B」底下；要用 `# 參考資料` 才會是同一層）。
 3. **封面**：指導教授電子簽名、學年度與題目全名前後的全形空白、封面文字無法由 Markdown 精準控制版面，
    建議正式繳交前在 Writer/Word 微調封面。
-4. **方程式**：公式目前是文字表示（例如 `D = t' + ((1 - p) / p) * t`），如需排版成數學式與自動編號，
+4. **方程式**：md 的 `$$...$$`／`$...$` 會轉成 ODT 內嵌公式物件；若是純文字公式或需要自動編號，
    建議在 Writer 用「插入 → 公式」或 MathType 處理。
 5. 摘要在 1 頁以內、關鍵詞 5 個以內為內容規定，需自行控管。
 

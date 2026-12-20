@@ -16,12 +16,16 @@
      - 將外部連結圖片嵌入 ODT（Pictures/）
      - 頁尾加入頁碼欄位
 """
+import html
 import re
 import shutil
 import struct
 import sys
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from latex_mathml import latex_to_odf_formula  # noqa: E402
 
 FONT_WEST = "Times New Roman"
 FONT_CJK = "標楷體"  # 顯示用名稱（font-face 宣告）
@@ -330,8 +334,86 @@ def png_size(path):
     return None
 
 
-def patch_content(xml, image_names, image_sizes=None):
+def _math_frame(n: int) -> str:
+    """內嵌 Math 公式物件的 draw:frame（Object n 的 content.xml 由 main() 寫入）。
+    不寫 svg:width/svg:height，讓 LibreOffice 依公式實際大小自動排版。"""
+    return (
+        f'<draw:frame draw:name="Formula{n}" text:anchor-type="as-char">'
+        f'<draw:object xlink:href="./Object {n}" xlink:type="simple" '
+        'xlink:show="embed" xlink:actuate="onLoad"/>'
+        "</draw:frame>"
+    )
+
+
+def convert_latex_math(xml, formulas):
+    """把 Markdown 的 LaTeX 數學式換成 ODT 內嵌公式物件。
+
+    支援：
+      - 區塊公式：整個段落只有 `$$...$$` → Equation 樣式（置中）＋公式物件
+      - 行內公式：段落文字裡的 `$...$` 或 `\\(...\\)` → 文字中的公式物件
+    formulas 會收集依序新增的 LaTeX 字串（對應 Object 1, Object 2, ...）。
+    """
+
+    def new_formula(latex: str) -> str:
+        formulas.append(latex)
+        return _math_frame(len(formulas))
+
+    # 1) 區塊公式：段落內容（去標籤後）只有 $$...$$
+    def display_repl(m):
+        inner = m.group(1)
+        if "<draw:" in inner or "<table:" in inner:
+            return m.group(0)
+        plain = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        dm = re.fullmatch(r"\$\$(.+?)\$\$", plain, re.S)
+        if not dm:
+            return m.group(0)
+        return f'<text:p text:style-name="Equation">{new_formula(dm.group(1).strip())}</text:p>'
+
+    xml = re.sub(r"<text:p[^>]*>(.*?)</text:p>", display_repl, xml, flags=re.S)
+
+    # 2) 行內公式：只處理段落中直接出現的文字節點（不動標籤、屬性）
+    inline_re = re.compile(
+        r"\\\((.+?)\\\)|\$([^$\n]+?)\$",
+        re.S,
+    )
+
+    def split_text(text: str) -> str:
+        if "$" not in text and "\\(" not in text:
+            return text
+        out, pos = [], 0
+        for mm in inline_re.finditer(text):
+            latex = mm.group(1) if mm.group(1) is not None else mm.group(2)
+            out.append(text[pos:mm.start()])
+            out.append(new_formula(latex.strip()))
+            pos = mm.end()
+        out.append(text[pos:])
+        return "".join(out)
+
+    token_re = re.compile(r"(<[^>]+>)|([^<]+)")
+    para_re = re.compile(r"(<text:p\b[^>]*>)(.*?)(</text:p>)", re.S)
+
+    def para_inline(m):
+        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+        if "$" not in inner and "\\(" not in inner:
+            return m.group(0)
+        if "<draw:" in inner:
+            return m.group(0)
+        parts = []
+        for tm in token_re.finditer(inner):
+            if tm.group(2) is not None:
+                parts.append(split_text(tm.group(2)))
+            else:
+                parts.append(tm.group(0))
+        return open_tag + "".join(parts) + close_tag
+
+    xml = para_re.sub(para_inline, xml)
+    return xml
+
+
+def patch_content(xml, image_names, image_sizes=None, formulas=None):
     image_sizes = image_sizes or {}
+    if formulas is None:
+        formulas = []
     # 1) 圖片改為嵌入路徑（只改真正要嵌入的圖片）
     for href, arc in image_names:
         xml = xml.replace(f'xlink:href="{href}"', f'xlink:href="{arc}"')
@@ -638,6 +720,9 @@ def patch_content(xml, image_names, image_sizes=None):
         r'<text:p text:style-name="Equation">\1</text:p>',
         xml,
     )
+
+    # 6) LaTeX 數學式 → 內嵌公式物件（MathML）
+    xml = convert_latex_math(xml, formulas)
     return xml
 
 
@@ -720,7 +805,49 @@ def main():
     # fit_frame 用 xlink:href="Pictures/檔名" 取出「檔名」（不含 Pictures/）查表；
     # 路徑也要用實際嵌入的檔案（上面的 fallback 才找得到 報告轉檔/mermaid/）
     image_sizes = {Path(arc).name: png_size(path) for arc, path in image_paths.items()}
-    content = patch_content(content, image_names, image_sizes)
+    formulas = []
+    content = patch_content(content, image_names, image_sizes, formulas)
+    if formulas:
+        manifest = entries["META-INF/manifest.xml"].decode("utf-8")
+        for idx, latex in enumerate(formulas, start=1):
+            obj_dir = f"Object {idx}"
+            entries[f"{obj_dir}/content.xml"] = latex_to_odf_formula(latex).encode("utf-8")
+            # 公式內的文字（\text{中文}）要用標楷體量寬度，否則 LibreOffice Math 會用
+            # Liberation Serif 的度量排中文，字會重疊。範本取自 LibreOffice 產生的公式 settings。
+            settings_path = Path(__file__).resolve().parent / "formula-settings.xml"
+            if settings_path.is_file():
+                fset = settings_path.read_text(encoding="utf-8")
+            else:
+                fset = (
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<office:document-settings xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" '
+                    'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="1.4">'
+                    '<office:settings><config:config-item-set config:name="ooo:configuration-settings">'
+                    f'<config:config-item config:name="FontNameText" config:type="string">{FONT_CJK_FAMILY}</config:config-item>'
+                    '<config:config-item config:name="BaseFontHeight" config:type="short">12</config:config-item>'
+                    '<config:config-item config:name="SyntaxVersion" config:type="short">5</config:config-item>'
+                    "</config:config-item-set></office:settings></office:document-settings>"
+                )
+            fset = re.sub(
+                r'(<config:config-item config:name="FontNameText" config:type="string">)[^<]*(</config:config-item>)',
+                lambda m: m.group(1) + FONT_CJK_FAMILY + m.group(2),
+                fset,
+            )
+            entries[f"{obj_dir}/settings.xml"] = fset.encode("utf-8")
+            for full, media in (
+                (f"{obj_dir}/", "application/vnd.oasis.opendocument.formula"),
+                (f"{obj_dir}/content.xml", "text/xml"),
+                (f"{obj_dir}/settings.xml", "text/xml"),
+            ):
+                entry = (
+                    f'<manifest:file-entry manifest:full-path="{full}" '
+                    f'manifest:media-type="{media}"/>'
+                )
+                if entry not in manifest:
+                    manifest = manifest.replace(
+                        "</manifest:manifest>", entry + "</manifest:manifest>"
+                    )
+        entries["META-INF/manifest.xml"] = manifest.encode("utf-8")
     # patch_content 會把「# 目錄／# 圖目錄／# 表目錄」標題改成 FrontPageTitle 段落，
     # 要 patch 完再判斷有沒有前置頁（決定頁碼分段要用幾組 master-page）
     has_front = 'text:style-name="FrontPageTitle"' in content
