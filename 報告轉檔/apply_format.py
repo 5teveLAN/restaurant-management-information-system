@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""將 LibreOffice 由 Markdown 轉出的 ODT 依「銘傳大學資訊工程學系 專研報告格式規範」套用格式。
+
+用法: python3 apply_format.py test.odt
+流程:
+  1. LibreOffice 將 Markdown 匯入 Writer（原生支援 Heading 1/2/3、清單、表格、程式碼）
+  2. 本腳本修改 styles.xml / content.xml：
+     - A4、上下左右邊界 2.54cm
+     - 中文字型標楷體、英文字型 Times New Roman
+     - 標題 1：18pt 粗體、置中、行高 3 倍（多行 3）
+     - 標題 2：16pt 粗體、靠左、行距 1.5
+     - 標題 3：14pt 粗體、靠左、行距 1.5
+     - 本文：12pt、行距 1.5、前後段距 0
+     - 封面/圖說/表說/資料來源/公式 置中對齊
+     - 圖說/表說/表格內文字的粗體 span 拆掉，字型一律用標楷體（DFKai-SB）+ Times New Roman
+     - 將外部連結圖片嵌入 ODT（Pictures/）
+     - 頁尾加入頁碼欄位
+"""
+import re
+import shutil
+import struct
+import sys
+import zipfile
+from pathlib import Path
+
+FONT_WEST = "Times New Roman"
+FONT_CJK = "標楷體"  # 顯示用名稱（font-face 宣告）
+# fontconfig 實際註冊的標楷體 family 名（style:font-name-asian 要寫這個，LibreOffice 才找得到；
+# 寫「標楷體」時段落樣式（表格內 P* 等）會回退成 Noto Sans Mono CJK）
+FONT_CJK_FAMILY = "DFKai-SB"
+
+
+def text_props(size=12, bold=False):
+    w = "bold" if bold else "normal"
+    return (
+        f'<style:text-properties style:font-name="{FONT_WEST}" '
+        f'fo:font-family="&apos;{FONT_WEST}&apos;" style:font-family-generic="roman" '
+        f'style:font-pitch="variable" fo:font-size="{size}pt" fo:font-weight="{w}" '
+        f'fo:color="#000000" style:font-name-asian="{FONT_CJK_FAMILY}" '
+        f'style:font-family-asian="&apos;{FONT_CJK_FAMILY}&apos;" '
+        f'style:font-family-generic-asian="script" style:font-pitch-asian="fixed" '
+        f'style:font-size-asian="{size}pt" style:font-weight-asian="{w}" '
+        f'style:font-size-complex="{size}pt" style:font-weight-complex="{w}"/>'
+    )
+
+
+def para_props(align=None, line="150%", top="0in", bottom="0in", keep=False, break_before=False):
+    a = f' fo:text-align="{align}"' if align else ""
+    k = ' fo:keep-with-next="always"' if keep else ""
+    b = ' fo:break-before="page"' if break_before else ""
+    return (
+        f'<style:paragraph-properties{a} fo:margin-top="{top}" '
+        f'fo:margin-bottom="{bottom}" style:contextual-spacing="false" '
+        f'fo:line-height="{line}"{k}{b}/>'
+    )
+
+
+def set_style(xml, name, family, inner, attrs=""):
+    pat = re.compile(
+        r'<style:style [^>]*style:name="' + re.escape(name) + r'"[^>]*?(?:/>|>.*?</style:style>)',
+        re.S,
+    )
+    m = pat.search(xml)
+    if m:
+        old = m.group(0)
+        tag = old[: old.index(">") + 1]
+        if tag.endswith("/>"):
+            tag = tag[:-2] + ">"
+        new = tag + inner + "</style:style>"
+        return xml[: m.start()] + new + xml[m.end():]
+    new = f'<style:style style:name="{name}" style:family="{family}"{attrs}>{inner}</style:style>'
+    return xml.replace("</office:styles>", new + "</office:styles>")
+
+
+def patch_styles(xml):
+    # 1) 字型宣告
+    if f'style:name="{FONT_WEST}"' not in xml:
+        xml = xml.replace(
+            "</office:font-face-decls>",
+            f'<style:font-face style:name="{FONT_WEST}" svg:font-family="{FONT_WEST}" '
+            'style:font-family-generic="roman" style:font-pitch="variable"/>'
+            "</office:font-face-decls>",
+        )
+    if f'style:name="{FONT_CJK}"' not in xml:
+        xml = xml.replace(
+            "</office:font-face-decls>",
+            f'<style:font-face style:name="{FONT_CJK}" svg:font-family="{FONT_CJK_FAMILY}" '
+            'style:font-family-generic="script" style:font-pitch="fixed"/>'
+            "</office:font-face-decls>",
+        )
+    # 本機安裝的標楷體檔案（kaiu.ttf）註冊名稱為「DFKai-SB」而非「標楷體」（中文名未進 fontconfig），
+    # 光宣告 style:name="標楷體" 時 LibreOffice 會找不到字型而回退成 Noto。
+    # 保留樣式名稱「標楷體」，但字型對應指向真正的 family，PDF 才會嵌入 DFKai-SB。
+    xml = xml.replace(
+        f'style:name="{FONT_CJK}" svg:font-family="{FONT_CJK}"',
+        f'style:name="{FONT_CJK}" svg:font-family="{FONT_CJK_FAMILY}"',
+    )
+    # 同樣的道理：style:font-name-asian 只認 fontconfig 註冊的 family 名。
+    # 寫「標楷體」時，段落樣式（Heading/FigureCaption/TableCaption/Table_20_* …）在文字
+    # 直接套用時會回退成 Noto Sans Mono CJK（表格內容更明顯）。
+    # 把 styles.xml 裡所有東亞字型名稱「標楷體」改成 DFKai-SB（font-face 宣告除外）。
+    xml = xml.replace(
+        f'style:font-name-asian="{FONT_CJK}"',
+        f'style:font-name-asian="{FONT_CJK_FAMILY}"',
+    ).replace(
+        f'style:font-family-asian="&apos;{FONT_CJK}&apos;"',
+        f'style:font-family-asian="&apos;{FONT_CJK_FAMILY}&apos;"',
+    )
+
+    # 2) 版面：A4、邊界 2.54cm
+    def fix_page_layout(m):
+        tag = m.group(0)
+        tag = re.sub(r'fo:page-width="[^"]*"', 'fo:page-width="21cm"', tag)
+        tag = re.sub(r'fo:page-height="[^"]*"', 'fo:page-height="29.7cm"', tag)
+        for side in ("top", "bottom", "left", "right"):
+            tag = re.sub(rf'fo:margin-{side}="[^"]*"', f'fo:margin-{side}="2.54cm"', tag)
+        return tag
+
+    xml = re.sub(r"<style:page-layout-properties[^>]*>", fix_page_layout, xml)
+
+    # 3) 頁尾（頁碼）
+    xml = re.sub(
+        r'(<style:page-layout style:name="[^"]+"[^>]*>)',
+        r'\1<style:footer-style><style:header-footer-properties '
+        'fo:min-height="0.3937in" fo:margin-left="0in" fo:margin-right="0in" '
+        'fo:margin-top="0.1965in" style:dynamic-spacing="false"/></style:footer-style>',
+        xml,
+        count=1,
+    )
+    xml = re.sub(
+        r'<style:master-page style:name="([^"]+)" style:page-layout-name="([^"]+)"/>',
+        r'<style:master-page style:name="\1" style:page-layout-name="\2">'
+        '<style:footer><text:p text:style-name="Footer">'
+        '<text:page-number text:select-page="current">1</text:page-number>'
+        "</text:p></style:footer></style:master-page>",
+        xml,
+        count=1,
+    )
+
+    # 4) 段落/字元樣式
+    #    styles 裡 text_props() 的東亞字型名稱會用 FONT_CJK（標楷體），但 font-name-asian
+    #    需要的是 fontconfig 實際註冊的 family 名，所以 text_props 一律輸出 DFKai-SB。
+    styles = {
+        "Standard": ("paragraph", para_props() + text_props(12)),
+        "Text_20_body": (
+            "paragraph",
+            '<style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" '
+            'fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false" '
+            'fo:line-height="150%"/>' + text_props(12),
+        ),
+        "Heading": ("paragraph", para_props(keep=True) + text_props(18, bold=True)),
+        "Heading_20_1": (
+            "paragraph",
+            para_props(align="center", line="300%", keep=True, break_before=True)
+            + text_props(18, bold=True),
+        ),
+        "Heading_20_2": (
+            "paragraph",
+            para_props(align="left", keep=True) + text_props(16, bold=True),
+        ),
+        # 前置頁標題（目錄／圖目錄／表目錄）：置中、新頁開始、順序（第一頁=封面時，下一個章節才分頁）
+        "FrontPageTitle": (
+            "paragraph",
+            para_props(align="center", keep=True, break_before=True) + text_props(16, bold=True),
+        ),
+        "Heading_20_3": (
+            "paragraph",
+            para_props(align="left", keep=True) + text_props(14, bold=True),
+        ),
+        # 標題 4～6（####～######）規範未規定，沿用標題 3 的標楷體/Times New Roman 12pt 粗體
+        "Heading_20_4": (
+            "paragraph",
+            para_props(align="left", keep=True) + text_props(12, bold=True),
+        ),
+        "Heading_20_5": (
+            "paragraph",
+            para_props(align="left", keep=True) + text_props(12, bold=True),
+        ),
+        "Heading_20_6": (
+            "paragraph",
+            para_props(align="left", keep=True) + text_props(12, bold=True),
+        ),
+        "Table_20_Heading": (
+            "paragraph",
+            para_props(align="center", line="100%") + text_props(12),
+        ),
+        "Table_20_Contents": (
+            "paragraph",
+            para_props(align="center", line="100%") + text_props(12),
+        ),
+        "CoverHeading": (
+            "paragraph",
+            para_props(align="center", line="150%", keep=True) + text_props(20, bold=True),
+        ),
+        "CoverTitle": ("paragraph", para_props(align="center") + text_props(20, bold=True)),
+        "CoverInfo": ("paragraph", para_props(align="center") + text_props(14)),
+        "FigureHolder": (
+            "paragraph",
+            para_props(align="center", line="100%", bottom="6pt", keep=True)
+            + text_props(12),
+        ),
+        # 圖說/表說：標楷體 12pt、置中、不加粗
+        "FigureCaption": ("paragraph", para_props(align="center") + text_props(12)),
+        "TableCaption": ("paragraph", para_props(align="center") + text_props(12)),
+        "SourceNote": ("paragraph", para_props(align="left") + text_props(12)),
+        "Equation": ("paragraph", para_props(align="center") + text_props(12)),
+        "Footer": ("paragraph", para_props(align="center", line="100%") + text_props(12)),
+    }
+    for name, (family, inner) in styles.items():
+        xml = set_style(xml, name, family, inner)
+    return xml
+
+
+def png_size(path):
+    """回傳 PNG 的 (寬, 高) 像素；非 PNG 回傳 None。"""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if head[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", head[16:24])
+    return None
+
+
+def patch_content(xml, image_names, image_sizes=None):
+    image_sizes = image_sizes or {}
+    # 1) 圖片改為嵌入路徑（只改真正要嵌入的圖片）
+    for href, arc in image_names:
+        xml = xml.replace(f'xlink:href="{href}"', f'xlink:href="{arc}"')
+
+    # 2) 圖片所在段落置中
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">(\s*)<draw:frame',
+        r'<text:p text:style-name="FigureHolder">\1<draw:frame',
+        xml,
+    )
+
+    # 2b) 調整圖片尺寸：
+    #     - 一般圖片：只在超過內容區寬度（21cm - 2*2.54cm = 15.92cm）時等比例縮小
+    #     - mermaid_*.png：依實際像素比例放大/縮小到可用版面範圍內
+    #       （LibreOffice 匯入會把圖片最大邊壓到 250pt，導致圖表過小）
+    max_w_in = 15.92 / 2.54
+    max_h_in = 6.5
+
+    def fit_frame(m):
+        frame = m.group(0)
+        href = re.search(r'xlink:href="Pictures/([^"]+)"', frame)
+        img = href.group(1) if href else None
+        w = re.search(r'svg:width="([0-9.]+)in"', frame)
+        h = re.search(r'svg:height="([0-9.]+)in"', frame)
+        if not w or not h:
+            return frame
+        wv, hv = float(w.group(1)), float(h.group(1))
+        if img and img.startswith("mermaid_") and image_sizes.get(img):
+            pw, ph = image_sizes[img]
+            aspect = pw / ph
+            tw, th = max_w_in, max_w_in / aspect
+            if th > max_h_in:
+                th = max_h_in
+                tw = max_h_in * aspect
+            frame = frame.replace(w.group(0), f'svg:width="{tw:.3f}in"')
+            frame = frame.replace(h.group(0), f'svg:height="{th:.3f}in"')
+        elif wv > max_w_in:
+            ratio = max_w_in / wv
+            frame = frame.replace(w.group(0), f'svg:width="{max_w_in:.3f}in"')
+            frame = frame.replace(h.group(0), f'svg:height="{hv * ratio:.3f}in"')
+        return frame
+
+    xml = re.sub(r"<draw:frame [^>]*>.*?</draw:frame>", fit_frame, xml, flags=re.S)
+
+    # 3) 表格置中
+    xml = xml.replace('table:align="margins"', 'table:align="center"')
+
+    # 3b) 表格內文字置中、標楷體 12pt。
+    #     LibreOffice 產出的自動段落樣式：表頭 P2x（parent = Table_20_Heading）、
+    #     內容 P2x（parent = Table_20_Contents）。原本是把它們「清空」讓文字繼承父樣式，
+    #     但清空後 LibreOffice 反而用預設 CJK 字型（Noto Sans Mono CJK）排字，
+    #     表格內文字就不是標楷體。這裡直接寫死段落置中＋Times New Roman/標楷體 12pt。
+    def fix_table_cell_style(m):
+        name, parent = m.group(1), m.group(2)
+        # 表格內段落的字型：style:font-name-asian 直接寫 Times New Roman 以外的中文 family——
+        # 用 font-face 宣告的名稱「標楷體」時，LibreOffice 對表格內段落會回退成 Noto Sans Mono CJK
+        # （段落樣式覆蓋父樣式，繼承失效），所以這裡寫 fontconfig 的 family 名 DFKai-SB。
+        return (
+            f'<style:style style:name="{name}" style:family="paragraph" '
+            f'style:parent-style-name="{parent}">'
+            '<style:paragraph-properties fo:text-align="center" '
+            'fo:margin-top="0in" fo:margin-bottom="0in" '
+            'style:contextual-spacing="false" fo:line-height="100%"/>'
+            + text_props(12)
+            # 表格內 P* 樣式要寫 fontconfig 實際註冊的 family 名（DFKai-SB）；
+            # 寫 font-face 名稱「標楷體」時 LibreOffice 會回退成 Noto Sans Mono CJK
+            .replace(f'style:font-name-asian="{FONT_CJK}"', f'style:font-name-asian="{FONT_CJK_FAMILY}"')
+            .replace(
+                f'style:font-family-asian="&apos;{FONT_CJK}&apos;"',
+                f'style:font-family-asian="&apos;{FONT_CJK_FAMILY}&apos;"',
+            )
+            + "</style:style>"
+        )
+
+    xml = re.sub(
+        r'<style:style style:name="(P\d+)" style:family="paragraph" '
+        r'style:parent-style-name="(Table_20_Contents|Table_20_Heading)"[^>]*>.*?</style:style>',
+        fix_table_cell_style,
+        xml,
+        flags=re.S,
+    )
+
+    # 3c) 前置頁標題：目錄／圖目錄／表目錄（render_mermaid.py 依 front matter 產生的 `# 目錄` 等）
+    #     改用 FrontPageTitle（置中、新頁開始），並拿掉 text:outline-level，
+    #     讓它們不進入章節大綱/自動目錄（Writer 的 TOC 只收標題階層）。
+    #     目錄內容由 Writer 的「插入 → 目錄」產生，md 裡只留標題。
+    def front_title(m):
+        return f'<text:h text:style-name="FrontPageTitle">{m.group(1)}</text:h>'
+
+    xml = re.sub(
+        r'<text:h text:style-name="Heading_20_\d+"[^>]*text:outline-level="\d+"[^>]*>'
+        r'(目錄|圖目錄|表目錄)</text:h>',
+        front_title,
+        xml,
+    )
+
+    # 4) 封面（題目：第一個 Heading 1 標題；其後到第一個前置頁標題之前的段落＝封面資訊）
+    #    render_mermaid.py 依 YAML front matter 產生「# 題目」和「**分類：**…」：
+    #      題目   -> CoverHeading（20pt 粗體置中、不納入章節大綱）
+    #      分類   -> CoverInfo（14pt 置中）
+    #    原本手打的封面（第一個 Heading 1 之後、第一個章標題「一、」之前的段落）也相容。
+    # 4a) 封面題目（在第一個「FrontPageTitle」之前的第一個 Heading 1）
+    first_front = xml.find('<text:h text:style-name="FrontPageTitle"')
+    if first_front > 0:
+        m = re.search(
+            r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
+            xml[:first_front],
+        )
+        if m:
+            cover_part = xml[:first_front]
+            # 封面區（之前）的段落 -> CoverInfo；題目 -> CoverHeading
+            cover_part = cover_part.replace(
+                'text:style-name="Text_20_body"', 'text:style-name="CoverInfo"'
+            )
+            cover_part = re.sub(
+                r'<text:h text:style-name="Heading_20_1"[^>]*>',
+                '<text:h text:style-name="CoverHeading">',
+                cover_part,
+            )
+            xml = cover_part + xml[first_front:]
+
+    # 4b) 殘留的 Markdown 粗體
+    #     LibreOffice 匯入時有些 ** 沒被吃掉，原樣留在文字裡（例：**調查目的**<line-break/>）。
+    #     這些 ** 會把該段落（左右對齊）拉出異常字距，甚至被當成字元原樣顯示。
+    #     做法：把段落裡的 **X** 改回粗體 span（style Bold），其餘單獨的 ** 直接移除。
+    if 'style:name="Bold"' not in xml:
+        xml = xml.replace(
+            "<office:automatic-styles>",
+            '<office:automatic-styles><style:style style:name="Bold" style:family="text">'
+            '<style:text-properties fo:font-weight="bold"/></style:style>',
+            1,
+        )
+
+    def fix_bold(m):
+        s = m.group(0)
+        if "**" not in s:
+            return s
+        # **X** → 粗體 span（X 不可含 < 或 *）
+        s = re.sub(
+            r"\*\*([^*<]+)\*\*", r'<text:span text:style-name="Bold">\1</text:span>', s
+        )
+        # 跨 span 的粗體：**A<text:span ...>B</text:span>C** → 移除 **（保留內層粗體）
+        if "**" in s:
+            s = s.replace("**", "")
+        return s
+
+    xml = re.sub(r"<text:p [^>]*>.*?</text:p>", fix_bold, xml, flags=re.S)
+
+    # 4c) 只有小標題一行（含粗體 span）+ 換行的段落：例如「調查目的」+ 換行 + 說明。
+    #     這種段落若套左右對齊（justify），標題那行文字會被拉開到整行寬度（字距異常）。
+    #     將這種段落改用「靠左對齊」的自定義段落樣式（保留粗體）。
+    if 'style:name="LeftNoJustify"' not in xml:
+        xml = xml.replace(
+            "<office:automatic-styles>",
+            "<office:automatic-styles>"
+            '<style:style style:name="LeftNoJustify" style:family="paragraph" '
+            'style:parent-style-name="Text_20_body">'
+            '<style:paragraph-properties fo:text-align="left" '
+            'style:justify-single-word="false"/></style:style>',
+            1,
+        )
+
+    def left_if_bold_heading(m):
+        s = m.group(0)
+        if re.search(
+            r'<text:span text:style-name="(?:Bold|T\d+)">[^<]+</text:span><text:line-break/>',
+            s,
+        ):
+            s = s.replace(
+                'text:style-name="Text_20_body"', 'text:style-name="LeftNoJustify"', 1
+            )
+            # 首行若是粗體小標題，加兩個半形空格縮排，讓它和下方內文有所區隔
+            s = re.sub(
+                r'(<text:p text:style-name="LeftNoJustify">)(<text:span text:style-name="(?:Bold|T\d+)">)',
+                r'\1<text:s/><text:s/>\2',
+                s,
+                count=1,
+            )
+            return s
+        return s
+
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">.*?</text:p>',
+        left_if_bold_heading,
+        xml,
+        flags=re.S,
+    )
+
+    # 4d) Markdown 粗體留下來的空殼字元 span（T1，只設 fo:font-weight="bold"、沒有字型）：
+    #     LibreOffice 對這種 span 會改用預設的 CJK 字型（Noto Sans Mono CJK）排字，
+    #     而不是段落樣式指定的標楷體 —— 圖說/表說、表格內粗體都會變成 Noto。
+    #     修正：直接拆掉 T1 span；粗體由 FigureCaption/TableCaption 樣式本身、或 Bold 樣式負責
+    #     （Bold 也補上完整字型設定，不會落到 Noto）。
+    if 'style:name="Bold"' not in xml:
+        xml = xml.replace(
+            "<office:automatic-styles>",
+            "<office:automatic-styles>"
+            '<style:style style:name="Bold" style:family="text">'
+            + text_props(12, bold=True)
+            + "</style:style>",
+            1,
+        )
+    else:
+        xml = re.sub(
+            r'(<style:style style:name="Bold" style:family="text">).*?(</style:style>)',
+            lambda m: m.group(1) + text_props(12, bold=True) + m.group(2),
+            xml,
+            count=1,
+            flags=re.S,
+        )
+
+    xml = re.sub(
+        r'<text:span text:style-name="T1">(.*?)</text:span>',
+        r"\1",
+        xml,
+        flags=re.S,
+    )
+
+    # 5) 圖說、表說、資料來源、公式
+    #    Markdown 寫 `**圖 2-1　系統環境圖**` / `**表 3-6　使用案例清單**`（粗體＋編號），
+    #    LibreOffice 匯入後是 `<text:p ...><text:span text:style-name="T1">圖 2-1　...</text:span></text:p>`
+    #    （或上一步 fix_bold 改成的 Bold span），要把樣式換成 FigureCaption / TableCaption。
+    def caption_para(kind: str):
+        def repl(m):
+            style = "FigureCaption" if kind == "圖" else "TableCaption"
+            return f'<text:p text:style-name="{style}">{m.group(1)}</text:p>'
+
+        return repl
+
+    for kind in ("圖", "表"):
+        inner = (
+            rf'((?:<text:span text:style-name="(?:T\d+|Bold)">)?'
+            rf'{kind}\s*[0-9A-Z]+-[0-9]+[^<]*(?:</text:span>)?)'
+        )
+        xml = re.sub(
+            rf'<text:p text:style-name="Text_20_body">{inner}</text:p>',
+            caption_para(kind),
+            xml,
+        )
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">(資料來源[^<]*)</text:p>',
+        r'<text:p text:style-name="SourceNote">\1</text:p>',
+        xml,
+    )
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">([^<]*（式\s*\d+-\d+）)</text:p>',
+        r'<text:p text:style-name="Equation">\1</text:p>',
+        xml,
+    )
+    return xml
+
+
+def main():
+    if len(sys.argv) < 2:
+        print(__doc__)
+        sys.exit(1)
+    path = Path(sys.argv[1]).resolve()
+    src_dir = path.parent
+
+    with zipfile.ZipFile(path) as zin:
+        entries = {n: zin.read(n) for n in zin.namelist()}
+
+    styles = entries["styles.xml"].decode("utf-8")
+    content = entries["content.xml"].decode("utf-8")
+
+    # 將 content.xml 外部連結的圖片打包進 Pictures/
+    # 注意：LibreOffice 的 Markdown 匯入可能把某些語法（如腳註 [^1]: ...）誤判成圖片連結，
+    # 因此只嵌入「確實存在且為圖片副檔名」的檔案，其餘保留原連結並警告。
+    media_types = {
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".gif": "image/gif",
+        ".bmp": "image/bmp",
+        ".svg": "image/svg+xml",
+        ".webp": "image/webp",
+    }
+    image_names = []
+    for href in sorted(set(re.findall(r'xlink:href="([^"]+)"', content))):
+        # 只處理相對路徑（LibreOffice 所轉換的外部圖片連結）
+        if href.startswith(("http:", "https:", "file:", "data:", "/")):
+            continue
+        # LibreOffice 已嵌入的圖片（Pictures/...）不用再處理
+        if href.startswith("Pictures/"):
+            continue
+        # LibreOffice 匯入 Markdown 時，圖片 href 會是相對 odt 目錄的路徑：
+        #  - 同目錄圖片：![](...) -> "../檔名"
+        #  - 子目錄圖片：![](報告轉檔/mermaid/x.png) -> "../報告轉檔/mermaid/x.png"
+        # LibreOffice 匯入時，圖片連結相對於「匯入的 md 檔案所在目錄」。
+        # build.sh 的 md 與 rendered md/odt 都在 md 同目錄，所以 src_dir 就是 md 目錄。
+        p = (src_dir / href).resolve()
+        if not p.is_file():
+            # 次要路徑：直接以 報告轉檔/mermaid/<檔名> 找
+            cand = src_dir / "報告轉檔" / "mermaid" / Path(href).name
+            if cand.is_file():
+                p = cand
+        if p.is_file() and p.suffix.lower() in media_types:
+            # 在 Pictures/ 內放扁平檔名（LibreOffice 早期匯入會產生 ../x.png，這裡統一）
+            arc = f"Pictures/{p.name}"
+            entries[arc] = p.read_bytes()
+            image_names.append((href, arc))
+        else:
+            print(
+                f'warning: xlink:href="{href}" 不是存在於 {src_dir} 的圖片檔，'
+                "無法嵌入，維持原連結（LibreOffice 匯入不支援此語法？）",
+                file=sys.stderr,
+            )
+    if image_names:
+        manifest = entries["META-INF/manifest.xml"].decode("utf-8")
+        for _href, arc in image_names:
+            entry = (
+                f'<manifest:file-entry manifest:full-path="{arc}" '
+                f'manifest:media-type="{media_types[Path(arc).suffix.lower()]}"/>'
+            )
+            if entry not in manifest:
+                manifest = manifest.replace(
+                    "</manifest:manifest>", entry + "</manifest:manifest>"
+                )
+        entries["META-INF/manifest.xml"] = manifest.encode("utf-8")
+
+    image_sizes = {arc: png_size((src_dir / href).resolve()) for href, arc in image_names}
+    content = patch_content(content, image_names, image_sizes)
+    entries["styles.xml"] = patch_styles(styles).encode("utf-8")
+    # content.xml 也要有「標楷體 -> DFKai-SB」的 font-face，讓頁首/頁尾等在 content.xml
+    # 定義的樣式也能套到標楷體（LibreOffice 只看檔內有宣告的 font-face）。
+    content = re.sub(
+        r'<office:font-face-decls>(.*?)</office:font-face-decls>',
+        lambda m: (
+            f'<office:font-face-decls>{m.group(1)}'
+            f'<style:font-face style:name="{FONT_CJK}" svg:font-family="{FONT_CJK_FAMILY}" '
+            'style:font-family-generic="script" style:font-pitch="fixed"/>'
+            "</office:font-face-decls>"
+        )
+        if f'style:name="{FONT_CJK}"' not in m.group(1)
+        else m.group(0),
+        content,
+        count=1,
+        flags=re.S,
+    )
+    # content.xml 內若有段落/字元樣式直接寫 style:font-name-asian="標楷體"（font-face 名稱），
+    # LibreOffice 排字時會回退成 Noto Sans Mono CJK；改成 fontconfig 的 family 名 DFKai-SB。
+    content = content.replace(
+        f'style:font-name-asian="{FONT_CJK}"', f'style:font-name-asian="{FONT_CJK_FAMILY}"'
+    ).replace(
+        f'style:font-family-asian="&apos;{FONT_CJK}&apos;"',
+        f'style:font-family-asian="&apos;{FONT_CJK_FAMILY}&apos;"',
+    )
+    entries["content.xml"] = content.encode("utf-8")
+
+    tmp = path.with_suffix(".odt.tmp")
+    with zipfile.ZipFile(tmp, "w") as zout:
+        zout.writestr(
+            zipfile.ZipInfo("mimetype"), entries.pop("mimetype"), zipfile.ZIP_STORED
+        )
+        for name, data in entries.items():
+            zout.writestr(name, data, zipfile.ZIP_DEFLATED)
+    shutil.move(tmp, path)
+    print(f"patched: {path}")
+
+
+if __name__ == "__main__":
+    main()

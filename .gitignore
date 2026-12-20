@@ -6,6 +6,10 @@
 !/3 系統分析與設計/
 !/軟工會議紀錄/
 !/report.md
+!/報告轉檔/
+/報告轉檔/tools/node_modules/
+/報告轉檔/__pycache__/
+/報告轉檔/mermaid/
 !/slides/
 !/.github/
 /.github/*

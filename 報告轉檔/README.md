@@ -1,0 +1,169 @@
+# Markdown → ODT 轉換工具（專研報告格式）
+
+依 `/home/ggd/Course/專題/new_專研格式規定.pdf`（銘傳大學資工系專研報告格式規範）套用格式。
+位置：`/home/ggd/Note/軟體工程/報告轉檔/`
+
+## 檔案
+
+| 檔案 | 說明 |
+| --- | --- |
+| `apply_format.py` | 將 LibreOffice 匯出的 ODT 套用規範樣式（改 `styles.xml` / `content.xml`） |
+| `render_mermaid.py` | 把 md 裡的 ` ```mermaid ` 區塊渲染成 PNG |
+| `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → pdf` |
+| `tools/` | `@mermaid-js/mermaid-cli` 與設定（`puppeteer-config.json`、`mermaid-config.json`） |
+
+## 用法
+
+md 放哪裡都可以（產出的 `.odt` / `.pdf` 會跟 md 同目錄），從任何目錄執行都可以：
+
+```sh
+# 在報告轉檔資料夾內
+cd /home/ggd/Note/軟體工程/報告轉檔
+./build.sh ../report.md
+
+# 或在軟體工程資料夾內
+cd /home/ggd/Note/軟體工程
+./報告轉檔/build.sh report.md
+```
+
+產出：`report.odt`（已套用格式、圖片已嵌入）、`report.pdf`（檢查用）；
+mermaid 圖會產生 `mermaid_<雜湊>.png`，固定放在 `報告轉檔/mermaid/`（未改內容會重用快取）。
+
+## Mermaid 圖（自動轉 PNG）
+
+md 裡直接寫 fenced code block 即可，`build.sh` 會先渲染成高解析度 PNG 再轉 ODT：
+
+````markdown
+```mermaid
+flowchart LR
+  A[開始] --> B[結束]
+```
+
+圖 2-1 流程圖
+````
+
+- 由 `render_mermaid.py` 解析 ` ```mermaid ` / `~~~mermaid` 區塊，呼叫 `tools/` 內的
+  `@mermaid-js/mermaid-cli`（`mmdc`，v12.2.0）以 `-s 3` 輸出
+  `報告轉檔/mermaid/mermaid_<雜湊>.png`（固定資料夾，跟 md 放哪無關），
+  並把區塊換成圖片連結（相對 md 的路徑，如 `報告轉檔/mermaid/mermaid_x.png`），
+  所以後面的 `圖 X-Y ...` 仍會變圖說。`apply_format.py` 嵌入時會把子目錄路徑
+  （`../報告轉檔/mermaid/x.png`）對回實際檔案，並以扁平名稱放進 `Pictures/`。
+- 快取 key = 區塊內容 + `tools/mermaid-config.json` + mmdc 版本；設定或 mermaid 版本沒改就沿用既有 PNG，
+  改了就只重畫受影響的圖。改 config 字型後第一次 build 會全部重畫，之後又全部命中快取。
+  舊版（只算區塊內容）的 `mermaid_<舊雜湊>.png` 若還在，會自動改名沿用、不用重畫。
+- 不使用遠端服務、不需要瀏覽器外掛；`tools/puppeteer-config.json` 指向本機已快取的
+  Playwright headless Chromium（`~/.cache/ms-playwright/chromium_headless_shell-1255/...`）。
+- 字型設定在 `tools/mermaid-config.json`：`標楷體 → Times New Roman → Noto Serif CJK TC`，
+  圖內文字在無標楷體的機器會回退。本機的標楷體是 `kaiu.ttf`，fontconfig 註冊名稱是
+  `DFKai-SB`（中文名稱 `標楷體` 有在 family 列表中，`fc-match 標楷體` 可命中），
+  mermaid 設定用中文名即可。
+- 排版：`apply_format.py` 會把 `mermaid_*.png` 依實際像素比例縮放到版面內
+  （寬 ≤ 15.92cm、高 ≤ 6.5in），並讓圖片段落與圖說留在同一頁
+  （LibreOffice 匯入預設會把圖片最大邊壓到 250pt，圖表會太小）。
+- 換機器／重新安裝 mmdc（需要 Node.js + 可用的 Chrome/Chromium）：
+
+  ```sh
+  cd tools
+  PUPPETEER_SKIP_DOWNLOAD=1 npm install @mermaid-js/mermaid-cli
+  # 若 Chrome 路徑不同，改 tools/puppeteer-config.json 的 executablePath
+  ```
+
+- 圖產生後一律放在 `報告轉檔/mermaid/mermaid_<雜湊>.png`，未改內容時下次 build 會直接重用。
+
+
+## 轉檔方式
+
+LibreOffice 26.2 已**原生支援 Markdown 匯入**（不需 pandoc，本機也沒有 pandoc）：
+
+```sh
+soffice --headless --convert-to odt --outdir . 你的檔案.md
+```
+
+實測匯入結果：`#` → 標題 1、`##` → 標題 2、`###` → 標題 3（大綱階層正確，可自動產生目錄）、
+清單 → 清單、GFM 表格 → 真正的 Writer 表格、程式碼區塊 → 等寬段落。
+但 LibreOffice 匯入後的預設樣式（Liberation/Noto、字級、行距、邊界 2cm）**不符合**規範，
+且圖片只以「外部連結」方式參照（轉 PDF 會空白）、圖片 alt text 只是 `svg:title` 不會顯示，
+所以用 `apply_format.py` 做後處理。
+
+## 已套用的規範項目（`apply_format.py`）
+
+- 紙張 A4（21 × 29.7 cm），上/下/左/右邊界 2.54 cm
+- 中文字型「標楷體」、英文字型「Times New Roman」
+- 標題 1：粗體 18pt、置中、前後段距 0、行高 3 倍（多行 3）、每章另起新頁
+- 標題 2：粗體 16pt、靠左、前後段距 0、行距 1.5
+- 標題 3：粗體 14pt、靠左、前後段距 0、行距 1.5
+- 本文：12pt、前後段距 0、行距 1.5（左右對齊）
+- 圖：圖片置中、圖號圖名（`圖 X-Y ...`）置於圖正下方並置中、`資料來源：` 段落靠左
+- 表：表格置中、表號表名（`表 X-Y ...`）置於表正上方並置中
+- 封面段落：前 3 行 20pt 粗體置中、其餘 14pt 置中
+- 公式行（含 `（式 X-Y）`）置中
+- 圖片嵌入 ODT（`Pictures/`），不再依賴外部檔案
+- 頁尾加入頁碼欄位
+
+## Markdown 撰寫慣例（給之後寫正式文件用）
+
+- 章：`# 第一章 緒論`、節：`## 1-1 研究背景`、段次：`### 1-1-1 小標`
+- 圖：圖片單獨一行、下一行寫 `圖 2-1 圖名`（才會被轉成圖說並置中）
+- 表：表格上方單獨一行寫 `表 3-1 表名`
+- 資料來源：`資料來源：...`
+- 公式：行內含 `（式 3-1）`
+
+## 任意 Markdown 的相容性（實測）
+
+不是「任何 md 都照原意轉」。本腳本假設這是一份專研報告（封面在首個標題前、章 `#`、圖說 `圖 X-Y`、表說 `表 X-Y`、`資料來源：`、`（式 X-Y）`）。
+用一般筆記風格的 md 測過，行為如下：
+
+| Markdown 語法 | 結果 |
+| --- | --- |
+| `#` / `##` / `###` 標題、清單、巢狀清單、表格、程式碼區塊、連結、粗體、行內程式碼、引用區塊、水平線 | 正常轉成 Writer 對應元素 |
+| 圖片（png/jpg/gif/bmp/svg/webp，相對路徑） | 自動嵌入 `Pictures/`；同檔多張圖會全部嵌入 |
+| 外部圖片 URL（`https://...`） | 不會下載，會留在 ODT 當連結（可能顯示破圖） |
+| YAML front matter（`--- title: ... ---`） | **不支援**，會被當文字轉成水平線＋標題，請避免 |
+| 腳註 `[^1]` / `[^1]: 內容` | **不支援**，LibreOffice 匯入會誤判成圖片連結（腳本會警告並略過，不 crash）；要腳註請在 Writer 補 |
+| 數學 `$x^2$` | **不支援**，原樣輸出文字；公式請在 Writer 用「插入 → 公式」 |
+| 行內 HTML（`<br>` 等） | 不保證支援 |
+| 沒有封面、直接從 `# 第一章` 開始 | 可以，正常 1 頁起排，不會多空白頁 |
+| 每個 `#` 標題 | 會套用報告「標題 1」樣式（18pt 粗體置中）並強制另起新頁 |
+| 第一個標題前的段落 | 一律被當封面（前 3 段 20pt 粗體置中、其餘 14pt 置中） |
+
+## 仍需手動處理的項目（Markdown/範本無法自動完成）
+
+1. **環境字型**：本機已安裝標楷體（`/usr/local/share/fonts/k/kaiu.ttf`，fontconfig 名稱 `DFKai-SB`），
+   `apply_format.py` 的 `style:font-face` 宣告改為 `svg:font-family="DFKai-SB"`（樣式名稱仍為「標楷體」），
+   所以 PDF 會嵌入 `DFKaiShu-SB-Estd-BF`、標楷體不再回退。英文仍回退為 Liberation Serif（需 Times New Roman 可安裝
+   `ttf-mscorefonts-installer`；ODT 內宣告的名稱仍是 Times New Roman，在裝有該字型的 Word/LibreOffice 會正常呈現）。
+2. **頁碼分段**：規範要求封面不編頁、摘要/目錄用羅馬數字 I, II、內文用阿拉伯數字 1, 2, 3 並重新起算。
+   目前頁尾只有單一阿拉伯數字頁碼；需在 Writer 用「插入 → 更多欄位 → 頁碼」＋分節（前導頁面樣式）手動設定。
+3. **目錄 / 圖目錄 / 表目錄**：規範要求用 Word 自動產生；ODT 已保留大綱階層，在 Writer 用
+   「工具 → 更新 → 目錄」或「插入 → 目錄與索引」即可產生。
+4. **封面**：指導教授電子簽名、學年度與題目全名前後的全形空白、封面文字無法由 Markdown 精準控制版面，
+   建議正式繳交前在 Writer/Word 微調封面。
+5. **方程式**：公式目前是文字表示（例如 `D = t' + ((1 - p) / p) * t`），如需排版成數學式與自動編號，
+   建議在 Writer 用「插入 → 公式」或 MathType 處理。
+6. 摘要在 1 頁以內、關鍵詞 5 個以內為內容規定，需自行控管。
+
+## 問題：
+1. 你是怎麼區分 圖、表 例如「表 2-5 可行性分析結果綜合表」你怎麼知道他是表的標題，並把他設成表？
+2. 文章不是有 style 嗎？就是heading 1 字體最大 h2次之，總共有哪些 styles?
+
+**B. `apply_format.py` 定義與改寫的樣式**（第 126–190 行的 `styles` 字典）
+
+|樣式名稱|用途|
+|---|---|
+|`Standard`|預設段落|
+|`Text_20_body`|本文（左右對齊、12pt、行距 1.5）|
+|`Heading`|標題基底（18pt 粗體）|
+|`Heading_20_1`|標題 1（18pt 粗體、置中、行高 3 倍、另起新頁）|
+|`Heading_20_2`|標題 2（16pt 粗體、靠左）|
+|`Heading_20_3`|標題 3（14pt 粗體、靠左）|
+|`Heading_20_4`～`Heading_20_6`|規範沒規定，沿用 12pt 粗體靠左|
+|`FrontPageTitle`|目錄／圖目錄／表目錄標題（置中、不進大綱）|
+|`Table_20_Heading` / `Table_20_Contents`|表格表頭／內容（置中、12pt）|
+|`CoverHeading` / `CoverTitle` / `CoverInfo`|封面題目／標題／資訊|
+|`FigureHolder`|圖片所在段落（置中、與圖說同頁）|
+|`FigureCaption`|圖說|
+|`TableCaption`|表說|
+|`SourceNote`|`資料來源：`|
+|`Equation`|公式行|
+|`Footer`|頁尾頁碼|
+|`Bold` / `LeftNoJustify`|額外補的字元／段落樣式（粗體段落、粗體小標題不拉開字距）|

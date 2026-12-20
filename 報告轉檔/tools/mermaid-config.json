@@ -1,0 +1,9 @@
+{
+  "theme": "default",
+  "themeVariables": {
+    "fontFamily": "\"標楷體\", \"Times New Roman\", \"Noto Serif CJK TC\", serif",
+    "fontSize": "16px"
+  },
+  "flowchart": { "useMaxWidth": false, "htmlLabels": true },
+  "sequence": { "useMaxWidth": false }
+}
