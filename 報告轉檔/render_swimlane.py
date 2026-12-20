@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """把 mermaid flowchart 畫成「雙泳道直式活動圖」。
 
-版型 = E16 原圖那套 UML 活動圖（標題 → 外框 → 泳道標題列＋分隔線 → 兩欄直式流程 →
+版型 = E16 原圖那套 UML 活動圖（外框 → 泳道標題列＋分隔線 → 兩欄直式流程 →
 直角折線箭頭），配色與字型沿用 mermaid default theme，所以和其他 mermaid 圖放在一起很搭。
+圖說不畫在圖內，而是和其他圖片一樣由 md 的 `**圖 X-Y　…**` 段落提供（會進圖目錄）。
 
 用法:
-  1) 在 ```mermaid 區塊第一行加 `%% swimlane`（可附 title），render_mermaid.py 會改走這支：
+  1) 在 ```mermaid 區塊第一行加 `%% swimlane`，render_mermaid.py 會改走這支：
          ```mermaid
-         %% swimlane title: E16 | SD-1 查詢訂單 | 活動圖
+         %% swimlane
          flowchart LR
              subgraph 員工["員工"]
                  direction TB
@@ -57,7 +58,6 @@ TEXT_COLOR = "#333333"
 FONT_FAMILY = "'標楷體', 'Times New Roman', 'Noto Serif CJK TC', serif"
 
 # ---------------------------------------------------------------- 版型常數（px；比例照原圖 2280 寬）
-TITLE_FONT = 50          # 圖上方大標題
 FONT_SIZE = 46           # 節點/泳道標題字級
 LINE_H = 54              # 節點內行高
 PAD_X = 47               # 節點左右內距
@@ -80,7 +80,6 @@ NODE_STROKE_W = 3
 EDGE_STROKE_W = 3
 ARROW_LEN = 22
 ARROW_HALF = 11
-TITLE_BAND = 170         # 有標題時外框上緣 y
 START_D = 50
 END_D = 54
 MERGE_W, MERGE_H = 84, 56
@@ -238,14 +237,7 @@ def _shape_from_atom(am: re.Match) -> tuple[str, str | None]:
 
 
 def parse(code: str):
-    """解析 mermaid flowchart 子集 → (title, lanes, nodes, edges)。"""
-    title = ""
-    m = re.search(r"^[ \t]*%%[ \t]*swimlane\b(.*)$", code, re.M)
-    if m:
-        t = re.search(r"title\s*[:=]\s*(.+)$", m.group(1))
-        if t:
-            title = t.group(1).strip()
-
+    """解析 mermaid flowchart 子集 → (lanes, nodes, edges)。"""
     lines = [ln.strip() for ln in code.splitlines()]
     lane_ids = {mm.group(1) for mm in (_SUBGRAPH_RE.match(ln) for ln in lines) if mm}
 
@@ -331,7 +323,7 @@ def parse(code: str):
         if src in nodes and dst in nodes and src != dst:
             resolved.append(Edge(src, dst, e.label, e.arrow, e.dashed))
 
-    return title, lanes, nodes, resolved
+    return lanes, nodes, resolved
 
 
 # ---------------------------------------------------------------- 排版
@@ -357,7 +349,7 @@ def _size_node(n: Node) -> None:
         n.h = len(n.lines) * LINE_H + 2 * PAD_Y
 
 
-def layout(title: str, lanes: dict[str, Lane], nodes: dict[str, Node],
+def layout(lanes: dict[str, Lane], nodes: dict[str, Node],
            edges: list[Edge]) -> dict:
     """算所有座標；回傳畫布與外框幾何。"""
     # 1) 分層（最長路徑，忽略回邊）
@@ -446,7 +438,7 @@ def layout(title: str, lanes: dict[str, Lane], nodes: dict[str, Node],
         x += l.w
     frame_w = x - MARGIN
     frame_left = MARGIN
-    frame_top = TITLE_BAND if title else MARGIN
+    frame_top = MARGIN
     header_bottom = frame_top + HEADER_H
 
     # 5) 列的垂直位置（每列以該列最高的節點為準，垂直置中）
@@ -476,7 +468,6 @@ def layout(title: str, lanes: dict[str, Lane], nodes: dict[str, Node],
             n.y = row_center[row] - n.h / 2
 
     return {
-        "title": title,
         "lanes": lane_list,
         "nodes": nodes,
         "edges": edges,
@@ -613,7 +604,7 @@ def _node_text(n: Node) -> list[str]:
     return out
 
 def to_svg(g: dict) -> str:
-    """組出整張圖的 SVG 字串（白色背景 → 標題 → 泳道外框 → 標題列 → 邊 → 節點 → 邊標籤）。"""
+    """組出整張圖的 SVG 字串（白色背景 → 泳道外框 → 標題列 → 邊 → 節點 → 邊標籤）。"""
     fx, fy, fw, fh = g["frame"]
     lanes: list[Lane] = g["lanes"]
     nodes: dict[str, Node] = g["nodes"]
@@ -625,12 +616,6 @@ def to_svg(g: dict) -> str:
         f'viewBox="0 0 {W:.0f} {H:.0f}">',
         f'  <rect x="0" y="0" width="{W:.0f}" height="{H:.0f}" fill="#ffffff"/>',
     ]
-
-    # 圖標題
-    if g["title"]:
-        out.append(
-            "  " + _text(fx + fw / 2, fy - 58, g["title"], TITLE_FONT)
-        )
 
     # 泳道外框（mermaid cluster 配色）
     out.append(
@@ -731,8 +716,8 @@ def _svg_to_png(svg: str, out_png: Path, width: float, height: float, scale: flo
 
 def render_to_png(code: str, out_png: Path, scale: float = 2) -> Path:
     """mermaid flowchart（含 %% swimlane）→ PNG。"""
-    title, lanes, nodes, edges = parse(code)
-    g = layout(title, lanes, nodes, edges)
+    lanes, nodes, edges = parse(code)
+    g = layout(lanes, nodes, edges)
     svg = to_svg(g)
     _svg_to_png(svg, out_png, g["width"], g["height"], scale=scale)
     return out_png
@@ -750,8 +735,8 @@ def main() -> None:
     code = Path(args.src).read_text(encoding="utf-8")
     dst = Path(args.dst)
     if dst.suffix.lower() == ".svg":
-        title, lanes, nodes, edges = parse(code)
-        g = layout(title, lanes, nodes, edges)
+        lanes, nodes, edges = parse(code)
+        g = layout(lanes, nodes, edges)
         dst.write_text(to_svg(g), encoding="utf-8")
     else:
         render_to_png(code, dst, scale=args.scale)

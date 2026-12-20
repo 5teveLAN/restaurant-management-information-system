@@ -108,7 +108,7 @@ mermaid 的 `flowchart` 做不出「直的兩欄泳道 + 泳道標題列」：�
 
 ````markdown
 ```mermaid
-%% swimlane title: E16 | SD-1 查詢訂單 | 活動圖
+%% swimlane
 flowchart LR
     subgraph 員工["員工"]
         direction TB
@@ -122,7 +122,7 @@ flowchart LR
 ```
 ````
 
-- 區塊第一行寫 `%% swimlane`（可加 `title:`，會畫成圖上方的大標題）；`render_mermaid.py`
+- 區塊第一行寫 `%% swimlane`（圖內不畫標題，圖說和其他圖片一樣用 md 的 `**圖 X-Y　…**` 段落，會進圖目錄）；`render_mermaid.py`
   偵測到就改呼叫 `render_swimlane.render_to_png()`，輸出仍是
   `報告轉檔/mermaid/mermaid_<雜湊>.png`（快取 key 多了 `swimlane` 標記，不會和一般 mermaid 圖撞）。
 - `%% swimlane` 是 mermaid 註解，在 Obsidian / 編輯器裡還是一般的 mermaid 圖（只是變橫的）；不加標記就走原路徑（mmdc）。
