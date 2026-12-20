@@ -1,0 +1,129 @@
+<!-- chapter3_cdsd.html — 第 3 章片段：3-3 物件導向設計（資料類別圖、循序圖）
+     只寫 <section class="slide">，不要寫 <html>/<head>/<link>，index.html 會替你抓進來。
+     內容來源：簡報草稿.md（文字、小圖、統計）；大圖由 mermaid 預先渲染成 SVG（奶油紙配色），放 chapter3_cdsd/：
+       chapter3_cdsd/mermaid.full.svg          ← 簡報/附錄-B-完整設計類別圖.mmd（附錄 B 總圖，旋轉 90° 橫放）
+       chapter3_cdsd/mermaid.overview.svg      ← 簡報草稿「概覽（25 類別）」那一張
+       chapter3_cdsd/mermaid.order-pay-cd.svg  ← 簡報草稿「挑一個來講」的訂單結帳設計類別圖
+       chapter3_cdsd/mermaid.e16-sd4.svg       ← report.md 3-5 節 E16 SD-4 確認付款 循序圖
+     狀態機圖：不用。 -->
+
+<section class="slide cover">
+  <div class="kicker">3-3 · 物件導向設計</div>
+  <h1>把需求化成<em>物件模型</em>。</h1>
+  <div class="rule"></div>
+  <p class="subtitle">資料類別圖看「有哪些資料、彼此怎麼連」；循序圖看「誰呼叫誰、照什麼順序」。</p>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-1 資料類別圖 · 完整">64 個資料類別 + 5 個服務類別</h2>
+  <div class="body">
+    <figure class="plain">
+      <img class="full-diagram wide" src="chapter3_cdsd/mermaid.full.svg" alt="餐廳管理資訊系統完整設計類別圖（附錄 B）">
+      <figcaption>完整設計類別圖（附錄 B 總圖，橫放）：64 個資料類別、5 個服務類別及其關係</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-1 資料類別圖 · 完整">完整圖：資料類別分 7 組</h2>
+  <div class="body cols-2">
+    <ul>
+      <li><strong>組織、人員與排班</strong>：角色、員工角色、薪資規則、薪資紀錄、出勤紀錄、出勤補登申請、班次、排班紀錄、員工排班需求、排班規則、換班代班申請、換班代班回應</li>
+      <li><strong>菜單與餐點管理</strong>：餐點分類、價格紀錄、分店供應狀態、食譜明細、促銷活動、優惠券、優惠券核銷紀錄</li>
+      <li><strong>訂單與結帳管理</strong>：訂單異動紀錄、出餐工作、金流交易、付款憑證、POS交易</li>
+      <li><strong>預約與候位管理</strong>：預約時段、可預約座位資訊（計算結果）、候位進度與叫號資訊（計算結果）</li>
+    </ul>
+    <ul>
+      <li><strong>會員與問卷管理</strong>：會員點數紀錄、集點規則、問卷題目、題目選項、問卷填答、問卷答案、問卷回覆</li>
+      <li><strong>庫存與採購管理</strong>：庫存異動紀錄、低庫存警示、備料通知、供應商品項、採購明細、出貨紀錄、進貨驗收單、進貨驗收明細</li>
+      <li><strong>報表與稽核</strong>：報表匯出紀錄、操作稽核紀錄</li>
+      <li class="note">上方只列總覽圖沒畫到的 44 個；營運分析報表、可預約座位資訊、候位進度與叫號資訊為<strong>計算結果</strong>，不建資料表</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-1 資料類別圖 · 概覽">20 個資料類別 + 5 個服務類別</h2>
+  <div class="body figure">
+    <img src="chapter3_cdsd/mermaid.overview.svg" alt="餐廳管理資訊系統主要類別總覽（20 個資料類別、5 個服務類別）">
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-1 資料類別圖 · 概覽">怎麼看這張圖</h2>
+  <div class="body cols-2">
+    <div class="card accent">
+      <h3>資料類別（藍底）</h3>
+      <ul>
+        <li><strong>總店</strong>：分店、菜單、滿意度問卷、供應商</li>
+        <li><strong>分店</strong>：員工、班表、桌位、座位預約、候位紀錄、分店庫存、採購單</li>
+        <li>菜單→餐點品項；桌位→訂單→訂單明細；結帳紀錄→付款交易</li>
+        <li>訂單與結帳紀錄一對一</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>服務類別（黃底）與虛線</h3>
+      <ul>
+        <li><strong>排班服務</strong>、<strong>訂單結帳服務</strong>、<strong>預約候位服務</strong>、<strong>庫存採購服務</strong>、<strong>報表查詢服務</strong></li>
+        <li>服務類別為使用依賴，非資料表；橘色虛線為服務依賴箭頭</li>
+        <li>實線（包含）：總店→分店、分店→員工、桌位→訂單</li>
+        <li>虛線（參照）：會員–座位預約、會員–候位紀錄、餐點品項–訂單明細、原物料–分店庫存、供應商–採購單</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-1 資料類別圖 · 拆分">7 張模組圖，挑「訂單結帳」來講</h2>
+  <div class="body cols-2 wide-left">
+    <div>
+      <p class="tight"><strong>7 張拆分圖：</strong>組織人員排班、菜單餐點、訂單結帳、預約候位、會員問卷、庫存採購、報表稽核</p>
+      <p class="tight"><strong>訂單結帳：</strong>訂單包含明細，結帳後付款</p>
+      <ul class="tight">
+        <li>訂單（D030）包含訂單明細（D031）、異動紀錄（D032）、出餐工作（D033）</li>
+        <li>訂單一對一連到結帳紀錄（D034）</li>
+        <li>結帳紀錄包含付款交易（D035），再連到金流交易（D036）、付款憑證（D037）</li>
+        <li>訂單另有一對一 POS 交易（D038）</li>
+        <li>訂單結帳服務（S002）以虛線依賴：訂單、結帳紀錄、付款交易</li>
+      </ul>
+    </div>
+    <div class="figure">
+      <img src="chapter3_cdsd/mermaid.order-pay-cd.svg" alt="訂單與結帳管理設計類別圖">
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-2 循序圖">兩個使用案例，共 8 張</h2>
+  <div class="body cols-2">
+    <div class="card accent">
+      <h3>E13 建立訂單（3 張）</h3>
+      <ul>
+        <li><strong>SD-1</strong> 開始新增訂單與選擇桌號</li>
+        <li><strong>SD-2</strong> 加入餐點（可重複）</li>
+        <li><strong>SD-3</strong> 確認送出與建立訂單</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>E16 協助顧客結帳（5 張）</h3>
+      <ul>
+        <li><strong>SD-1</strong> 查詢訂單</li>
+        <li><strong>SD-2</strong> 識別會員並查詢權益</li>
+        <li><strong>SD-3</strong> 套用優惠券／點數折抵</li>
+        <li><strong>SD-4</strong> 確認付款</li>
+        <li><strong>SD-5</strong> 更新狀態、核銷與列印收據</li>
+      </ul>
+    </div>
+    <p class="note span-2">每張只放這一段流程會用到的物件：畫面（UI）、控制器、資料物件；箭頭順序：員工 → 畫面 → 控制器 → 資料物件 → 回應；挑一個來講：E16 SD-4 確認付款</p>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-2 循序圖 · 挑一個來講">E16 SD-4：確認付款</h2>
+  <div class="body sd-stack">
+    <p class="note">先建結帳紀錄 → 建付款交易 → 分現金／非現金；支付終端是外部系統</p>
+    <div class="figure">
+      <img src="chapter3_cdsd/mermaid.e16-sd4.svg" alt="E16 協助顧客結帳 SD-4 確認付款 循序圖">
+    </div>
+  </div>
+</section>

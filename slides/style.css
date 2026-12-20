@@ -199,6 +199,7 @@ html, body {
 
 /* ---------- 欄 / 卡片：柔底無框無陰影，圓角 8px ---------- */
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; }
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em; align-content: start; }
 .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; }
 
 .card {
@@ -311,3 +312,25 @@ html, body {
   .slide-frame { padding: 0; display: block; }
   .slide { display: flex !important; width: 100%; aspect-ratio: auto; height: 100vh; page-break-after: always; box-shadow: none; border-radius: 0; font-size: 15pt; }
 }
+
+/* ---------- CD_SD：圖片、卡片內清單 ---------- */
+.slide .body.figure { display: flex; align-items: center; justify-content: center; min-height: 0; }
+.slide .body.figure > img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.slide figure { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: .5em; }
+.slide figcaption { font-size: .82em; color: var(--ink-3); font-weight: 500; }
+.slide img.full-diagram { max-width: 100%; max-height: 88%; width: auto; height: auto; }
+.slide img.full-diagram.wide { width: auto; max-width: 100%; height: auto; max-height: 100%; }
+.slide .span-2 { grid-column: 1 / -1; }
+.slide .cols-2.wide-left { grid-template-columns: 1fr 1.25fr; gap: 1.2em; align-items: center; }
+.slide .cols-2.wide-left > .figure { height: 100%; }
+.slide .cols-2.wide-left > .figure img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.slide .sd-stack { display: flex; flex-direction: column; gap: .6em; }
+.slide .sd-stack > .note { margin: 0; }
+.slide .sd-stack > .figure { flex: 1; min-height: 0; }
+.slide .sd-stack > .figure img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+.slide .card ul { margin: 0; }
+.slide .card li { margin: .3em 0; }
+.slide .tight { margin: .25em 0; }
+.slide ul.tight { margin: .2em 0; }
+.slide ul.tight li { margin: .28em 0; }
+.slide .center { text-align: center; }
