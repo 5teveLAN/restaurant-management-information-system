@@ -31,6 +31,10 @@ BLOCK_RE = re.compile(
 
 FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 
+# 區塊第一行有 `%% swimlane` 時改走 render_swimlane.py（雙泳道直式活動圖，版型同 E16 原圖）
+SWIMLANE_RE = re.compile(r"^[ \t]*%%[ \t]*swimlane\b", re.M)
+SWIMLANE_SCALE = 2
+
 
 def parse_frontmatter(md: str) -> dict:
     """讀第一行 YAML front matter，只支援 title / tags（list）與 members / date 等簡單鍵。"""
@@ -60,32 +64,66 @@ def parse_frontmatter(md: str) -> dict:
     return data
 
 
+def _first(data: dict, *keys):
+    """回傳第一個有值的 front matter 欄位（中英文鍵都支援）。"""
+    for k in keys:
+        v = data.get(k)
+        if v:
+            return v
+    return None
+
+
+def _join(val) -> str:
+    """list 欄位（如組員）以「、」連接。"""
+    if isinstance(val, list):
+        return "、".join(str(v) for v in val)
+    return str(val)
+
+
+# 封面空白行數：課程名下面留 5 行行距；指導教授到日期之間留空白把日期推到頁底
+COVER_COURSE_GAP = 5
+COVER_DATE_GAP = 12
+COVER_BLANK = "　"  # 全形空白，當作空白段落（apply_format.py 會轉成 CoverBlank 樣式）
+
+
 def build_front_matter(md: str, data: dict) -> str | None:
     """用 front matter 產生封面與前置頁（取代原本手打在 md 裡的封面／目錄／圖目錄／表目錄）。
 
-    封面：
-      - title → 封面標題
-      - tags → 「分類：…」
-      - 若 front matter 有 members / group / date / teacher 也可自動帶入
+    封面（中英文鍵都支援；值為 list 時以「、」連接）欄位順序：
+      - 課程名 / 課程名稱 / course   → 課程名文字（`##`，apply_format 轉成 CoverCourse）
+      - （5 行空白行距）
+      - 專案名 / 專題名稱 / 題目 / title → 專題名稱大字（`#`，apply_format 轉成 CoverHeading 28pt 粗體）
+      - （空一行）
+      - 組員 / members               → 「組員：A、B、C」
+      - 指導教授 / 指導老師 / teacher  → 「指導教授：…」
+      - （空白行推到頁底）
+      - 日期 / date                   → 日期文字（無標籤，`###`，apply_format 轉成 CoverDate：粗體＋分散對齊）
     前置頁：目錄、圖目錄、表目錄，md 只留標題，索引由 insert_indexes.py（UNO）插入。
-    回傳 None 表示 front matter 沒有 title（不是報告格式），維持原內容。
+    回傳 None 表示 front matter 沒有專題名稱（不是報告格式），維持原內容。
     """
-    title = data.get("title")
-    if not title:
+    project = _first(data, "專案名", "專題名稱", "題目", "title")
+    if not project:
         return None
-    tags = data.get("tags") or []
-    if isinstance(tags, str):
-        tags = [t.strip() for t in tags.split(",") if t.strip()]
-    lines = [f"# {title}", ""]
-    if tags:
-        lines.append(f"**分類：**{'、'.join(tags)}")
-    for key, label in (("group", "組別"), ("members", "組員"), ("teacher", "指導教授"), ("date", "日期")):
-        val = data.get(key)
-        if val:
-            if isinstance(val, list):
-                val = "、".join(val)
-            lines.append(f"**{label}：**{val}")
-    front = "\n".join(lines) + "\n\n"
+    course = _first(data, "課程名", "課程名稱", "course")
+    members = _first(data, "組員", "members")
+    teacher = _first(data, "指導教授", "指導老師", "teacher")
+    date = _first(data, "日期", "date")
+
+    lines = []
+    if course:
+        lines.append(f"## {_join(course)}")
+        lines.extend([COVER_BLANK] * COVER_COURSE_GAP)
+    lines.append(f"# {_join(project)}")
+    lines.append(COVER_BLANK)
+    if members:
+        lines.append(f"**組員：**{_join(members)}")
+    if teacher:
+        lines.append(f"**指導教授：**{_join(teacher)}")
+    if date:
+        lines.extend([COVER_BLANK] * COVER_DATE_GAP)
+        # 日期不顯示「日期：」標籤；用 `###` 讓 apply_format.py 辨識並轉成 CoverDate 樣式
+        lines.append(f"### {_join(date)}")
+    front = "\n\n".join(lines) + "\n\n"
     # 目錄／圖目錄／表目錄：只留標題，索引內容由 insert_indexes.py（UNO）插入並更新頁碼。
     # 以 `#`（Heading 1）標示，apply_format.py 會把它們改成 FrontPageTitle 樣式的 <text:p>
     # （置中、不編入章節大綱、FrontMaster 頁樣式＝羅馬數字頁碼）。
@@ -109,8 +147,8 @@ def _mmdc_version() -> str:
         return ""
 
 
-def _cache_key(code: str, cfg: str, ver: str) -> str:
-    """快取 key = 區塊內容 + mermaid-config.json + mmdc 版本。
+def _cache_key(code: str, cfg: str, ver: str, tag: str = "") -> str:
+    """快取 key = 區塊內容 + mermaid-config.json + mmdc 版本（+ renderer 標記）。
 
     設定（字型等）或 mmdc 一改，所有圖自動重畫；沒改就重用 PNG。
     """
@@ -120,6 +158,9 @@ def _cache_key(code: str, cfg: str, ver: str) -> str:
     h.update(cfg.encode("utf-8"))
     h.update(b"\0")
     h.update(ver.encode("utf-8"))
+    if tag:
+        h.update(b"\0")
+        h.update(tag.encode("utf-8"))
     return h.hexdigest()[:10]
 
 
@@ -131,18 +172,33 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
     except OSError:
         cfg = ""
     ver = _mmdc_version()
-    key = _cache_key(code, cfg, ver)
+    swimlane = bool(SWIMLANE_RE.search(code))
+    key = _cache_key(code, cfg, ver, tag="swimlane" if swimlane else "")
     png = outdir / f"mermaid_{key}.png"
     if png.is_file() and png.stat().st_size > 0:
         print(f"mermaid: 重用快取 {png.name}")
         return png
     # 向後相容：舊版 key 只算區塊內容（沒有 config/版本），
     # 若舊檔名的 PNG 還在且新 key 不存在，直接改名沿用，不必重畫。
-    old_key = hashlib.sha1(code.encode("utf-8")).hexdigest()[:10]
-    old_png = outdir / f"mermaid_{old_key}.png"
-    if old_png.is_file() and old_png.stat().st_size > 0:
-        old_png.rename(png)
-        print(f"mermaid: 沿用舊快取 {old_png.name} -> {png.name}")
+    if not swimlane:
+        old_key = hashlib.sha1(code.encode("utf-8")).hexdigest()[:10]
+        old_png = outdir / f"mermaid_{old_key}.png"
+        if old_png.is_file() and old_png.stat().st_size > 0:
+            old_png.rename(png)
+            print(f"mermaid: 沿用舊快取 {old_png.name} -> {png.name}")
+            return png
+    if swimlane:
+        # 雙泳道直式活動圖：改用 render_swimlane.py（不吃 mmdc，輸出同一套 PNG/快取）
+        tmp_png = png.with_name(f"{png.stem}.{os.getpid()}.tmp.png")
+        try:
+            from render_swimlane import render_to_png
+
+            render_to_png(code, tmp_png, scale=SWIMLANE_SCALE)
+        except Exception as exc:  # noqa: BLE001 - 讓 build 失敗時看得到是哪張圖
+            tmp_png.unlink(missing_ok=True)
+            sys.exit(f"swimlane 渲染失敗（{exc}）:\n{code}")
+        tmp_png.replace(png)
+        print(f"mermaid: 輸出 {png.name}（swimlane）")
         return png
     if not MMDC.is_file():
         sys.exit(

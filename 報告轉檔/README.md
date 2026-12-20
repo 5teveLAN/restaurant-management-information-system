@@ -9,7 +9,8 @@
 | --- | --- |
 | `apply_format.py` | 將 LibreOffice 匯出的 ODT 套用規範樣式（改 `styles.xml` / `content.xml`） |
 | `insert_indexes.py` | 用 UNO 在「目錄／圖目錄／表目錄」標題後插入 Writer 索引並更新頁碼 |
-| `render_mermaid.py` | 把 md 裡的 ` ```mermaid ` 區塊渲染成 PNG |
+| `render_mermaid.py` | 把 md 裡的 ` ```mermaid ` 區塊渲染成 PNG（有 `%% swimlane` 標記的改走 `render_swimlane.py`） |
+| `render_swimlane.py` | mermaid flowchart → **直式雙泳道活動圖** PNG（版型同 E16 原圖、配色沿用 mermaid 預設主題） |
 | `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → 插入目錄索引 → pdf` |
 | `tools/` | `@mermaid-js/mermaid-cli` 與設定（`puppeteer-config.json`、`mermaid-config.json`） |
 
@@ -72,6 +73,48 @@ flowchart LR
 - 圖產生後一律放在 `報告轉檔/mermaid/mermaid_<雜湊>.png`，未改內容時下次 build 會直接重用。
 
 
+## 雙泳道活動圖（`%% swimlane`，`render_swimlane.py`）
+
+mermaid 的 `flowchart` 做不出「直的兩欄泳道 + 泳道標題列」：只要 subgraph 內有節點連到外面，
+`direction TB` 就會失效（改連 subgraph 也只有欄位並排，沒有標題列/直角折線）。
+所以另外寫了 `render_swimlane.py`：**吃同一份 mermaid flowchart**，自己排版成 UML 雙泳道活動圖，
+但配色/字型沿用 mermaid default theme（節點 `#ECECFF`/`#9370DB`、泳道 `#ffffde`/`#aaaa33`、
+線與文字 `#333333`、標楷體），跟其他 mermaid 圖放在同一份報告裡風格一致。
+
+````markdown
+```mermaid
+%% swimlane title: E16 | SD-1 查詢訂單 | 活動圖
+flowchart LR
+    subgraph 員工["員工"]
+        direction TB
+        S(("●")) --> A("輸入訂單編號")
+    end
+    subgraph 系統["系統"]
+        direction TB
+        B("查詢指定訂單並取得訂單資料") --> E(("◉"))
+    end
+    A --> B
+```
+````
+
+- 區塊第一行寫 `%% swimlane`（可加 `title:`，會畫成圖上方的大標題）；`render_mermaid.py`
+  偵測到就改呼叫 `render_swimlane.render_to_png()`，輸出仍是
+  `報告轉檔/mermaid/mermaid_<雜湊>.png`（快取 key 多了 `swimlane` 標記，不會和一般 mermaid 圖撞）。
+- `%% swimlane` 是 mermaid 註解，在 Obsidian / 編輯器裡還是一般的 mermaid 圖（只是變橫的）；不加標記就走原路徑（mmdc）。
+- 語法對應：
+  - `subgraph 名稱["標題"]` → 一條泳道（左右並排、直的欄；外框與分隔線用泳道配色，標題列在框內最上方）。
+  - `("…")` / `["…"]` → 圓角矩形動作；`{"…"}` → 決策菱形；`(("●"))` → 起始點；
+    `(("◉"))` → 結束點；`(("◇"))` → 合併菱形；`<br/>` → 節點內換行。
+  - 邊：`A --> B`（可跨泳道）、`-- "標籤" -->`（分支標籤，建議寫 `-- "[現金付款]" -->`）、
+    `-.->` 虛線；也接受 `員工 --> 系統`（＝來源泳道最後一個節點 → 目標泳道第一個節點）。
+- 排版規則：全部邊做最長路徑分層（同一層＝同一水平線，每條泳道內置中對齊）；分岔後各自留在自己的欄；
+  同欄＝直線、跨欄/跨泳道＝直角折線（由來源底部 → 中線 → 目標頂部）；進合併菱形→
+  垂直落到菱形中心高度再水平進左右頂點；同列左右跨泳道＝水平箭頭。
+- 兩條泳道時寬度固定照原圖比例（員工 652、系統 1512，外框 58..2222），節點太寬才自動加寬。
+- 需要 `PIL`（量文字寬度，找不到會用估的）與本機已有的 headless Chromium
+  （讀 `tools/puppeteer-config.json` 的 `executablePath`）把 SVG 截成 PNG（`-s 2`）。
+- 單獨測試：`python3 render_swimlane.py diagram.mmd out.png`（或 `out.svg` 看向量圖）。
+
 ## 轉檔方式
 
 LibreOffice 26.2 已**原生支援 Markdown 匯入**（不需 pandoc，本機也沒有 pandoc）：
@@ -85,6 +128,31 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 但 LibreOffice 匯入後的預設樣式（Liberation/Noto、字級、行距、邊界 2cm）**不符合**規範，
 且圖片只以「外部連結」方式參照（轉 PDF 會空白）、圖片 alt text 只是 `svg:title` 不會顯示，
 所以用 `apply_format.py` 做後處理。
+
+## YAML front matter（封面資訊）
+
+md 開頭的 front matter 會由 `render_mermaid.py` 產生封面與 `# 目錄`／`# 圖目錄`／`# 表目錄`
+佔位標題（中英文鍵都支援，清單欄位以「、」連接）：
+
+封面由上到下（只顯示課程名、專題名稱、組員、指導教授、日期）：
+
+| YAML 鍵 | 封面顯示 | 樣式 |
+| --- | --- | --- |
+| `課程名` / `課程名稱` / `course` | 課程名文字（無標籤） | `CoverCourse` 18pt 置中 |
+| （固定 5 行空白行距 `COVER_COURSE_GAP`） | 空白段落 | `CoverBlank` 16pt |
+| `專案名` / `專題名稱` / `題目` / `title` | 專題名稱（大字、無標籤） | `CoverHeading` 28pt 粗體置中 |
+| （空一行） | 空白段落 | `CoverBlank` |
+| `組員` / `members`（list） | `組員：A、B、C` | `CoverInfo` 16pt 置中 |
+| `指導教授` / `指導老師` / `teacher` | `指導教授：…` | `CoverInfo` 16pt 置中 |
+| （`COVER_DATE_GAP`=12 行空白，把日期推到頁底） | 空白段落 | `CoverBlank` |
+| `日期` / `date` | 日期文字（無標籤） | `CoverDate` 16pt 粗體＋分散對齊（字距平均） |
+
+- 只支援上述欄位；`組別`、`tags`（分類）、`title` 大標等不再顯示（`title` 僅在沒有
+  `專案名`／`專題名稱` 時當專題名稱的備援）。
+- 日期列用 `fo:text-align="justify"` + `fo:text-align-last="justify"`（LibreOffice 的
+  分散對齊），單行也會撐滿版面、字距平均（對照規範附件一的日期排版）。
+- 空白行由 `render_mermaid.py` 輸出全形空白段落（`COVER_BLANK`），`apply_format.py`
+  轉成 `CoverBlank` 樣式；要調整間距改 `COVER_COURSE_GAP` / `COVER_DATE_GAP`。
 
 ## 目錄／圖目錄／表目錄（`insert_indexes.py`，UNO 自動插入）
 
@@ -122,7 +190,9 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 - 本文：12pt、前後段距 0、行距 1.5（左右對齊）
 - 圖：圖片置中、圖號圖名（`圖 X-Y ...`）置於圖正下方並置中、`資料來源：` 段落靠左
 - 表：表格置中、表號表名（`表 X-Y ...`）置於表正上方並置中
-- 封面段落：前 3 行 20pt 粗體置中、其餘 14pt 置中
+- 封面：`CoverCourse` 18pt 置中；`CoverHeading` 28pt 粗體置中（專題名稱）；
+  `CoverInfo` 16pt 置中（組員／指導教授）；`CoverBlank` 16pt（空白行）；
+  `CoverDate` 16pt 粗體＋分散對齊
 - 公式行（含 `（式 X-Y）`）置中
 - 圖片嵌入 ODT（`Pictures/`），不再依賴外部檔案
 - 頁碼分段：封面不編頁、目錄/圖目錄/表目錄羅馬數字、內文阿拉伯數字從 1 起算
@@ -187,7 +257,8 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 |`FrontPageTitle`|目錄／圖目錄／表目錄標題（置中、不進大綱、`FrontMaster` 頁樣式＝羅馬數字頁碼；對應段落用 `<text:p>`）|
 |`FirstChapter`|內文第一章（父樣式 `Heading_20_1`、`BodyMaster` 頁樣式、頁碼從 1 重新起算）|
 |`Table_20_Heading` / `Table_20_Contents`|表格表頭／內容（置中、12pt）|
-|`CoverHeading` / `CoverTitle` / `CoverInfo`|封面題目／標題／資訊（`Standard` 頁樣式＝無頁碼）|
+|`CoverCourse` / `CoverHeading` / `CoverInfo`|封面課程名（18pt 置中）／專題名稱（28pt 粗體置中）／一般欄位（16pt 置中）|
+|`CoverBlank` / `CoverDate` / `CoverBold`|封面空白行（16pt）／日期列（16pt 粗體＋分散對齊）／專題名稱列（備用粗體）|
 |`FigureHolder`|圖片所在段落（置中、與圖說同頁）|
 |`FigureCaption`|圖說|
 |`TableCaption`|表說|

@@ -251,12 +251,32 @@ def patch_styles(xml, has_front=True):
             "paragraph",
             para_props(align="center", line="100%") + text_props(12),
         ),
+        # 封面專題名稱（大字）：28pt 粗體置中
         "CoverHeading": (
             "paragraph",
-            para_props(align="center", line="150%", keep=True) + text_props(20, bold=True),
+            para_props(align="center", line="150%", keep=True) + text_props(28, bold=True),
         ),
+        # 封面課程名（最上方）：18pt 置中
+        "CoverCourse": ("paragraph", para_props(align="center") + text_props(18)),
         "CoverTitle": ("paragraph", para_props(align="center") + text_props(20, bold=True)),
-        "CoverInfo": ("paragraph", para_props(align="center") + text_props(14)),
+        # 封面一般欄位（組員／指導教授）：16pt 置中
+        "CoverInfo": ("paragraph", para_props(align="center") + text_props(16)),
+        # 封面空白行（全形空白段落，用來留行距／把日期推到頁底）：16pt、1.5 倍行高
+        "CoverBlank": ("paragraph", para_props(align="center") + text_props(16)),
+        # 封面「專題名稱」列：粗體（備用，目前專題名稱用 CoverHeading 大字）
+        "CoverBold": (
+            "paragraph",
+            para_props(align="center") + text_props(16, bold=True),
+        ),
+        # 封面「日期」列：粗體＋分散對齊（fo:text-align-last="justify" 讓單行也撐滿版面，
+        # 字距平均；LibreOffice 以這組屬性表示「分散對齊」）
+        "CoverDate": (
+            "paragraph",
+            '<style:paragraph-properties fo:text-align="justify" '
+            'fo:text-align-last="justify" fo:margin-top="0in" fo:margin-bottom="0in" '
+            'style:contextual-spacing="false" fo:line-height="150%"/>'
+            + text_props(16, bold=True),
+        ),
         "FigureHolder": (
             "paragraph",
             para_props(align="center", line="100%", bottom="6pt", keep=True)
@@ -414,25 +434,33 @@ def patch_content(xml, image_names, image_sizes=None):
     #      題目   -> CoverHeading（20pt 粗體置中、不納入章節大綱、Standard 頁樣式＝無頁碼）
     #      分類   -> CoverInfo（14pt 置中）
     #    原本手打的封面（第一個 Heading 1 之後、第一個章標題「一、」之前的段落）也相容。
-    # 4a) 封面題目（在第一個「FrontPageTitle」之前的第一個 Heading 1）
+    # 4a) 封面區（第一個「FrontPageTitle」之前）：
+    #     - Heading 1 -> CoverHeading（專題名稱大字，<text:p> 不進大綱）
+    #     - Heading 2 -> CoverCourse（課程名，<text:p> 不進大綱）
+    #     - 一般段落   -> CoverInfo（4e 再依內容換成 CoverBlank／CoverDate 等）
     first_front = xml.find('<text:p text:style-name="FrontPageTitle"')
     if first_front > 0:
-        m = re.search(
-            r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
-            xml[:first_front],
+        cover_part = xml[:first_front]
+        cover_part = cover_part.replace(
+            'text:style-name="Text_20_body"', 'text:style-name="CoverInfo"'
         )
-        if m:
-            cover_part = xml[:first_front]
-            # 封面區（之前）的段落 -> CoverInfo；題目 -> CoverHeading（<text:p>，不進大綱）
-            cover_part = cover_part.replace(
-                'text:style-name="Text_20_body"', 'text:style-name="CoverInfo"'
-            )
-            cover_part = re.sub(
-                r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
-                r'<text:p text:style-name="CoverHeading">\1</text:p>',
-                cover_part,
-            )
-            xml = cover_part + xml[first_front:]
+        cover_part = re.sub(
+            r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
+            r'<text:p text:style-name="CoverHeading">\1</text:p>',
+            cover_part,
+        )
+        cover_part = re.sub(
+            r'<text:h text:style-name="Heading_20_2"[^>]*>([^<]*)</text:h>',
+            r'<text:p text:style-name="CoverCourse">\1</text:p>',
+            cover_part,
+        )
+        # 封面日期（無標籤，md 用 `### 日期`）：CoverDate（粗體＋分散對齊）
+        cover_part = re.sub(
+            r'<text:h text:style-name="Heading_20_3"[^>]*>([^<]*)</text:h>',
+            r'<text:p text:style-name="CoverDate">\1</text:p>',
+            cover_part,
+        )
+        xml = cover_part + xml[first_front:]
 
     # 4a-2) 內文第一章：最後一個前置頁標題之後的第一個 Heading 1 改用 FirstChapter
     #        （切換 BodyMaster 頁樣式、阿拉伯頁碼從 1 重新起算）
@@ -546,6 +574,39 @@ def patch_content(xml, image_names, image_sizes=None):
         flags=re.S,
     )
 
+    # 4e) 封面欄位：從 front matter 產生、內含粗體的「專題名稱／日期」列
+    #     專題名稱 → CoverBold（14pt 粗體置中）
+    #     日期     → CoverDate（14pt 粗體＋分散對齊，字距平均）
+    #     其餘封面欄位維持 CoverInfo（14pt 置中）
+    front_pos = xml.find('<text:p text:style-name="FrontPageTitle"')
+    if front_pos > 0:
+
+        def cover_field(m):
+            inner = m.group(1)
+            plain = re.sub(r"<[^>]+>", "", inner).strip()
+            # Markdown **X** 轉成的粗體 span（Bold/T1）拆掉，粗體與字級統一由段落樣式控制
+            # （否則 span 內寫死的 12pt 會讓「專題名稱：」「日期：」標籤比後面的值小一號）
+            inner = re.sub(r"</?text:span[^>]*>", "", inner)
+            if plain.startswith("專題名稱"):
+                style = "CoverBold"
+            elif plain.startswith("日期"):
+                style = "CoverDate"
+            elif plain in ("", "　", "\u00a0"):
+                # 空白行（render_mermaid 產生的全形空白段落）
+                style = "CoverBlank"
+            else:
+                style = "CoverInfo"
+            return f'<text:p text:style-name="{style}">{inner}</text:p>'
+
+        cover = xml[:front_pos]
+        cover = re.sub(
+            r'<text:p text:style-name="CoverInfo">(.*?)</text:p>',
+            cover_field,
+            cover,
+            flags=re.S,
+        )
+        xml = cover + xml[front_pos:]
+
     # 5) 圖說、表說、資料來源、公式
     #    Markdown 寫 `**圖 2-1　系統環境圖**` / `**表 3-6　使用案例清單**`（粗體＋編號），
     #    LibreOffice 匯入後是 `<text:p ...><text:span text:style-name="T1">圖 2-1　...</text:span></text:p>`
@@ -606,6 +667,7 @@ def main():
         ".webp": "image/webp",
     }
     image_names = []
+    image_paths = {}
     for href in sorted(set(re.findall(r'xlink:href="([^"]+)"', content))):
         # 只處理相對路徑（LibreOffice 所轉換的外部圖片連結）
         if href.startswith(("http:", "https:", "file:", "data:", "/")):
@@ -621,14 +683,21 @@ def main():
         p = (src_dir / href).resolve()
         if not p.is_file():
             # 次要路徑：直接以 報告轉檔/mermaid/<檔名> 找
-            cand = src_dir / "報告轉檔" / "mermaid" / Path(href).name
-            if cand.is_file():
-                p = cand
+            # （md 放在子目錄時 href 會多出幾層 ../，resolve 會指到不存在的位置，
+            #   例如 3 系統分析與設計/3.3-activity-diagrams/ 底下就是 ../../../報告轉檔/...）
+            for cand in (
+                src_dir / "報告轉檔" / "mermaid" / Path(href).name,
+                Path(__file__).resolve().parent / "mermaid" / Path(href).name,
+            ):
+                if cand.is_file():
+                    p = cand
+                    break
         if p.is_file() and p.suffix.lower() in media_types:
             # 在 Pictures/ 內放扁平檔名（LibreOffice 早期匯入會產生 ../x.png，這裡統一）
             arc = f"Pictures/{p.name}"
             entries[arc] = p.read_bytes()
             image_names.append((href, arc))
+            image_paths[arc] = p
         else:
             print(
                 f'warning: xlink:href="{href}" 不是存在於 {src_dir} 的圖片檔，'
@@ -648,7 +717,9 @@ def main():
                 )
         entries["META-INF/manifest.xml"] = manifest.encode("utf-8")
 
-    image_sizes = {arc: png_size((src_dir / href).resolve()) for href, arc in image_names}
+    # fit_frame 用 xlink:href="Pictures/檔名" 取出「檔名」（不含 Pictures/）查表；
+    # 路徑也要用實際嵌入的檔案（上面的 fallback 才找得到 報告轉檔/mermaid/）
+    image_sizes = {Path(arc).name: png_size(path) for arc, path in image_paths.items()}
     content = patch_content(content, image_names, image_sizes)
     # patch_content 會把「# 目錄／# 圖目錄／# 表目錄」標題改成 FrontPageTitle 段落，
     # 要 patch 完再判斷有沒有前置頁（決定頁碼分段要用幾組 master-page）

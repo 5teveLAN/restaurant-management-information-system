@@ -9,6 +9,17 @@ DIR="$(cd "$(dirname "$MD")" && pwd)"
 NAME="$(basename "$BASE")"
 
 cd "$DIR"
+
+# 同一份 md 同時只允許一個 build 在跑：兩個 soffice 同時 rm/寫 <name>.odt、<name>.pdf 會失敗
+# （Error: Please verify input parameters... impl_store <.../report.pdf> failed: 0x11b(Error Area:Io Class:Abort Code:27)）
+# 第二個 build 會在這裡等第一個跑完（鎖隨 process 結束自動釋放）。
+LOCK_FILE="/tmp/build-lock-$(printf '%s' "$DIR/$NAME" | md5sum | cut -c1-12).lock"
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+  echo "build.sh: 另一個 build 正在處理 $MD，等它結束…"
+  flock 9
+fi
+
 rm -f "$NAME.odt" "$NAME.pdf" "$NAME.rendered.md" "$NAME.rendered.odt"
 
 # 每次用獨立的 LibreOffice 設定檔，避免與已開啟的 GUI 或其他 build 互搶鎖
