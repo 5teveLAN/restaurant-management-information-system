@@ -1,66 +1,33 @@
-<!-- chapter1.html — 第 1 章：系統願景
-     只寫 <section class="slide">，不要寫 <html>/<head>/<link>，index.html 會替你抓進來。
-     h2 上的 data-kicker 是該頁小標（四套風格都會拿來放在標題上方）。 -->
+<section class="slide cover ch1"><style>
+.ch1 .grid{display:grid;gap:1em;align-items:stretch}
+.ch1 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch1 .card{padding:1em}
+.ch1 .card p{font-size:.9em}
+.ch1 .callout{margin-top:1em;padding:.7em 1em;background:var(--terracotta-soft);border-left:3px solid var(--terracotta);font-size:.9em}
+.ch1 .meta{line-height:1.9;color:var(--ink-2)}
+.ch1 .eyebrow,.ch1 .tag{color:var(--terracotta-deep);font-size:.8em;font-weight:600}
+.ch1 .env{display:grid;grid-template-columns:1fr .3fr 1.4fr .3fr 1fr;align-items:center;gap:.5em;text-align:center}
+.ch1 .stack{display:grid;gap:.5em}
+.ch1 .node,.ch1 .hub,.ch1 .step{background:var(--paper-2);border-radius:8px;padding:.6em;text-align:center}
+.ch1 .hub{background:var(--terracotta-soft);font-weight:700;padding:1.5em .5em}
+.ch1 .linkarrow,.ch1 .arrow{color:var(--terracotta-deep);font-weight:700}
+.ch1 .caption{font-size:.75em;text-align:center;color:var(--ink-2);margin-top:.7em}
+.ch1 .big{font-family:var(--font-serif);font-size:2.2em;line-height:1.2;color:var(--ink)}
+.ch1 .unit,.ch1 .small{font-size:.8em}
+.ch1 .bars{display:grid;grid-template-columns:1fr 3fr;gap:.6em;align-items:center;margin-top:1em}
+.ch1 .track{height:.7em;background:var(--paper-2);position:relative;border-radius:5px}
+.ch1 .bar{position:absolute;height:100%;background:var(--terracotta);border-radius:5px}
+.ch1 .risk-table table{font-size:.7em;line-height:1.3}
+.ch1 .risk-table td,.ch1 .risk-table th{padding:.4em;text-align:left}
+.ch1 .risk-table td:first-child{white-space:nowrap}
+</style><div class="kicker">餐飲管理專題 · 第一部分</div><h1>餐廳管理資訊系統</h1><div class="rule"></div><div class="meta">系統願景與系統規劃<br>組別　第三組<br>趙翊風　蕭宏均　王昭景　陳重旭</div></section>
 
-<section class="slide cover">
-  <div class="kicker">第 1 章 · 系統願景</div>
-  <h1>把分散的資料與流程，<em>收斂到同一個地方</em>。</h1>
-  <div class="rule"></div>
-  <p class="subtitle">問題描述、系統功能與商業利益</p>
-</section>
+<section class="slide ch1"><h2 data-kicker="1. 系統願景">系統願景</h2><div class="body"><div class="grid three"><div class="card "><h3>問題描述</h3><p>班表、預約與庫存資料分散，尖峰缺料可能影響點餐。</p></div><div class="card accent"><h3>系統功能</h3><p>整合排班、預約、點餐結帳、庫存採購與會員回饋。</p></div><div class="card "><h3>商業利益</h3><p>預期降低協調與重複作業負擔，改善備料與服務效率。</p></div></div><div class="callout">願景　讓主管、員工與客人依權限共享所需資訊。實際改善幅度仍待驗證。</div></div></section>
 
-<section class="slide">
-  <h2 data-kicker="問題描述">使用者要的不是更多工具，而是更少的重複勞動。</h2>
-  <div class="body">
-    <ul>
-      <li><strong>資料四散：</strong>檔案分散在群組、信箱與個人電腦裡，每次要用都得重新找一次。</li>
-      <li><strong>版本不一：</strong>同一份資料有多個版本，常常拿到的不是最新的那份。</li>
-      <li><strong>流程重複：</strong>每週重複做一樣的彙整與回報，耗時又容易出錯。</li>
-    </ul>
-  </div>
-</section>
+<section class="slide ch1"><h2 data-kicker="2. 系統規劃 · 2.2 系統環境">系統環境</h2><div class="body"><div class="env"><div class="stack"><div class="node">主管</div><div class="node">員工</div><div class="node">客人</div></div><div class="linkarrow">⇄</div><div class="hub">餐廳管理<br>資訊系統</div><div class="linkarrow">⇄</div><div class="stack"><div class="node">POS 系統</div><div class="node">第三方金流</div><div class="node">供應商系統</div></div></div><div class="caption">角色操作與回應　　　　　　　　　銷售、付款與採購資料</div><div class="callout">介接重點　確認資料格式、同步時點與失敗處理。</div></div></section>
 
-<section class="slide">
-  <h2 data-kicker="系統功能">一個入口，負責兩件事：資料要對、時間要省。</h2>
-  <div class="body cols">
-    <div class="card accent">
-      <h3>核心功能</h3>
-      <ul>
-        <li>統一資料來源，自動同步最新版本</li>
-        <li>以範本一鍵產生報表</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>輔助功能</h3>
-      <ul>
-        <li>權限管理與操作紀錄</li>
-        <li>異常提醒與即時通知</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section class="slide ch1"><h2 data-kicker="2. 系統規劃 · 2.3 可行性分析">可行性分析</h2><div class="body"><div class="risk-table"><table><thead><tr><th>面向</th><th>主要風險</th><th>對應解決方法</th></tr></thead><tbody><tr><td>組織與文化</td><td>① 部分庫存管理人員對新系統接受意願不足<br>② 新舊流程重組造成權責模糊與協調風險</td><td>① 安排操作訓練、試行及回饋機制<br>② 明訂權責與交接流程，定期協調</td></tr><tr><td>技術</td><td>① 新技術學習曲線與開發時程風險<br>② 關鍵技術單點依賴風險</td><td>① 提早進行技術驗證與培訓，分階段開發<br>② 建立技術文件、交叉培訓與備援人員</td></tr><tr><td>工作時程</td><td>① 多元支付金流審核期過長<br>② 專案時程緊迫</td><td>① 提早送審，預留審核緩衝與測試環境<br>② 核心功能優先，平行開發並提早測試</td></tr><tr><td>資源</td><td>① 門市設備不足<br>② 開發人力不足</td><td>① 盤點設備與網路，分階段補足<br>② 調整人力配置，優先投入核心功能</td></tr><tr><td>經濟</td><td>① 專案開發成本超出預算風險<br>② 伺服器價格上漲風險</td><td>① 分階段控管預算與變更，預留應變費用<br>② 比較供應商報價，採用彈性資源配置</td></tr></tbody></table></div><div class="callout">整體評估　有條件可行，須落實導入與風險控管措施。</div></div></section>
 
-<section class="slide">
-  <h2 data-kicker="商業利益">省下來的時間，才是這個系統真正的產出。</h2>
-  <div class="body">
-    <table>
-      <thead><tr><th>對象</th><th>獲得的利益</th><th>影響程度</th></tr></thead>
-      <tbody>
-        <tr><td>使用者</td><td>每週節省約 3 小時的手動作業時間</td><td class="ok">高</td></tr>
-        <tr><td>組織／企業</td><td>資料錯誤率下降，決策更快</td><td class="ok">高</td></tr>
-        <tr><td>維護人員</td><td>流程集中，後續擴充成本低</td><td class="ng">中</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+<section class="slide ch1"><h2 data-kicker="2. 系統規劃 · 2.3 可行性分析">工作時程可行性分析</h2><div class="body"><div class="grid three"><div class="card"><span class="tag">依序執行原估</span><div class="big">252 <span class="unit">天</span></div><p>各階段依序進行</p></div><div class="card"><span class="tag">合約期限</span><div class="big">180 <span class="unit">天</span></div><p>規劃平行作業</p></div><div class="card"><span class="tag">需縮短</span><div class="big">72 <span class="unit">天</span></div><p>控管作業依賴</p></div></div><div class="bars"><b>需求與設計</b><div class="track"><i class="bar" style="left:0;width:42%"></i></div><b>核心開發</b><div class="track"><i class="bar" style="left:29%;width:53%"></i></div><b>測試與整合</b><div class="track"><i class="bar" style="left:59%;width:41%"></i></div></div><div class="caption">平行作業示意，長度不代表實際工期</div></div></section>
 
-<section class="slide">
-  <h2 data-kicker="小結">先減少重複，再談擴充。</h2>
-  <div class="body">
-    <ol>
-      <li>核心價值：把分散的資料與流程收斂到單一平台。</li>
-      <li>以「減少重複勞動」作為設計主軸，而不是堆砌功能。</li>
-      <li>下一章：系統規劃——環境、可行性分析、時程與資源。</li>
-    </ol>
-  </div>
-</section>
+<section class="slide ch1"><h2 data-kicker="2. 系統規劃 · 2.3 可行性分析">經濟可行性分析</h2><div class="body"><div class="grid three"><div class="card"><span class="tag">初始開發成本</span><div class="big">362.9 <span class="unit">萬元</span></div><p>一次性投入</p></div><div class="card"><span class="tag">年度營運支出</span><div class="big">53.2 <span class="unit">萬元／年</span></div><p>雲端、維護、授權等</p></div><div class="card"><span class="tag">年度預期效益</span><div class="big">270 <span class="unit">萬元／年</span></div><p>節省工時換算價值</p></div></div><div class="callout">估算假設　15 店 × 250 元／小時 × 每項每店每月 20 小時 × 12 月 × 3 項作業。</div><p class="small">三項作業為排班、訂單與庫存。年度淨效益估為 216.8 萬元，簡單回收期約 1.67 年。工時節省及重複計算風險須於試行時確認。</p></div></section>
