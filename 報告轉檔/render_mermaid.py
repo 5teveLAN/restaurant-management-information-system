@@ -67,7 +67,7 @@ def build_front_matter(md: str, data: dict) -> str | None:
       - title → 封面標題
       - tags → 「分類：…」
       - 若 front matter 有 members / group / date / teacher 也可自動帶入
-    前置頁：目錄、圖目錄、表目錄，由 LibreOffice 索引產生（md 只留標題，Writer 裡再插入索引）。
+    前置頁：目錄、圖目錄、表目錄，md 只留標題，索引由 insert_indexes.py（UNO）插入。
     回傳 None 表示 front matter 沒有 title（不是報告格式），維持原內容。
     """
     title = data.get("title")
@@ -86,9 +86,9 @@ def build_front_matter(md: str, data: dict) -> str | None:
                 val = "、".join(val)
             lines.append(f"**{label}：**{val}")
     front = "\n".join(lines) + "\n\n"
-    # 目錄／圖目錄／表目錄：只留標題，內容由 LibreOffice 索引產生（Writer：插入 → 目錄）。
-    # 以 `#`（Heading 1）標示，讓 Writer 可對「目錄／圖目錄／表目錄」插入 TOC / 圖表目錄；
-    # apply_format.py 會把它們改排版為前置頁（置中、不編入章節大綱）。
+    # 目錄／圖目錄／表目錄：只留標題，索引內容由 insert_indexes.py（UNO）插入並更新頁碼。
+    # 以 `#`（Heading 1）標示，apply_format.py 會把它們改成 FrontPageTitle 樣式的 <text:p>
+    # （置中、不編入章節大綱、FrontMaster 頁樣式＝羅馬數字頁碼）。
     for heading in ("目錄", "圖目錄", "表目錄"):
         front += f"# {heading}\n\n"
     # front matter 之後、第一個 `# ` 標題之前的內容（舊的手打封面／目錄／HTML 註解）一律丟掉

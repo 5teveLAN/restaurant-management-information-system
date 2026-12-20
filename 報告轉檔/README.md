@@ -8,8 +8,9 @@
 | 檔案 | 說明 |
 | --- | --- |
 | `apply_format.py` | 將 LibreOffice 匯出的 ODT 套用規範樣式（改 `styles.xml` / `content.xml`） |
+| `insert_indexes.py` | 用 UNO 在「目錄／圖目錄／表目錄」標題後插入 Writer 索引並更新頁碼 |
 | `render_mermaid.py` | 把 md 裡的 ` ```mermaid ` 區塊渲染成 PNG |
-| `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → pdf` |
+| `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → 插入目錄索引 → pdf` |
 | `tools/` | `@mermaid-js/mermaid-cli` 與設定（`puppeteer-config.json`、`mermaid-config.json`） |
 
 ## 用法
@@ -85,6 +86,32 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 且圖片只以「外部連結」方式參照（轉 PDF 會空白）、圖片 alt text 只是 `svg:title` 不會顯示，
 所以用 `apply_format.py` 做後處理。
 
+## 目錄／圖目錄／表目錄（`insert_indexes.py`，UNO 自動插入）
+
+- `render_mermaid.py` 依 YAML front matter 產生封面與 `# 目錄`、`# 圖目錄`、`# 表目錄`
+  三個佔位標題（`apply_format.py` 會改成 `FrontPageTitle` 樣式的 `<text:p>`，不進大綱）。
+- `build.sh` 在格式套用完後呼叫 `insert_indexes.py`：用 python3 的 UNO 綁定起一個
+  獨立的 headless soffice（暫存 profile + 隨機 socket port，不影響已開的 GUI），在三個
+  標題後各插入一個 Writer 索引，**三個都插入後才統一 `update()`**（否則先算好的頁碼會因
+  後續索引佔頁而過期），存回 `.odt` 後再轉 PDF。
+  - 目錄：`ContentIndex`，`CreateFromOutline=True`、收大綱層級 1～3。
+  - 圖目錄／表目錄：`ContentIndex` 改用段落樣式收集（`CreateFromLevelParagraphStyles=True`、
+    `LevelParagraphStyles` 指定 `FigureCaption` / `TableCaption`），所以圖說／表說段落
+    `圖 X-Y　名稱`、`表 X-Y　名稱` 直接成為條目，不需要另外插入 Writer 的編號欄位。
+  - 索引 `Title` 留空（標題由 md 的段落提供）；索引樣式 `Contents 1/2/3` 繼承 `Index`
+    → `Standard`，所以字型仍是標楷體/Times New Roman 12pt、有點狀前導線與右對齊頁碼。
+- 產出的 `.odt` 已填好條目與頁碼（Word/Writer 開起來就看得到）；若之後在 Writer 手動改
+  內容，記得「工具 → 更新 → 全部更新」。
+- 需要 `python3` 能 `import uno`（本機已可用）與 `soffice`。
+
+## 頁碼分段（`apply_format.py`）
+
+- 封面（`CoverHeading`）：`Standard` master page → 無頁尾（不顯示頁碼）
+- 目錄／圖目錄／表目錄（`FrontPageTitle`）：`FrontMaster` → 大寫羅馬數字（I, II, III…）
+- 內文第一章（`FirstChapter`，套在最後一個前置頁標題後的第一個 `Heading 1`）：
+  `BodyMaster` + `style:page-number="1"` → 阿拉伯數字從 1 重新起算
+- 沒有前置頁（md 沒有 title front matter）時維持單一 `Standard` master page＋頁碼
+
 ## 已套用的規範項目（`apply_format.py`）
 
 - 紙張 A4（21 × 29.7 cm），上/下/左/右邊界 2.54 cm
@@ -98,7 +125,8 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 - 封面段落：前 3 行 20pt 粗體置中、其餘 14pt 置中
 - 公式行（含 `（式 X-Y）`）置中
 - 圖片嵌入 ODT（`Pictures/`），不再依賴外部檔案
-- 頁尾加入頁碼欄位
+- 頁碼分段：封面不編頁、目錄/圖目錄/表目錄羅馬數字、內文阿拉伯數字從 1 起算
+- 目錄／圖目錄／表目錄：由 `insert_indexes.py` 插入 Writer 索引並自動更新頁碼
 
 ## Markdown 撰寫慣例（給之後寫正式文件用）
 
@@ -122,7 +150,7 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 | 腳註 `[^1]` / `[^1]: 內容` | **不支援**，LibreOffice 匯入會誤判成圖片連結（腳本會警告並略過，不 crash）；要腳註請在 Writer 補 |
 | 數學 `$x^2$` | **不支援**，原樣輸出文字；公式請在 Writer 用「插入 → 公式」 |
 | 行內 HTML（`<br>` 等） | 不保證支援 |
-| 沒有封面、直接從 `# 第一章` 開始 | 可以，正常 1 頁起排，不會多空白頁 |
+| 沒有封面、直接從 `# 第一章` 開始 | 可以，正常 1 頁起排，不會多空白頁（沒有 FrontPageTitle 時不插目錄索引，頁碼維持單一阿拉伯數字） |
 | 每個 `#` 標題 | 會套用報告「標題 1」樣式（18pt 粗體置中）並強制另起新頁 |
 | 第一個標題前的段落 | 一律被當封面（前 3 段 20pt 粗體置中、其餘 14pt 置中） |
 
@@ -132,15 +160,14 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
    `apply_format.py` 的 `style:font-face` 宣告改為 `svg:font-family="DFKai-SB"`（樣式名稱仍為「標楷體」），
    所以 PDF 會嵌入 `DFKaiShu-SB-Estd-BF`、標楷體不再回退。英文仍回退為 Liberation Serif（需 Times New Roman 可安裝
    `ttf-mscorefonts-installer`；ODT 內宣告的名稱仍是 Times New Roman，在裝有該字型的 Word/LibreOffice 會正常呈現）。
-2. **頁碼分段**：規範要求封面不編頁、摘要/目錄用羅馬數字 I, II、內文用阿拉伯數字 1, 2, 3 並重新起算。
-   目前頁尾只有單一阿拉伯數字頁碼；需在 Writer 用「插入 → 更多欄位 → 頁碼」＋分節（前導頁面樣式）手動設定。
-3. **目錄 / 圖目錄 / 表目錄**：規範要求用 Word 自動產生；ODT 已保留大綱階層，在 Writer 用
-   「工具 → 更新 → 目錄」或「插入 → 目錄與索引」即可產生。
-4. **封面**：指導教授電子簽名、學年度與題目全名前後的全形空白、封面文字無法由 Markdown 精準控制版面，
+2. **目錄 / 圖目錄 / 表目錄**：已由 `insert_indexes.py` 自動插入並更新頁碼；但若手動在
+   Writer 修改內文，需「工具 → 更新 → 全部更新」重新計算頁碼（另：md 的 `## 參考資料`
+   是 Heading 2，目錄會縮排在「附錄 B」底下；要用 `# 參考資料` 才會是同一層）。
+3. **封面**：指導教授電子簽名、學年度與題目全名前後的全形空白、封面文字無法由 Markdown 精準控制版面，
    建議正式繳交前在 Writer/Word 微調封面。
-5. **方程式**：公式目前是文字表示（例如 `D = t' + ((1 - p) / p) * t`），如需排版成數學式與自動編號，
+4. **方程式**：公式目前是文字表示（例如 `D = t' + ((1 - p) / p) * t`），如需排版成數學式與自動編號，
    建議在 Writer 用「插入 → 公式」或 MathType 處理。
-6. 摘要在 1 頁以內、關鍵詞 5 個以內為內容規定，需自行控管。
+5. 摘要在 1 頁以內、關鍵詞 5 個以內為內容規定，需自行控管。
 
 ## 問題：
 1. 你是怎麼區分 圖、表 例如「表 2-5 可行性分析結果綜合表」你怎麼知道他是表的標題，並把他設成表？
@@ -157,9 +184,10 @@ soffice --headless --convert-to odt --outdir . 你的檔案.md
 |`Heading_20_2`|標題 2（16pt 粗體、靠左）|
 |`Heading_20_3`|標題 3（14pt 粗體、靠左）|
 |`Heading_20_4`～`Heading_20_6`|規範沒規定，沿用 12pt 粗體靠左|
-|`FrontPageTitle`|目錄／圖目錄／表目錄標題（置中、不進大綱）|
+|`FrontPageTitle`|目錄／圖目錄／表目錄標題（置中、不進大綱、`FrontMaster` 頁樣式＝羅馬數字頁碼；對應段落用 `<text:p>`）|
+|`FirstChapter`|內文第一章（父樣式 `Heading_20_1`、`BodyMaster` 頁樣式、頁碼從 1 重新起算）|
 |`Table_20_Heading` / `Table_20_Contents`|表格表頭／內容（置中、12pt）|
-|`CoverHeading` / `CoverTitle` / `CoverInfo`|封面題目／標題／資訊|
+|`CoverHeading` / `CoverTitle` / `CoverInfo`|封面題目／標題／資訊（`Standard` 頁樣式＝無頁碼）|
 |`FigureHolder`|圖片所在段落（置中、與圖說同頁）|
 |`FigureCaption`|圖說|
 |`TableCaption`|表說|

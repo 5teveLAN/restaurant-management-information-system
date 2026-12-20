@@ -72,7 +72,9 @@ def set_style(xml, name, family, inner, attrs=""):
     return xml.replace("</office:styles>", new + "</office:styles>")
 
 
-def patch_styles(xml):
+def patch_styles(xml, has_front=True):
+    """has_front: content.xml 是否有 FrontPageTitle（目錄／圖目錄／表目錄）。
+    沒有前置頁時維持舊行為（Standard 頁面樣式就帶頁碼）。"""
     # 1) 字型宣告
     if f'style:name="{FONT_WEST}"' not in xml:
         xml = xml.replace(
@@ -118,24 +120,85 @@ def patch_styles(xml):
 
     xml = re.sub(r"<style:page-layout-properties[^>]*>", fix_page_layout, xml)
 
-    # 3) 頁尾（頁碼）
-    xml = re.sub(
-        r'(<style:page-layout style:name="[^"]+"[^>]*>)',
-        r'\1<style:footer-style><style:header-footer-properties '
+    # 3) 頁碼分段（規範：封面不編頁、目錄/圖目錄/表目錄用羅馬數字、內文從 1 起算）
+    #    LibreOffice 匯入 Markdown 只會產生一組 page-layout + master-page（Standard）。
+    #    這裡複製成三組頁面配置與 master-page：
+    #      - Standard   -> MpmCover（無頁尾）
+    #      - FrontMaster-> MpmFront（羅馬數字大寫頁碼）
+    #      - BodyMaster -> 原 page-layout（阿拉伯數字頁碼）
+    #    master-page 由段落樣式的 style:master-page-name 指定（見 patch_styles 尾端與
+    #    patch_content 的 FrontPageTitle / FirstChapter）。
+    FOOTER_STYLE = (
+        "<style:footer-style><style:header-footer-properties "
         'fo:min-height="0.3937in" fo:margin-left="0in" fo:margin-right="0in" '
-        'fo:margin-top="0.1965in" style:dynamic-spacing="false"/></style:footer-style>',
-        xml,
-        count=1,
+        'fo:margin-top="0.1965in" style:dynamic-spacing="false"/></style:footer-style>'
     )
-    xml = re.sub(
-        r'<style:master-page style:name="([^"]+)" style:page-layout-name="([^"]+)"/>',
-        r'<style:master-page style:name="\1" style:page-layout-name="\2">'
+    FOOTER = (
         '<style:footer><text:p text:style-name="Footer">'
         '<text:page-number text:select-page="current">1</text:page-number>'
-        "</text:p></style:footer></style:master-page>",
-        xml,
-        count=1,
+        "</text:p></style:footer>"
     )
+
+    m = re.search(
+        r'<style:page-layout style:name="([^"]+)"[^>]*>.*?</style:page-layout>',
+        xml,
+        re.S,
+    )
+    base_name = m.group(1)
+
+    def make_layout(name, num_format="1", footer=True):
+        lay = m.group(0)
+        lay = re.sub(r'style:name="[^"]+"', f'style:name="{name}"', lay, count=1)
+        lay = re.sub(
+            r"<style:footer-style>.*?</style:footer-style>|<style:footer-style/>",
+            "",
+            lay,
+            flags=re.S,
+        )
+        lay = re.sub(
+            r'style:num-format="[^"]*"',
+            f'style:num-format="{num_format}"',
+            lay,
+            count=1,
+        )
+        if footer:
+            lay = lay.replace(
+                "<style:page-layout-properties", FOOTER_STYLE + "<style:page-layout-properties", 1
+            )
+        return lay
+
+    lay_body = make_layout(base_name, "1", footer=True)
+    lay_front = make_layout("MpmFront", "I", footer=True)
+    lay_cover = make_layout("MpmCover", "1", footer=False)
+    xml = xml.replace(m.group(0), lay_body + lay_front + lay_cover, 1)
+
+    master_re = re.compile(
+        r'<style:master-page style:name="[^"]+" style:page-layout-name="[^"]+"[^>]*'
+        r"(?:/>|>.*?</style:master-page>)",
+        re.S,
+    )
+    if has_front:
+        masters = (
+            '<style:master-page style:name="Standard" style:page-layout-name="MpmCover"/>'
+            '<style:master-page style:name="FrontMaster" style:page-layout-name="MpmFront">'
+            + FOOTER
+            + "</style:master-page>"
+            '<style:master-page style:name="BodyMaster" style:page-layout-name="'
+            + base_name
+            + '">'
+            + FOOTER
+            + "</style:master-page>"
+        )
+    else:
+        # 沒有封面/前置頁的 markdown：維持單一 Standard（內文頁碼）
+        masters = (
+            '<style:master-page style:name="Standard" style:page-layout-name="'
+            + base_name
+            + '">'
+            + FOOTER
+            + "</style:master-page>"
+        )
+    xml = master_re.sub(lambda _m: masters, xml, count=1)
 
     # 4) 段落/字元樣式
     #    styles 裡 text_props() 的東亞字型名稱會用 FONT_CJK（標楷體），但 font-name-asian
@@ -208,6 +271,30 @@ def patch_styles(xml):
     }
     for name, (family, inner) in styles.items():
         xml = set_style(xml, name, family, inner)
+
+    # 5) 頁碼分段用的樣式
+    #    FrontPageTitle（目錄／圖目錄／表目錄）→ FrontMaster（羅馬數字頁碼）
+    xml = re.sub(
+        r'(<style:style style:name="FrontPageTitle"[^>]*?)>',
+        lambda m: m.group(1)
+        + ("" if "style:master-page-name" in m.group(1) else ' style:master-page-name="FrontMaster"')
+        + ">",
+        xml,
+        count=1,
+    )
+    #    內文第一章（FirstChapter）：切到 BodyMaster，頁碼從 1 重新起算
+    #    （style:master-page-name 必須是 style:style 的屬性；style:page-number="1" 在
+    #      paragraph-properties，代表此段落所在新頁的頁碼由 1 開始）
+    xml = set_style(
+        xml,
+        "FirstChapter",
+        "paragraph",
+        '<style:paragraph-properties fo:break-before="page" style:page-number="1"/>',
+        attrs=(
+            ' style:parent-style-name="Heading_20_1"'
+            ' style:master-page-name="BodyMaster"'
+        ),
+    )
     return xml
 
 
@@ -308,11 +395,12 @@ def patch_content(xml, image_names, image_sizes=None):
     )
 
     # 3c) 前置頁標題：目錄／圖目錄／表目錄（render_mermaid.py 依 front matter 產生的 `# 目錄` 等）
-    #     改用 FrontPageTitle（置中、新頁開始），並拿掉 text:outline-level，
-    #     讓它們不進入章節大綱/自動目錄（Writer 的 TOC 只收標題階層）。
-    #     目錄內容由 Writer 的「插入 → 目錄」產生，md 裡只留標題。
+    #     改用 FrontPageTitle（置中、新頁開始、FrontMaster 頁樣式）。
+    #     注意要用 <text:p> 而非 <text:h>：ODF 的 <text:h> 若沒有 text:outline-level，
+    #     LibreOffice 會當成「大綱層級 1」，目錄索引就會把「目錄」本身也收進去。
+    #     索引內容由 insert_indexes.py（UNO）插入，md 裡只留標題。
     def front_title(m):
-        return f'<text:h text:style-name="FrontPageTitle">{m.group(1)}</text:h>'
+        return f'<text:p text:style-name="FrontPageTitle">{m.group(1)}</text:p>'
 
     xml = re.sub(
         r'<text:h text:style-name="Heading_20_\d+"[^>]*text:outline-level="\d+"[^>]*>'
@@ -323,11 +411,11 @@ def patch_content(xml, image_names, image_sizes=None):
 
     # 4) 封面（題目：第一個 Heading 1 標題；其後到第一個前置頁標題之前的段落＝封面資訊）
     #    render_mermaid.py 依 YAML front matter 產生「# 題目」和「**分類：**…」：
-    #      題目   -> CoverHeading（20pt 粗體置中、不納入章節大綱）
+    #      題目   -> CoverHeading（20pt 粗體置中、不納入章節大綱、Standard 頁樣式＝無頁碼）
     #      分類   -> CoverInfo（14pt 置中）
     #    原本手打的封面（第一個 Heading 1 之後、第一個章標題「一、」之前的段落）也相容。
     # 4a) 封面題目（在第一個「FrontPageTitle」之前的第一個 Heading 1）
-    first_front = xml.find('<text:h text:style-name="FrontPageTitle"')
+    first_front = xml.find('<text:p text:style-name="FrontPageTitle"')
     if first_front > 0:
         m = re.search(
             r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
@@ -335,16 +423,31 @@ def patch_content(xml, image_names, image_sizes=None):
         )
         if m:
             cover_part = xml[:first_front]
-            # 封面區（之前）的段落 -> CoverInfo；題目 -> CoverHeading
+            # 封面區（之前）的段落 -> CoverInfo；題目 -> CoverHeading（<text:p>，不進大綱）
             cover_part = cover_part.replace(
                 'text:style-name="Text_20_body"', 'text:style-name="CoverInfo"'
             )
             cover_part = re.sub(
-                r'<text:h text:style-name="Heading_20_1"[^>]*>',
-                '<text:h text:style-name="CoverHeading">',
+                r'<text:h text:style-name="Heading_20_1"[^>]*>([^<]*)</text:h>',
+                r'<text:p text:style-name="CoverHeading">\1</text:p>',
                 cover_part,
             )
             xml = cover_part + xml[first_front:]
+
+    # 4a-2) 內文第一章：最後一個前置頁標題之後的第一個 Heading 1 改用 FirstChapter
+    #        （切換 BodyMaster 頁樣式、阿拉伯頁碼從 1 重新起算）
+    front_matches = list(
+        re.finditer(
+            r'<text:p text:style-name="FrontPageTitle">(?:目錄|圖目錄|表目錄)</text:p>',
+            xml,
+        )
+    )
+    if front_matches:
+        pos = front_matches[-1].end()
+        head = re.search(r'<text:h text:style-name="Heading_20_1"', xml[pos:])
+        if head:
+            start, end = pos + head.start(), pos + head.end()
+            xml = xml[:start] + '<text:h text:style-name="FirstChapter"' + xml[end:]
 
     # 4b) 殘留的 Markdown 粗體
     #     LibreOffice 匯入時有些 ** 沒被吃掉，原樣留在文字裡（例：**調查目的**<line-break/>）。
@@ -547,7 +650,10 @@ def main():
 
     image_sizes = {arc: png_size((src_dir / href).resolve()) for href, arc in image_names}
     content = patch_content(content, image_names, image_sizes)
-    entries["styles.xml"] = patch_styles(styles).encode("utf-8")
+    # patch_content 會把「# 目錄／# 圖目錄／# 表目錄」標題改成 FrontPageTitle 段落，
+    # 要 patch 完再判斷有沒有前置頁（決定頁碼分段要用幾組 master-page）
+    has_front = 'text:style-name="FrontPageTitle"' in content
+    entries["styles.xml"] = patch_styles(styles, has_front=has_front).encode("utf-8")
     # content.xml 也要有「標楷體 -> DFKai-SB」的 font-face，讓頁首/頁尾等在 content.xml
     # 定義的樣式也能套到標楷體（LibreOffice 只看檔內有宣告的 font-face）。
     content = re.sub(

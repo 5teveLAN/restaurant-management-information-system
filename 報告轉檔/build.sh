@@ -27,6 +27,9 @@ python3 "$SCRIPT_DIR/apply_format.py" "$NAME.rendered.odt"
 mv "$NAME.rendered.odt" "$NAME.odt"
 rm -f "$NAME.rendered.md"
 
+# 2b) 在「目錄／圖目錄／表目錄」標題後插入 Writer 索引並更新頁碼（需要 python3-uno）
+python3 "$SCRIPT_DIR/insert_indexes.py" "$NAME.odt"
+
 # 3) 轉 PDF 供檢查
 soffice --headless --convert-to pdf --outdir . "$NAME.odt"
 
