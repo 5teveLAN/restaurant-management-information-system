@@ -33,6 +33,12 @@ FONT_CJK = "標楷體"  # 顯示用名稱（font-face 宣告）
 # 寫「標楷體」時段落樣式（表格內 P* 等）會回退成 Noto Sans Mono CJK）
 FONT_CJK_FAMILY = "DFKai-SB"
 
+# A4 版面（patch_styles 設 21cm × 29.7cm、四邊 2.54cm）
+PAGE_W_CM, PAGE_H_CM, MARGIN_CM = 21.0, 29.7, 2.54
+CONTENT_W_CM = PAGE_W_CM - 2 * MARGIN_CM  # 15.92cm
+CONTENT_H_CM = PAGE_H_CM - 2 * MARGIN_CM  # 24.62cm
+TABLE_LONG_RATIO = 0.8  # 粗估表高超過版心 80% 就當長表，允許跨頁（並重複表頭列）
+
 
 def text_props(size=12, bold=False):
     w = "bold" if bold else "normal"
@@ -48,14 +54,23 @@ def text_props(size=12, bold=False):
     )
 
 
-def para_props(align=None, line="150%", top="0in", bottom="0in", keep=False, break_before=False):
+def para_props(
+    align=None,
+    line="150%",
+    top="0in",
+    bottom="0in",
+    keep=False,
+    keep_together=False,
+    break_before=False,
+):
     a = f' fo:text-align="{align}"' if align else ""
     k = ' fo:keep-with-next="always"' if keep else ""
+    t = ' fo:keep-together="always"' if keep_together else ""
     b = ' fo:break-before="page"' if break_before else ""
     return (
         f'<style:paragraph-properties{a} fo:margin-top="{top}" '
         f'fo:margin-bottom="{bottom}" style:contextual-spacing="false" '
-        f'fo:line-height="{line}"{k}{b}/>'
+        f'fo:line-height="{line}"{k}{t}{b}/>'
     )
 
 
@@ -281,15 +296,29 @@ def patch_styles(xml, has_front=True):
             'style:contextual-spacing="false" fo:line-height="150%"/>'
             + text_props(16, bold=True),
         ),
+        # 圖片段落與下一段（圖說）同頁，且段落本身不可被切開
         "FigureHolder": (
             "paragraph",
-            para_props(align="center", line="100%", bottom="6pt", keep=True)
+            para_props(
+                align="center", line="100%", bottom="6pt", keep=True, keep_together=True
+            )
             + text_props(12),
         ),
-        # 圖說/表說：標楷體 12pt、置中、不加粗
-        "FigureCaption": ("paragraph", para_props(align="center") + text_props(12)),
-        "TableCaption": ("paragraph", para_props(align="center") + text_props(12)),
-        "SourceNote": ("paragraph", para_props(align="left") + text_props(12)),
+        # 圖說/表說：標楷體 12pt、置中、不加粗。
+        # 圖說在圖後：靠 FigureHolder 的 keep-with-next 綁住（ODF 沒有 keep-with-previous）。
+        # 表說在表前：自己 keep-with-next 綁住下面的表格；兩者都 keep-together 不讓文字自己折頁。
+        "FigureCaption": (
+            "paragraph",
+            para_props(align="center", keep_together=True) + text_props(12),
+        ),
+        "TableCaption": (
+            "paragraph",
+            para_props(align="center", keep=True, keep_together=True) + text_props(12),
+        ),
+        "SourceNote": (
+            "paragraph",
+            para_props(align="left", keep_together=True) + text_props(12),
+        ),
         "Equation": ("paragraph", para_props(align="center") + text_props(12)),
         "Footer": ("paragraph", para_props(align="center", line="100%") + text_props(12)),
     }
@@ -332,6 +361,30 @@ def png_size(path):
     if head[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", head[16:24])
     return None
+
+
+def estimate_table_height_cm(block: str) -> float:
+    """粗估 ODT 表格高度（cm）：每欄字數依欄寬估算，乘上列數與行高（12pt、行高 100%）。"""
+    ncols = max(1, block.count("<table:table-column"))
+    col_w_cm = CONTENT_W_CM / ncols
+    chars_per_line = max(4, int(col_w_cm / 0.42))  # 標楷體 12pt 一字約 0.42cm
+    total_lines = 0
+    nrows = 0
+    for rm in re.finditer(
+        r"<table:table-row\b[^>]*>(.*?)</table:table-row>", block, re.S
+    ):
+        nrows += 1
+        row_lines = 1
+        for cell in re.findall(
+            r"<table:table-cell\b[^>]*>(.*?)</table:table-cell>", rm.group(1), re.S
+        ):
+            lines = 0
+            for p in re.findall(r"<text:p\b[^>]*>(.*?)</text:p>", cell, re.S):
+                txt = html.unescape(re.sub(r"<[^>]+>", "", p)).strip()
+                lines += max(1, (len(txt) + chars_per_line - 1) // chars_per_line)
+            row_lines = max(row_lines, lines)
+        total_lines += row_lines
+    return total_lines * 0.5 + nrows * 0.1
 
 
 def _math_frame(n: int) -> str:
@@ -429,8 +482,13 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
     #     - 一般圖片：只在超過內容區寬度（21cm - 2*2.54cm = 15.92cm）時等比例縮小
     #     - mermaid_*.png：依實際像素比例放大/縮小到可用版面範圍內
     #       （LibreOffice 匯入會把圖片最大邊壓到 250pt，導致圖表過小）
-    max_w_in = 15.92 / 2.54
-    max_h_in = 6.5
+    max_w_in = CONTENT_W_CM / 2.54
+    # 圖片高度上限 = 版心高（A4 29.7cm − 上下邊界 5.08cm = 24.62cm）
+    #               − 圖說（12pt、1.5 倍行高，保留兩行）− 圖片段落下緣 6pt
+    #               − 1.5cm 安全量（頁尾動態高度、行框與換行容許誤差）
+    # 這樣「圖 + 圖說」一定放得進同一頁，不會被迫分頁。
+    caption_line_cm = 12 * 1.5 / 72 * 2.54
+    max_h_in = (CONTENT_H_CM - 2 * caption_line_cm - 6 / 72 * 2.54 - 1.5) / 2.54
 
     def fit_frame(m):
         frame = m.group(0)
@@ -460,6 +518,67 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
 
     # 3) 表格置中
     xml = xml.replace('table:align="margins"', 'table:align="center"')
+
+    # 3a) 表格跨頁規則（Writer 原生屬性，讓 Writer 自己換頁）：
+    #     - 短表：style:may-break-between-rows="false" → 整張表不跨頁，放不下就整塊移到下一頁
+    #     - 長表：允許跨頁（true），並確保第一列包在 <table:table-header-rows> → 每頁重複表頭
+    #     （表說 TableCaption 已在 styles 設 keep-with-next，會跟著表格同頁）
+    table_break = {}  # table style name -> "true"/"false"
+
+    def mark_table_breaks(m):
+        block = m.group(0)
+        sm = re.search(r'table:style-name="([^"]+)"', block)
+        if not sm:
+            return block
+        long_table = (
+            estimate_table_height_cm(block) > TABLE_LONG_RATIO * CONTENT_H_CM
+        )
+        if long_table and "table:table-header-rows" not in block:
+            # 保底：Markdown 匯入若沒把表頭包起來，這裡手動包第一列
+            block = re.sub(
+                r"(<table:table-row\b.*?</table:table-row>)",
+                r"<table:table-header-rows>\1</table:table-header-rows>",
+                block,
+                count=1,
+                flags=re.S,
+            )
+        table_break[sm.group(1)] = "true" if long_table else "false"
+        return block
+
+    xml = re.sub(
+        r"<table:table\b.*?</table:table>", mark_table_breaks, xml, flags=re.S
+    )
+
+    def make_set_table_break(val):
+        def set_table_break(m):
+            block = m.group(0)
+            if re.search(r'style:may-break-between-rows="[^"]*"', block):
+                return re.sub(
+                    r'style:may-break-between-rows="[^"]*"',
+                    f'style:may-break-between-rows="{val}"',
+                    block,
+                    count=1,
+                )
+            if "<style:table-properties" in block:
+                return block.replace(
+                    "<style:table-properties",
+                    f'<style:table-properties style:may-break-between-rows="{val}"',
+                    1,
+                )
+            return block
+
+        return set_table_break
+
+    for style_name, val in table_break.items():
+        xml = re.sub(
+            r'<style:style (?=[^>]*style:name="'
+            + re.escape(style_name)
+            + r'")(?=[^>]*style:family="table")[^>]*>.*?</style:style>',
+            make_set_table_break(val),
+            xml,
+            count=1,
+            flags=re.S,
+        )
 
     # 3b) 表格內文字置中、標楷體 12pt。
     #     LibreOffice 產出的自動段落樣式：表頭 P2x（parent = Table_20_Heading）、

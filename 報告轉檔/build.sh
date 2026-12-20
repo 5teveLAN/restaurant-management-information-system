@@ -44,4 +44,7 @@ python3 "$SCRIPT_DIR/insert_indexes.py" "$NAME.odt"
 # 3) 轉 PDF 供檢查
 soffice --headless --convert-to pdf --outdir . "$NAME.odt"
 
+# 3b) 圖表跨頁檢查（只印 warning，不影響建置）
+python3 "$SCRIPT_DIR/check_pagebreaks.py" "$NAME.pdf"
+
 echo "完成: $DIR/$NAME.odt 與 $DIR/$NAME.pdf"
