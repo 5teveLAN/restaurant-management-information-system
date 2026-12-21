@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// 用 mermaid 13 + puppeteer 渲染單張圖成 PNG（給 render_mermaid.py 的 sequenceDiagram 用）。
+// 用 mermaid 13 + puppeteer 渲染單張圖成 PNG（給 render_mermaid.py 的 sequenceDiagram / usecase 用）。
 //
 // mermaid-cli (mmdc) 12.2.0 內建的 mermaid 12.2.0 在 sequenceDiagram 的 participant/message/note
-// 標籤不支援 HTML 標籤（`<u>...</u>` 會被跳脫成字面文字）；mermaid 13 才支援，所以 sequence
-// 圖改走這支。其他圖種仍由 mmdc 12.2.0 渲染。
+// 標籤不支援 HTML 標籤（`<u>...</u>` 會被跳脫成字面文字）；mermaid 13 才支援。另外 use case 圖
+// （usecase）在 mermaid 13 才有 `usecase` 關鍵字（mermaid 12 只認 usecase-beta、沒有新語法），
+// actor 也畫成 UML 小人。其他圖種仍由 mmdc 12.2.0 渲染。
 //
 // 用法: node render_mermaid13.cjs <in.mmd> <out.png> <mermaid-config.json> <puppeteer-config.json> [scale] [bg]
 const fs = require('fs');

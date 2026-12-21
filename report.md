@@ -786,22 +786,28 @@ $$\text{年度淨效益} = \text{年度效益} - \text{年度營運支出} = 2{,
 **01 員工、出勤與薪資管理**
 
 ```mermaid
-flowchart LR
-    A1["店長"]:::actor
-    A2["員工"]:::actor
-    subgraph SYS1["餐廳管理資訊系統 / 01 員工、出勤與薪資管理"]
-        U1(["UC01 查詢員工資料"])
-        U2(["UC02 編輯員工資料"])
-        U3(["UC03 查詢員工出勤紀錄"])
-        U4(["UC04 審核員工出勤紀錄"])
-        U5(["E01 上下班打卡"])
-        U6(["E02 查詢個人出勤紀錄"])
-        U7(["E03 申請出勤紀錄補登"])
-        U8(["E04 查詢個人薪資明細"])
-    end
-    A1 --- U1 & U2 & U3 & U4
-    A2 --- U5 & U6 & U7 & U8
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Manager("店長")
+  actor Staff("員工")
+  systemBoundary SYS1["餐廳管理資訊系統 / 01 員工、出勤與薪資管理"]
+    U1("UC01 查詢員工資料")
+    U2("UC02 編輯員工資料")
+    U3("UC03 查詢員工出勤紀錄")
+    U4("UC04 審核員工出勤紀錄")
+    U5("E01 上下班打卡")
+    U6("E02 查詢個人出勤紀錄")
+    U7("E03 申請出勤紀錄補登")
+    U8("E04 查詢個人薪資明細")
+  end
+  Manager --> U1
+  Manager --> U2
+  Manager --> U3
+  Manager --> U4
+  Staff --> U5
+  Staff --> U6
+  Staff --> U7
+  Staff --> U8
 ```
 
 **圖 3-2　員工、出勤與薪資管理使用案例圖**
@@ -811,22 +817,27 @@ flowchart LR
 **02 菜單管理**
 
 ```mermaid
-flowchart LR
-    A1["總部管理者"]:::actor
-    A2["店長"]:::actor
-    A3["客人"]:::actor
-    A4["員工"]:::actor
-    subgraph SYS2["餐廳管理資訊系統 / 02 菜單管理"]
-        U1(["UC05 查詢菜單"])
-        U2(["UC06 查詢食譜"])
-        U3(["UC07 管理統一菜單"])
-        U4(["UC08 更新分店菜單供應狀態"])
-    end
-    A1 --- U1 & U2 & U3
-    A2 --- U1 & U2 & U4
-    A3 --- U1
-    A4 --- U1 & U2
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor HQ("總部管理者")
+  actor Manager("店長")
+  actor Customer("客人")
+  actor Staff("員工")
+  systemBoundary SYS2["餐廳管理資訊系統 / 02 菜單管理"]
+    U1("UC05 查詢菜單")
+    U2("UC06 查詢食譜")
+    U3("UC07 管理統一菜單")
+    U4("UC08 更新分店菜單供應狀態")
+  end
+  HQ --> U1
+  HQ --> U2
+  HQ --> U3
+  Manager --> U1
+  Manager --> U2
+  Manager --> U4
+  Customer --> U1
+  Staff --> U1
+  Staff --> U2
 ```
 
 **圖 3-3　菜單管理使用案例圖**
@@ -836,26 +847,36 @@ flowchart LR
 **03 排班管理**
 
 ```mermaid
-flowchart LR
-    A1["店長"]:::actor
-    A2["員工"]:::actor
-    subgraph SYS3["餐廳管理資訊系統 / 03 排班管理"]
-        U1(["UC09 查詢員工班表"])
-        U2(["UC10 自動產生員工班表"])
-        U3(["UC11 手動編輯員工班表"])
-        U4(["UC12 審核與發布員工班表"])
-        U5(["UC13 審核換班與代班申請"])
-        U6(["UC14 設定本店排班規則"])
-        U7(["E05 查詢個人班表"])
-        U8(["E06 編輯個人排班需求"])
-        U9(["E07 查詢個人排班需求"])
-        U10(["E08 申請換班與代班"])
-        U11(["E09 回應換班與代班邀請"])
-        U12(["E10 查詢換班與代班申請"])
-    end
-    A1 --- U1 & U2 & U3 & U4 & U5 & U6
-    A2 --- U7 & U8 & U9 & U10 & U11 & U12
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Manager("店長")
+  actor Staff("員工")
+  systemBoundary SYS3["餐廳管理資訊系統 / 03 排班管理"]
+    U1("UC09 查詢員工班表")
+    U2("UC10 自動產生員工班表")
+    U3("UC11 手動編輯員工班表")
+    U4("UC12 審核與發布員工班表")
+    U5("UC13 審核換班與代班申請")
+    U6("UC14 設定本店排班規則")
+    U7("E05 查詢個人班表")
+    U8("E06 編輯個人排班需求")
+    U9("E07 查詢個人排班需求")
+    U10("E08 申請換班與代班")
+    U11("E09 回應換班與代班邀請")
+    U12("E10 查詢換班與代班申請")
+  end
+  Manager --> U1
+  Manager --> U2
+  Manager --> U3
+  Manager --> U4
+  Manager --> U5
+  Manager --> U6
+  Staff --> U7
+  Staff --> U8
+  Staff --> U9
+  Staff --> U10
+  Staff --> U11
+  Staff --> U12
 ```
 
 **圖 3-4　排班管理使用案例圖**
@@ -865,19 +886,20 @@ flowchart LR
 **04 滿意度問卷與回饋管理**
 
 ```mermaid
-flowchart LR
-    A1["店長"]:::actor
-    A2["總部管理者"]:::actor
-    A3["客人"]:::actor
-    subgraph SYS4["餐廳管理資訊系統 / 04 滿意度問卷與回饋管理"]
-        U1(["UC15 統計與回復"])
-        U2(["UC16 設定問卷"])
-        U3(["C01 填寫滿意度問卷"])
-    end
-    A1 --- U1
-    A2 --- U1 & U2
-    A3 --- U3
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Manager("店長")
+  actor HQ("總部管理者")
+  actor Customer("客人")
+  systemBoundary SYS4["餐廳管理資訊系統 / 04 滿意度問卷與回饋管理"]
+    U1("UC15 統計與回復")
+    U2("UC16 設定問卷")
+    U3("C01 填寫滿意度問卷")
+  end
+  Manager --> U1
+  HQ --> U1
+  HQ --> U2
+  Customer --> U3
 ```
 
 **圖 3-5　滿意度問卷與回饋管理使用案例圖**
@@ -887,30 +909,42 @@ flowchart LR
 **05 庫存、備料與採購管理**
 
 ```mermaid
-flowchart LR
-    A1["店長"]:::actor
-    A2["員工"]:::actor
-    A3["供應商"]:::actor
-    subgraph SYS5["餐廳管理資訊系統 / 05 庫存、備料與採購管理"]
-        U1(["UC17 查詢原物料庫存"])
-        U2(["UC18 維護原物料與庫存資料"])
-        U3(["UC19 查詢與處理低庫存警示"])
-        U4(["UC20 查詢供應商資料"])
-        U5(["UC21 編輯供應商資料"])
-        U6(["UC22 建立與送出採購單"])
-        U7(["UC23 查詢採購單"])
-        U8(["UC24 到貨狀態"])
-        U9(["UC25 登錄進貨驗收"])
-        U10(["UC26 設定本店庫存管理規則"])
-        U11(["E11 查詢原物料庫存"])
-        U12(["E12 查詢備料通知"])
-        U13(["UC27 接收採購單"])
-        U14(["UC28 登錄出貨資訊"])
-    end
-    A1 --- U1 & U2 & U3 & U4 & U5 & U6 & U7 & U8 & U9 & U10
-    A2 --- U11 & U12
-    A3 --- U8 & U13 & U14
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Manager("店長")
+  actor Staff("員工")
+  actor Supplier("供應商")
+  systemBoundary SYS5["餐廳管理資訊系統 / 05 庫存、備料與採購管理"]
+    U1("UC17 查詢原物料庫存")
+    U2("UC18 維護原物料與庫存資料")
+    U3("UC19 查詢與處理低庫存警示")
+    U4("UC20 查詢供應商資料")
+    U5("UC21 編輯供應商資料")
+    U6("UC22 建立與送出採購單")
+    U7("UC23 查詢採購單")
+    U8("UC24 到貨狀態")
+    U9("UC25 登錄進貨驗收")
+    U10("UC26 設定本店庫存管理規則")
+    U11("E11 查詢原物料庫存")
+    U12("E12 查詢備料通知")
+    U13("UC27 接收採購單")
+    U14("UC28 登錄出貨資訊")
+  end
+  Manager --> U1
+  Manager --> U2
+  Manager --> U3
+  Manager --> U4
+  Manager --> U5
+  Manager --> U6
+  Manager --> U7
+  Manager --> U8
+  Manager --> U9
+  Manager --> U10
+  Staff --> U11
+  Staff --> U12
+  Supplier --> U8
+  Supplier --> U13
+  Supplier --> U14
 ```
 
 **圖 3-6　庫存、備料與採購管理使用案例圖**
@@ -920,26 +954,36 @@ flowchart LR
 **06 座位預約與候位管理**
 
 ```mermaid
-flowchart LR
-    A1["客人"]:::actor
-    A2["員工"]:::actor
-    A3["店長"]:::actor
-    subgraph SYS6["餐廳管理資訊系統 / 06 座位預約與候位管理"]
-        U1(["C02 查詢可預約時段"])
-        U2(["C03 建立座位預約"])
-        U3(["C04 查詢個人預約"])
-        U4(["C05 修改座位預約"])
-        U5(["C06 取消座位預約"])
-        U6(["C07 線上登記候位"])
-        U7(["C08 查詢候位狀態"])
-        U8(["UC29 查詢預約與候位狀態"])
-        U9(["UC30 管理預約與到店報到"])
-        U10(["UC31 管理候位、叫號與安排座位"])
-    end
-    A1 --- U1 & U2 & U3 & U4 & U5 & U6 & U7
-    A2 --- U8 & U9 & U10
-    A3 --- U8 & U9 & U10
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Customer("客人")
+  actor Staff("員工")
+  actor Manager("店長")
+  systemBoundary SYS6["餐廳管理資訊系統 / 06 座位預約與候位管理"]
+    U1("C02 查詢可預約時段")
+    U2("C03 建立座位預約")
+    U3("C04 查詢個人預約")
+    U4("C05 修改座位預約")
+    U5("C06 取消座位預約")
+    U6("C07 線上登記候位")
+    U7("C08 查詢候位狀態")
+    U8("UC29 查詢預約與候位狀態")
+    U9("UC30 管理預約與到店報到")
+    U10("UC31 管理候位、叫號與安排座位")
+  end
+  Customer --> U1
+  Customer --> U2
+  Customer --> U3
+  Customer --> U4
+  Customer --> U5
+  Customer --> U6
+  Customer --> U7
+  Staff --> U8
+  Staff --> U9
+  Staff --> U10
+  Manager --> U8
+  Manager --> U9
+  Manager --> U10
 ```
 
 **圖 3-7　座位預約與候位管理使用案例圖**
@@ -949,27 +993,35 @@ flowchart LR
 **07 點餐與結帳管理**
 
 ```mermaid
-flowchart LR
-    A1["員工"]:::actor
-    A2["客人"]:::actor
-    A3["第三方金流平台"]:::actor
-    subgraph SYS7["餐廳管理資訊系統 / 07 點餐與結帳管理"]
-        U1(["E13 建立訂單"])
-        U2(["E14 查詢訂單"])
-        U3(["E15 修改訂單"])
-        U4(["E16 協助顧客結帳"])
-        U5(["C09 建立網路訂單"])
-        U6(["C10 查詢個人訂單"])
-        U7(["C11 修改訂單"])
-        U8(["C12 查詢結帳金額"])
-        U9(["C13 提出線上支付申請"])
-        U10(["C14 確認線上支付申請"])
-        U11(["C15 查詢付款紀錄"])
-    end
-    A1 --- U1 & U2 & U3 & U4
-    A2 --- U5 & U6 & U7 & U8 & U9 & U11
-    A3 --- U10
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor Staff("員工")
+  actor Customer("客人")
+  actor PayPlatform("第三方金流平台")
+  systemBoundary SYS7["餐廳管理資訊系統 / 07 點餐與結帳管理"]
+    U1("E13 建立訂單")
+    U2("E14 查詢訂單")
+    U3("E15 修改訂單")
+    U4("E16 協助顧客結帳")
+    U5("C09 建立網路訂單")
+    U6("C10 查詢個人訂單")
+    U7("C11 修改訂單")
+    U8("C12 查詢結帳金額")
+    U9("C13 提出線上支付申請")
+    U10("C14 確認線上支付申請")
+    U11("C15 查詢付款紀錄")
+  end
+  Staff --> U1
+  Staff --> U2
+  Staff --> U3
+  Staff --> U4
+  Customer --> U5
+  Customer --> U6
+  Customer --> U7
+  Customer --> U8
+  Customer --> U9
+  Customer --> U11
+  PayPlatform --> U10
 ```
 
 **圖 3-8　點餐與結帳管理使用案例圖**
@@ -979,27 +1031,33 @@ flowchart LR
 **08 會員與優惠管理**
 
 ```mermaid
-flowchart LR
-    A1["總部管理者"]:::actor
-    A2["店長"]:::actor
-    A3["員工"]:::actor
-    A4["客人"]:::actor
-    subgraph SYS8["餐廳管理資訊系統 / 08 會員與優惠管理"]
-        U1(["UC32 查詢會員資料"])
-        U2(["UC33 管理會員帳號狀態"])
-        U3(["UC34 管理會員制度與優惠活動"])
-        U4(["E17 查詢與識別顧客會員"])
-        U5(["E18 核銷會員點數與優惠"])
-        U6(["C16 註冊會員"])
-        U7(["C17 管理個人會員資料"])
-        U8(["C18 查詢會員權益"])
-        U9(["C19 兌換會員優惠券"])
-    end
-    A1 --- U1 & U2 & U3
-    A2 --- U1
-    A3 --- U4 & U5
-    A4 --- U6 & U7 & U8 & U9
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor HQ("總部管理者")
+  actor Manager("店長")
+  actor Staff("員工")
+  actor Customer("客人")
+  systemBoundary SYS8["餐廳管理資訊系統 / 08 會員與優惠管理"]
+    U1("UC32 查詢會員資料")
+    U2("UC33 管理會員帳號狀態")
+    U3("UC34 管理會員制度與優惠活動")
+    U4("E17 查詢與識別顧客會員")
+    U5("E18 核銷會員點數與優惠")
+    U6("C16 註冊會員")
+    U7("C17 管理個人會員資料")
+    U8("C18 查詢會員權益")
+    U9("C19 兌換會員優惠券")
+  end
+  HQ --> U1
+  HQ --> U2
+  HQ --> U3
+  Manager --> U1
+  Staff --> U4
+  Staff --> U5
+  Customer --> U6
+  Customer --> U7
+  Customer --> U8
+  Customer --> U9
 ```
 
 **圖 3-9　會員與優惠管理使用案例圖**
@@ -1009,20 +1067,23 @@ flowchart LR
 **09 營運分析與股東報表**
 
 ```mermaid
-flowchart LR
-    A1["總部管理者"]:::actor
-    A2["店長"]:::actor
-    A3["股東"]:::actor
-    subgraph SYS9["餐廳管理資訊系統 / 09 營運分析與股東報表"]
-        U1(["UC35 查詢營運分析報表"])
-        U2(["UC36 匯出營運分析報表"])
-        U3(["UC37 查詢整體營運績效"])
-        U4(["UC38 匯出營運績效報表"])
-    end
-    A1 --- U1 & U2
-    A2 --- U1 & U2
-    A3 --- U3 & U4
-    classDef actor fill:#fff7e6,stroke:#d48806;
+usecase
+  direction LR
+  actor HQ("總部管理者")
+  actor Manager("店長")
+  actor Shareholder("股東")
+  systemBoundary SYS9["餐廳管理資訊系統 / 09 營運分析與股東報表"]
+    U1("UC35 查詢營運分析報表")
+    U2("UC36 匯出營運分析報表")
+    U3("UC37 查詢整體營運績效")
+    U4("UC38 匯出營運績效報表")
+  end
+  HQ --> U1
+  HQ --> U2
+  Manager --> U1
+  Manager --> U2
+  Shareholder --> U3
+  Shareholder --> U4
 ```
 
 **圖 3-10　營運分析與股東報表使用案例圖**

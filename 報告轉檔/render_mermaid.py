@@ -7,6 +7,7 @@
 - 區塊會被替換成 ![](報告轉檔/mermaid/mermaid_xxx.png)（相對 md 的相對路徑），
   後面的「圖 X-Y ...」圖說行照常由 apply_format.py 處理
 - 需要 tools/ 內已安裝 @mermaid-js/mermaid-cli（npm install）與 tools/puppeteer-config.json
+- `sequenceDiagram` 與 `usecase`（use case 圖）改走 mermaid 13（tools/render_mermaid13.cjs）
 """
 import hashlib
 import os
@@ -36,8 +37,12 @@ FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 SWIMLANE_RE = re.compile(r"^[ \t]*%%[ \t]*swimlane\b", re.M)
 SWIMLANE_SCALE = 2
 
-# sequenceDiagram 改走 mermaid 13（mmdc 12.2.0 內建的 mermaid 12 不支援標籤裡的 <u>...</u>）
+# sequenceDiagram / usecase 改走 mermaid 13：
+# - sequenceDiagram：mmdc 12.2.0 內建的 mermaid 12 不支援標籤裡的 <u>...</u>
+# - usecase（use case 圖，v13 起用 `usecase` 關鍵字；mermaid 12 只認 `usecase-beta`）：
+#   actor 預設就是 UML 小人
 SEQUENCE_RE = re.compile(r"^[ \t]*sequenceDiagram\b", re.M)
+USECASE_RE = re.compile(r"^[ \t]*usecase(?:-beta)?\b", re.M)
 MERMAID13_SCALE = 3
 # participant / actor 宣告：participant ID as 顯示名稱
 PARTICIPANT_RE = re.compile(r"^(\s*)(participant|actor)(\s+)([^\s@{]+)(\s+as\s+)(.+?)\s*$")
@@ -215,9 +220,18 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
     ver = _mmdc_version()
     swimlane = bool(SWIMLANE_RE.search(code))
     sequence = bool(SEQUENCE_RE.search(code))
-    if sequence:
+    usecase = bool(USECASE_RE.search(code))
+    mermaid13 = sequence or usecase
+    if mermaid13:
         ver = f"{ver}|mermaid13:{_mermaid13_version()}"
-    tag = "swimlane" if swimlane else ("sequence-mermaid13" if sequence else "")
+    if swimlane:
+        tag = "swimlane"
+    elif sequence:
+        tag = "sequence-mermaid13"
+    elif usecase:
+        tag = "usecase-mermaid13"
+    else:
+        tag = ""
     key = _cache_key(code, cfg, ver, tag=tag)
     png = outdir / f"mermaid_{key}.png"
     if png.is_file() and png.stat().st_size > 0:
@@ -225,8 +239,9 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
         return png
     # 向後相容：舊版 key 只算區塊內容（沒有 config/版本），
     # 若舊檔名的 PNG 還在且新 key 不存在，直接改名沿用，不必重畫。
-    # sequence 不沿用（舊版是 mmdc 12 畫的，沒有底線，要重畫）。
-    if not swimlane and not sequence:
+    # sequence / usecase 不沿用（舊版是 mmdc 12 畫的：sequence 沒有底線；
+    # usecase 只有 flowchart 做的替代圖，不是真的 use case 圖）。
+    if not swimlane and not mermaid13:
         old_key = hashlib.sha1(code.encode("utf-8")).hexdigest()[:10]
         old_png = outdir / f"mermaid_{old_key}.png"
         if old_png.is_file() and old_png.stat().st_size > 0:
@@ -246,14 +261,17 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
         tmp_png.replace(png)
         print(f"mermaid: 輸出 {png.name}（swimlane）")
         return png
-    if sequence:
+    if mermaid13:
         # sequenceDiagram：改用 mermaid 13（支援 participant/訊息/note 標籤裡的 <u> 底線），
         # 並把 `:類別` 這種實例 lifeline 依 UML 慣例自動加底線。
+        # usecase：mermaid 13 才認得 `usecase` 關鍵字（actor 畫成 UML 小人）。
         if not MERMAID13_RENDERER.is_file():
             sys.exit(f"找不到 {MERMAID13_RENDERER}")
+        kind = "sequence" if sequence else "usecase"
+        src_code = _underline_sequence_instances(code) if sequence else code
         with tempfile.TemporaryDirectory() as td:
             mmd = Path(td) / "diagram.mmd"
-            mmd.write_text(_underline_sequence_instances(code), encoding="utf-8")
+            mmd.write_text(src_code, encoding="utf-8")
             tmp_png = Path(td) / "out.png"
             cmd = [
                 "node",
@@ -268,9 +286,9 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode != 0 or not tmp_png.is_file() or tmp_png.stat().st_size == 0:
                 sys.stderr.write(r.stdout + r.stderr)
-                sys.exit(f"mermaid 13（sequence）渲染失敗:\n{code}")
+                sys.exit(f"mermaid 13（{kind}）渲染失敗:\n{code}")
             shutil.move(str(tmp_png), str(png))
-        print(f"mermaid: 輸出 {png.name}（sequence, mermaid 13）")
+        print(f"mermaid: 輸出 {png.name}（{kind}, mermaid 13）")
         return png
     if not MMDC.is_file():
         sys.exit(
