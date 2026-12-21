@@ -1,0 +1,101 @@
+<section class="slide">
+  <h2 data-kicker="3-1 需求調查 · 3-1-1 利害關係人">餐廳系統的利害關係人</h2>
+  <div class="body">
+    <p>依角色位於組織內部或外部，以及參與日常操作或經營決策，將利害關係人分成四類。</p>
+    <table aria-label="利害關係人分類">
+      <thead>
+        <tr>
+          <th scope="col">構面</th>
+          <th scope="col">操作性（Operational）</th>
+          <th scope="col">執行性（Executive）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>內部（Internal）</td><td>店員、分店店長</td><td>總部</td></tr>
+        <tr><td>外部（External）</td><td>客人、供應商</td><td>股東</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-1 需求調查 · 3-1-1 利害關係人">各角色的主要關切</h2>
+  <div class="body cols-2">
+    <div class="card accent">
+      <h3>內部角色</h3>
+      <ul>
+        <li><strong>店員</strong>希望簡化點餐、結帳與打卡，及時查到班表、備料提示與薪資試算。</li>
+        <li><strong>分店店長</strong>需要審核班表、協調換班，並處理門市異常。</li>
+        <li><strong>總部</strong>關心加盟規範、跨店庫存、多店對帳與權限管理。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>外部角色</h3>
+      <ul>
+        <li><strong>客人</strong>希望方便訂位、查詢候位、快速點餐付款，並正確取得優惠與回饋。</li>
+        <li><strong>供應商</strong>需要及時收到正確的叫貨資訊，並核對進貨與耗損紀錄。</li>
+        <li><strong>股東</strong>關心營收報表正確性、成本控制與投資回收期。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-1 需求調查 · 3-1-2 資訊蒐集方法">三份問卷的調查重點</h2>
+  <div class="body">
+    <div class="cols-3">
+      <div class="card accent">
+        <h3>餐廳老闆</h3>
+        <p>了解訂位、排班、庫存與營運資料的管理方式，找出影響最大的問題、改善順序與衡量方式。</p>
+      </div>
+      <div class="card">
+        <h3>餐廳員工</h3>
+        <p>了解查班表、交接訂位、備料及查詢薪資明細時遇到的困難，以及問題的發生頻率與影響。</p>
+      </div>
+      <div class="card">
+        <h3>餐廳顧客</h3>
+        <p>了解顧客從訂位、等待確認、修改或取消，到到店報到與候位，最希望改善哪個環節。</p>
+      </div>
+    </div>
+    <p>問卷用來了解現行流程的痛點，作為規劃系統功能與排序開發需求的依據。</p>
+  </div>
+</section>
+
+<section class="slide ch3-questionnaire">
+  <style>
+    .slide.ch3-questionnaire { padding-block: 3%; }
+    .ch3-questionnaire h2 { margin-bottom: .65em; }
+    .ch3-questionnaire table { table-layout: fixed; line-height: 1.4; }
+    .ch3-questionnaire th, .ch3-questionnaire td { padding: .45em .7em; }
+    .ch3-questionnaire th, .ch3-questionnaire td { text-align: left; vertical-align: top; }
+    .ch3-questionnaire col:first-child { width: 16%; }
+    .ch3-questionnaire col:nth-child(2) { width: 39%; }
+  </style>
+  <h2 data-kicker="3-1 需求調查 · 3-1-2 資訊蒐集方法">問卷調查</h2>
+  <div class="body">
+    <p>三份問卷各摘錄一題，了解老闆、員工與顧客希望優先改善的流程。</p>
+    <table aria-label="三份問卷的代表題">
+      <colgroup><col><col><col></colgroup>
+      <thead>
+        <tr><th scope="col">對象</th><th scope="col">問題</th><th scope="col">作答方式</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>餐廳老闆</td>
+          <td>如果第一版系統只能先改善一項流程，您會選哪一項？為什麼？</td>
+          <td>單選：訂位／排班／庫存／營運報表／其他／目前沒有。可補充原因。</td>
+        </tr>
+        <tr>
+          <td>餐廳員工</td>
+          <td>如果只能先改善一項，你最希望改善哪個環節？為什麼？</td>
+          <td>單選：查詢班表或換班／接收訂位或變更通知／查看備料或庫存資訊／查詢薪資明細／其他／目前沒有。可補充原因。</td>
+        </tr>
+        <tr>
+          <td>餐廳顧客</td>
+          <td>如果餐廳只能先改善一個環節，你最希望改善哪一項？</td>
+          <td>單選：查詢可訂時段／收到訂位確認／修改或取消訂位／到店報到與候位／其他／目前沒有。可補充原因。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
