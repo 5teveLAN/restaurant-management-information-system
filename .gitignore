@@ -11,6 +11,8 @@
 /報告轉檔/__pycache__/
 /報告轉檔/mermaid/
 !/slides/
+!/簡報/
+/簡報/.$*
 !/.github/
 /.github/*
 !/.github/workflows/

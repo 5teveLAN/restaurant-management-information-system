@@ -1,0 +1,786 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="ThcT6jC2A563iXmunKAe">
+    <mxGraphModel dx="2943" dy="1909" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;classDiagram\ndirection LR\n\nclass D001[\&quot;總店\&quot;]\nclass D002[\&quot;分店\&quot;]\nclass D003[\&quot;員工\&quot;]\nclass D010[\&quot;班表\&quot;]\nclass D019[\&quot;菜單\&quot;]\nclass D020[\&quot;餐點品項\&quot;]\nclass D026[\&quot;桌位\&quot;]\nclass D028[\&quot;座位預約\&quot;]\nclass D029[\&quot;候位紀錄\&quot;]\nclass D030[\&quot;訂單\&quot;]\nclass D031[\&quot;訂單明細\&quot;]\nclass D034[\&quot;結帳紀錄\&quot;]\nclass D035[\&quot;付款交易\&quot;]\nclass D039[\&quot;會員\&quot;]\nclass D044[\&quot;滿意度問卷\&quot;]\nclass D050[\&quot;原物料\&quot;]\nclass D051[\&quot;分店庫存\&quot;]\nclass D055[\&quot;供應商\&quot;]\nclass D057[\&quot;採購單\&quot;]\nclass D062[\&quot;營運分析報表（計算結果）\&quot;]\nclass S001[\&quot;排班服務\&quot;]\nclass S002[\&quot;訂單結帳服務\&quot;]\nclass S003[\&quot;預約候位服務\&quot;]\nclass S004[\&quot;庫存採購服務\&quot;]\nclass S005[\&quot;報表查詢服務\&quot;]\n\nclassDef service fill:#f3e2d9,stroke:#d97757,stroke-width:2px,color:#c96442\nclassDef data fill:#ffffff,stroke:#b9b2a6,stroke-width:2px,color:#191817\nclass D001 data\nclass D002 data\nclass D003 data\nclass D010 data\nclass D019 data\nclass D020 data\nclass D026 data\nclass D028 data\nclass D029 data\nclass D030 data\nclass D031 data\nclass D034 data\nclass D035 data\nclass D039 data\nclass D044 data\nclass D050 data\nclass D051 data\nclass D055 data\nclass D057 data\nclass D062 data\nclass S001 service\nclass S002 service\nclass S003 service\nclass S004 service\nclass S005 service\n\nD001 \&quot;1\&quot; --&gt; \&quot;*\&quot; D002 : 一對多（總店－分店）\nD001 \&quot;1\&quot; --&gt; \&quot;*\&quot; D019 : 一對多（總店－菜單）\nD001 \&quot;1\&quot; --&gt; \&quot;*\&quot; D044 : 一對多（總店－問卷）\nD001 \&quot;1\&quot; --&gt; \&quot;*\&quot; D055 : 一對多（總店－供應商）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D003 : 一對多（分店－員工）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D010 : 一對多（分店－班表）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D026 : 一對多（分店－桌位）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D028 : 一對多（分店－座位預約）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D029 : 一對多（分店－候位紀錄）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D051 : 一對多（分店－分店庫存）\nD002 \&quot;1\&quot; --&gt; \&quot;*\&quot; D057 : 一對多（分店－採購單）\nD019 \&quot;1\&quot; --&gt; \&quot;*\&quot; D020 : 一對多（菜單－餐點品項）\nD026 \&quot;1\&quot; --&gt; \&quot;*\&quot; D030 : 一對多（桌位－訂單）\nD030 \&quot;1\&quot; --&gt; \&quot;*\&quot; D031 : 一對多（訂單－訂單明細）\nD030 \&quot;1\&quot; --&gt; \&quot;1\&quot; D034 : 一對一（訂單－結帳紀錄，推定）\nD034 \&quot;1\&quot; --&gt; \&quot;*\&quot; D035 : 一對多（結帳－付款交易）\nD039 \&quot;1\&quot; .. \&quot;*\&quot; D028 : 一對多（會員－座位預約）\nD039 \&quot;1\&quot; .. \&quot;*\&quot; D029 : 一對多（會員－候位紀錄）\nD020 \&quot;1\&quot; .. \&quot;*\&quot; D031 : 一對多（餐點品項－訂單明細）\nD050 \&quot;1\&quot; .. \&quot;*\&quot; D051 : 一對多（原物料－分店庫存）\nD055 \&quot;1\&quot; .. \&quot;*\&quot; D057 : 一對多（供應商－採購單）\nD020 \&quot;*\&quot; .. \&quot;*\&quot; D050 : 多對多（餐點品項－原物料，經食譜明細）\nD030 \&quot;*\&quot; .. \&quot;*\&quot; D062 : 多對多（訂單－營運分析報表）\nD010 \&quot;*\&quot; .. \&quot;*\&quot; D062 : 多對多（班表－營運分析報表）\nD051 \&quot;*\&quot; .. \&quot;*\&quot; D062 : 多對多（庫存－營運分析報表）\nD039 \&quot;*\&quot; .. \&quot;*\&quot; D062 : 多對多（會員－營運分析報表）\n  S001 ..&gt; D010 : 排班服務使用\n  S002 ..&gt; D030 : 訂單結帳服務使用\n  S002 ..&gt; D034 : 訂單結帳服務使用\n  S002 ..&gt; D035 : 訂單結帳服務使用\n  S003 ..&gt; D028 : 預約候位服務使用\n  S003 ..&gt; D029 : 預約候位服務使用\n  S004 ..&gt; D051 : 庫存採購服務使用\n  S004 ..&gt; D057 : 庫存採購服務使用\n  S005 ..&gt; D062 : 報表查詢服務使用\n&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="dnMxExfLurPnsr1dyGEY-1">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;b&gt;總店&lt;/b&gt;" mermaidId="n:D001" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;總店&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-2">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="30" y="838" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-3" parent="dnMxExfLurPnsr1dyGEY-2" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;分店&lt;/b&gt;" mermaidId="n:D002" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;分店&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-4">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="773" y="761" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-5" parent="dnMxExfLurPnsr1dyGEY-4" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;員工&lt;/b&gt;" mermaidId="n:D003" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;員工&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-6">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="1318" y="634" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-7" parent="dnMxExfLurPnsr1dyGEY-6" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;班表&lt;/b&gt;" mermaidId="n:D010" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;班表&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-8">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="1357" y="1151" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-9" parent="dnMxExfLurPnsr1dyGEY-8" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;菜單&lt;/b&gt;" mermaidId="n:D019" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;菜單&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-10">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="373" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-11" parent="dnMxExfLurPnsr1dyGEY-10" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;餐點品項&lt;/b&gt;" mermaidId="n:D020" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;餐點品項&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-12">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="743" y="30" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-13" parent="dnMxExfLurPnsr1dyGEY-12" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;桌位&lt;/b&gt;" mermaidId="n:D026" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;桌位&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-14">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="1376" y="989" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-15" parent="dnMxExfLurPnsr1dyGEY-14" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;座位預約&lt;/b&gt;" mermaidId="n:D028" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;座位預約&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-16">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="1318" y="287" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-17" parent="dnMxExfLurPnsr1dyGEY-16" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;候位紀錄&lt;/b&gt;" mermaidId="n:D029" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;候位紀錄&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-18">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="1318" y="408" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-19" parent="dnMxExfLurPnsr1dyGEY-18" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;訂單&lt;/b&gt;" mermaidId="n:D030" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;訂單&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-20">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="1868" y="1229" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-21" parent="dnMxExfLurPnsr1dyGEY-20" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;訂單明細&lt;/b&gt;" mermaidId="n:D031" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;訂單明細&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-22">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="2368" y="97" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-23" parent="dnMxExfLurPnsr1dyGEY-22" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;結帳紀錄&lt;/b&gt;" mermaidId="n:D034" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;結帳紀錄&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-24">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="2405" y="1320" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-25" parent="dnMxExfLurPnsr1dyGEY-24" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;付款交易&lt;/b&gt;" mermaidId="n:D035" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;付款交易&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-26">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="2808" y="1360" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-27" parent="dnMxExfLurPnsr1dyGEY-26" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;會員&lt;/b&gt;" mermaidId="n:D039" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;會員&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-28">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="52" x="780" y="159" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-29" parent="dnMxExfLurPnsr1dyGEY-28" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="52" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;滿意度問卷&lt;/b&gt;" mermaidId="n:D044" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;滿意度問卷&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-30">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="94" x="322" y="853" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-31" parent="dnMxExfLurPnsr1dyGEY-30" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="94" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;原物料&lt;/b&gt;" mermaidId="n:D050" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;原物料&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-32">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="66" x="1369" y="61" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-33" parent="dnMxExfLurPnsr1dyGEY-32" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="66" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;分店庫存&lt;/b&gt;" mermaidId="n:D051" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;分店庫存&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-34">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="1811" y="455" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-35" parent="dnMxExfLurPnsr1dyGEY-34" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;供應商&lt;/b&gt;" mermaidId="n:D055" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;供應商&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-36">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="66" x="745" y="1112" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-37" parent="dnMxExfLurPnsr1dyGEY-36" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="66" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;採購單&lt;/b&gt;" mermaidId="n:D057" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;採購單&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-38">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="66" x="1318" y="800" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-39" parent="dnMxExfLurPnsr1dyGEY-38" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="66" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;營運分析報表（計算結果）&lt;/b&gt;" mermaidId="n:D062" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;營運分析報表（計算結果）&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-40">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#FFFFFF;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#B9B2A6;fontColor=#191817;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="192" x="2368" y="857" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-41" parent="dnMxExfLurPnsr1dyGEY-40" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="192" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;排班服務&lt;/b&gt;" mermaidId="n:S001" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;排班服務&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-42">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="80" x="752" y="1233" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-43" parent="dnMxExfLurPnsr1dyGEY-42" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="80" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;訂單結帳服務&lt;/b&gt;" mermaidId="n:S002" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;訂單結帳服務&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-44">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="108" x="1378" y="1347" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-45" parent="dnMxExfLurPnsr1dyGEY-44" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="108" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;預約候位服務&lt;/b&gt;" mermaidId="n:S003" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;預約候位服務&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-46">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="108" x="724" y="303" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-47" parent="dnMxExfLurPnsr1dyGEY-46" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="108" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;庫存採購服務&lt;/b&gt;" mermaidId="n:S004" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;庫存採購服務&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-48">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="108" x="724" y="471" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-49" parent="dnMxExfLurPnsr1dyGEY-48" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="108" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="&lt;b&gt;報表查詢服務&lt;/b&gt;" mermaidId="n:S005" mermaidBaseStyle="swimlane;html=1;fontStyle=1;fontSize=16;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="&lt;b&gt;報表查詢服務&lt;/b&gt;" id="dnMxExfLurPnsr1dyGEY-50">
+          <mxCell parent="dnMxExfLurPnsr1dyGEY-1" style="swimlane;html=1;fontStyle=1;fontSize=14;align=center;verticalAlign=middle;horizontal=1;childLayout=stackLayout;startSize=45;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginTop=6;marginBottom=6;stackSpacing=0;swimlaneFillColor=#F3E2D9;whiteSpace=wrap;fillColor=#F3E2D9;strokeColor=#D97757;fontColor=#C96442;fontFamily=Recursive;strokeWidth=2;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="81" width="108" x="1870" y="816" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-51" parent="dnMxExfLurPnsr1dyGEY-50" style="line;strokeWidth=2;fillColor=none;spacingLeft=3;spacingRight=3;rotatable=0;points=[];strokeColor=inherit;" vertex="1">
+          <mxGeometry height="24" width="108" y="51" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（總店－分店）" mermaidId="e:D001-&gt;D002#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.42;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（總店－分店）" id="dnMxExfLurPnsr1dyGEY-52">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.42;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-4">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="122" y="872" />
+                <mxPoint x="122" y="802" />
+                <mxPoint x="212" y="802" />
+                <mxPoint x="600" y="802" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-53" parent="dnMxExfLurPnsr1dyGEY-52" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-54" parent="dnMxExfLurPnsr1dyGEY-52" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（總店－菜單）" mermaidId="e:D001-&gt;D019#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.27;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（總店－菜單）" id="dnMxExfLurPnsr1dyGEY-55">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.27;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-10">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="102" y="860" />
+                <mxPoint x="102" y="71" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-56" parent="dnMxExfLurPnsr1dyGEY-55" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-57" parent="dnMxExfLurPnsr1dyGEY-55" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（總店－問卷）" mermaidId="e:D001-&gt;D044#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.57;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（總店－問卷）" id="dnMxExfLurPnsr1dyGEY-58">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.57;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-30">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="122" y="884" />
+                <mxPoint x="122" y="893" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-59" parent="dnMxExfLurPnsr1dyGEY-58" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-60" parent="dnMxExfLurPnsr1dyGEY-58" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（總店－供應商）" mermaidId="e:D001-&gt;D055#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.72;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（總店－供應商）" id="dnMxExfLurPnsr1dyGEY-61">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.72;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-36">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="102" y="897" />
+                <mxPoint x="102" y="1152" />
+                <mxPoint x="212" y="1152" />
+                <mxPoint x="600" y="1152" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-62" parent="dnMxExfLurPnsr1dyGEY-61" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-63" parent="dnMxExfLurPnsr1dyGEY-61" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－員工）" mermaidId="e:D002-&gt;D003#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.41;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（分店－員工）" id="dnMxExfLurPnsr1dyGEY-64">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.41;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-6">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="892" y="794" />
+                <mxPoint x="892" y="681" />
+                <mxPoint x="1278" y="681" />
+                <mxPoint x="1278" y="675" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-65" parent="dnMxExfLurPnsr1dyGEY-64" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-66" parent="dnMxExfLurPnsr1dyGEY-64" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－班表）" mermaidId="e:D002-&gt;D010#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.78;entryX=0;entryY=0.38;strokeWidth=2;" mermaidBaseValue="一對多（分店－班表）" id="dnMxExfLurPnsr1dyGEY-67">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.78;entryX=0;entryY=0.38;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="825" />
+                <mxPoint x="852" y="1051" />
+                <mxPoint x="1238" y="1051" />
+                <mxPoint x="1238" y="1182" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-68" parent="dnMxExfLurPnsr1dyGEY-67" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-69" parent="dnMxExfLurPnsr1dyGEY-67" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－桌位）" mermaidId="e:D002-&gt;D026#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.69;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（分店－桌位）" id="dnMxExfLurPnsr1dyGEY-70">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.69;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-14">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="872" y="817" />
+                <mxPoint x="872" y="975" />
+                <mxPoint x="1238" y="975" />
+                <mxPoint x="1238" y="1030" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-71" parent="dnMxExfLurPnsr1dyGEY-70" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-72" parent="dnMxExfLurPnsr1dyGEY-70" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－座位預約）" mermaidId="e:D002-&gt;D028#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.22;entryX=0;entryY=0.68;strokeWidth=2;" mermaidBaseValue="一對多（分店－座位預約）" id="dnMxExfLurPnsr1dyGEY-73">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.22;entryX=0;entryY=0.68;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="779" />
+                <mxPoint x="852" y="587" />
+                <mxPoint x="1238" y="587" />
+                <mxPoint x="1238" y="342" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-74" parent="dnMxExfLurPnsr1dyGEY-73" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-75" parent="dnMxExfLurPnsr1dyGEY-73" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－候位紀錄）" mermaidId="e:D002-&gt;D029#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.68;strokeWidth=2;" mermaidBaseValue="一對多（分店－候位紀錄）" id="dnMxExfLurPnsr1dyGEY-76">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.68;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-18">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="872" y="786" />
+                <mxPoint x="872" y="629" />
+                <mxPoint x="1278" y="629" />
+                <mxPoint x="1278" y="463" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-77" parent="dnMxExfLurPnsr1dyGEY-76" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-78" parent="dnMxExfLurPnsr1dyGEY-76" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－分店庫存）" mermaidId="e:D002-&gt;D051#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.6;entryX=0;entryY=0.69;strokeWidth=2;" mermaidBaseValue="一對多（分店－分店庫存）" id="dnMxExfLurPnsr1dyGEY-79">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.6;entryX=0;entryY=0.69;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-34">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="892" y="809" />
+                <mxPoint x="892" y="883" />
+                <mxPoint x="1065" y="883" />
+                <mxPoint x="1238" y="883" />
+                <mxPoint x="1238" y="938" />
+                <mxPoint x="1624" y="938" />
+                <mxPoint x="1762" y="938" />
+                <mxPoint x="1762" y="511" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-80" parent="dnMxExfLurPnsr1dyGEY-79" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-81" parent="dnMxExfLurPnsr1dyGEY-79" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（分店－採購單）" mermaidId="e:D002-&gt;D057#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.49;strokeWidth=2;" mermaidBaseValue="一對多（分店－採購單）" id="dnMxExfLurPnsr1dyGEY-82">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.49;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-38">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="912" y="802" />
+                <mxPoint x="912" y="792" />
+                <mxPoint x="1218" y="792" />
+                <mxPoint x="1218" y="840" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-83" parent="dnMxExfLurPnsr1dyGEY-82" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-84" parent="dnMxExfLurPnsr1dyGEY-82" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（菜單－餐點品項）" mermaidId="e:D019-&gt;D020#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;" mermaidBaseValue="一對多（菜單－餐點品項）" id="dnMxExfLurPnsr1dyGEY-85">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-12">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-86" parent="dnMxExfLurPnsr1dyGEY-85" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-87" parent="dnMxExfLurPnsr1dyGEY-85" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（桌位－訂單）" mermaidId="e:D026-&gt;D030#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0.01;entryY=0.37;strokeWidth=2;" mermaidBaseValue="一對多（桌位－訂單）" id="dnMxExfLurPnsr1dyGEY-88">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0.01;entryY=0.37;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1762" y="1030" />
+                <mxPoint x="1762" y="1259" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-89" parent="dnMxExfLurPnsr1dyGEY-88" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-90" parent="dnMxExfLurPnsr1dyGEY-88" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（訂單－訂單明細）" mermaidId="e:D030-&gt;D031#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.62;strokeWidth=2;" mermaidBaseValue="一對多（訂單－訂單明細）" id="dnMxExfLurPnsr1dyGEY-91">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.62;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1998" y="1254" />
+                <mxPoint x="1998" y="1169" />
+                <mxPoint x="2328" y="1169" />
+                <mxPoint x="2328" y="148" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-92" parent="dnMxExfLurPnsr1dyGEY-91" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-93" parent="dnMxExfLurPnsr1dyGEY-91" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對一（訂單－結帳紀錄，推定）" mermaidId="e:D030-&gt;D034#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.69;entryX=0;entryY=0.37;strokeWidth=2;" mermaidBaseValue="一對一（訂單－結帳紀錄，推定）" id="dnMxExfLurPnsr1dyGEY-94">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.69;entryX=0;entryY=0.37;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-24">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1998" y="1285" />
+                <mxPoint x="1998" y="1317" />
+                <mxPoint x="2268" y="1317" />
+                <mxPoint x="2268" y="1350" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-95" parent="dnMxExfLurPnsr1dyGEY-94" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-96" parent="dnMxExfLurPnsr1dyGEY-94" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（結帳－付款交易）" mermaidId="e:D034-&gt;D035#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.37;strokeWidth=2;" mermaidBaseValue="一對多（結帳－付款交易）" id="dnMxExfLurPnsr1dyGEY-97">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.37;strokeWidth=2;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-26">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2788" y="1360" />
+                <mxPoint x="2788" y="1390" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-98" parent="dnMxExfLurPnsr1dyGEY-97" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-99" parent="dnMxExfLurPnsr1dyGEY-97" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（會員－座位預約）" mermaidId="e:D039-&gt;D028#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.49;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="一對多（會員－座位預約）" id="dnMxExfLurPnsr1dyGEY-100">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.49;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1278" y="199" />
+                <mxPoint x="1278" y="312" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-101" parent="dnMxExfLurPnsr1dyGEY-100" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-102" parent="dnMxExfLurPnsr1dyGEY-100" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（會員－候位紀錄）" mermaidId="e:D039-&gt;D029#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.68;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="一對多（會員－候位紀錄）" id="dnMxExfLurPnsr1dyGEY-103">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.68;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-18">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="214" />
+                <mxPoint x="852" y="236" />
+                <mxPoint x="1258" y="236" />
+                <mxPoint x="1258" y="433" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-104" parent="dnMxExfLurPnsr1dyGEY-103" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-105" parent="dnMxExfLurPnsr1dyGEY-103" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（餐點品項－訂單明細）" mermaidId="e:D020-&gt;D031#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.38;entryX=0;entryY=0.37;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="一對多（餐點品項－訂單明細）" id="dnMxExfLurPnsr1dyGEY-106">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.38;entryX=0;entryY=0.37;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="61" />
+                <mxPoint x="852" y="40" />
+                <mxPoint x="1065" y="40" />
+                <mxPoint x="1402" y="40" />
+                <mxPoint x="1880" y="40" />
+                <mxPoint x="2143" y="40" />
+                <mxPoint x="2268" y="40" />
+                <mxPoint x="2268" y="127" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-107" parent="dnMxExfLurPnsr1dyGEY-106" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-108" parent="dnMxExfLurPnsr1dyGEY-106" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（原物料－分店庫存）" mermaidId="e:D050-&gt;D051#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="一對多（原物料－分店庫存）" id="dnMxExfLurPnsr1dyGEY-109">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-32" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-34">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1762" y="102" />
+                <mxPoint x="1762" y="480" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-110" parent="dnMxExfLurPnsr1dyGEY-109" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-111" parent="dnMxExfLurPnsr1dyGEY-109" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="一對多（供應商－採購單）" mermaidId="e:D055-&gt;D057#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.68;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="一對多（供應商－採購單）" id="dnMxExfLurPnsr1dyGEY-112">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-36" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.68;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-38">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1218" y="1152" />
+                <mxPoint x="1218" y="855" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-113" parent="dnMxExfLurPnsr1dyGEY-112" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-114" parent="dnMxExfLurPnsr1dyGEY-112" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="多對多（餐點品項－原物料，經食譜明細）" mermaidId="e:D020-&gt;D050#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.63;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="多對多（餐點品項－原物料，經食譜明細）" id="dnMxExfLurPnsr1dyGEY-115">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.63;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-32">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="81" />
+                <mxPoint x="852" y="102" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-116" parent="dnMxExfLurPnsr1dyGEY-115" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-117" parent="dnMxExfLurPnsr1dyGEY-115" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="多對多（訂單－營運分析報表）" mermaidId="e:D030-&gt;D062#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.75;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="多對多（訂單－營運分析報表）" id="dnMxExfLurPnsr1dyGEY-118">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.75;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2018" y="1269" />
+                <mxPoint x="2018" y="1256" />
+                <mxPoint x="2348" y="1256" />
+                <mxPoint x="2348" y="918" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-119" parent="dnMxExfLurPnsr1dyGEY-118" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-120" parent="dnMxExfLurPnsr1dyGEY-118" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="多對多（班表－營運分析報表）" mermaidId="e:D010-&gt;D062#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=0.99;exitY=0.5;entryX=0;entryY=0.63;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="多對多（班表－營運分析報表）" id="dnMxExfLurPnsr1dyGEY-121">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=0.99;exitY=0.5;entryX=0;entryY=0.63;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1624" y="1192" />
+                <mxPoint x="1742" y="1192" />
+                <mxPoint x="1742" y="1137" />
+                <mxPoint x="2143" y="1137" />
+                <mxPoint x="2268" y="1137" />
+                <mxPoint x="2268" y="908" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-122" parent="dnMxExfLurPnsr1dyGEY-121" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-123" parent="dnMxExfLurPnsr1dyGEY-121" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="多對多（庫存－營運分析報表）" mermaidId="e:D051-&gt;D062#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.38;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="多對多（庫存－營運分析報表）" id="dnMxExfLurPnsr1dyGEY-124">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.5;entryX=0;entryY=0.38;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2288" y="496" />
+                <mxPoint x="2288" y="888" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-125" parent="dnMxExfLurPnsr1dyGEY-124" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-126" parent="dnMxExfLurPnsr1dyGEY-124" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="多對多（會員－營運分析報表）" mermaidId="e:D039-&gt;D062#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.25;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="多對多（會員－營運分析報表）" id="dnMxExfLurPnsr1dyGEY-127">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-28" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=none;jumpStyle=arc;jumpSize=12;strokeColor=#8A847A;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#191817;exitX=1;exitY=0.31;entryX=0;entryY=0.25;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="184" />
+                <mxPoint x="852" y="162" />
+                <mxPoint x="1065" y="162" />
+                <mxPoint x="1402" y="162" />
+                <mxPoint x="1742" y="162" />
+                <mxPoint x="1742" y="156" />
+                <mxPoint x="1880" y="156" />
+                <mxPoint x="2143" y="156" />
+                <mxPoint x="2308" y="156" />
+                <mxPoint x="2308" y="877" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-128" parent="dnMxExfLurPnsr1dyGEY-127" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=left;verticalAlign=top;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry" />
+        </mxCell>
+        <mxCell id="dnMxExfLurPnsr1dyGEY-129" parent="dnMxExfLurPnsr1dyGEY-127" style="edgeLabel;resizable=0;labelBackgroundColor=none;fontSize=11;spacing=8;align=right;verticalAlign=bottom;fontFamily=Recursive;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" value="*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry" />
+        </mxCell>
+        <UserObject label="排班服務使用" mermaidId="e:S001-&gt;D010#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.63;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="排班服務使用" id="dnMxExfLurPnsr1dyGEY-130">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-42" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.63;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-8">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1218" y="1273" />
+                <mxPoint x="1218" y="1202" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="訂單結帳服務使用" mermaidId="e:S002-&gt;D030#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.31;entryX=0.01;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="訂單結帳服務使用" id="dnMxExfLurPnsr1dyGEY-131">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.31;entryX=0.01;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1506" y="1372" />
+                <mxPoint x="1506" y="1300" />
+                <mxPoint x="1742" y="1300" />
+                <mxPoint x="1742" y="1279" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="訂單結帳服務使用" mermaidId="e:S002-&gt;D034#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="訂單結帳服務使用" id="dnMxExfLurPnsr1dyGEY-132">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-24">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1624" y="1388" />
+                <mxPoint x="2143" y="1388" />
+                <mxPoint x="2268" y="1388" />
+                <mxPoint x="2268" y="1370" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="訂單結帳服務使用" mermaidId="e:S002-&gt;D035#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.69;entryX=0;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="訂單結帳服務使用" id="dnMxExfLurPnsr1dyGEY-133">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-44" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.69;entryX=0;entryY=0.62;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-26">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1506" y="1403" />
+                <mxPoint x="1506" y="1429" />
+                <mxPoint x="1624" y="1429" />
+                <mxPoint x="1880" y="1429" />
+                <mxPoint x="2464" y="1429" />
+                <mxPoint x="2684" y="1429" />
+                <mxPoint x="2788" y="1429" />
+                <mxPoint x="2788" y="1410" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="預約候位服務使用" mermaidId="e:S003-&gt;D028#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.37;entryX=0;entryY=0.49;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="預約候位服務使用" id="dnMxExfLurPnsr1dyGEY-134">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.37;entryX=0;entryY=0.49;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-16">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="333" />
+                <mxPoint x="852" y="283" />
+                <mxPoint x="1218" y="283" />
+                <mxPoint x="1218" y="327" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="預約候位服務使用" mermaidId="e:S003-&gt;D029#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.63;entryX=0;entryY=0.49;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="預約候位服務使用" id="dnMxExfLurPnsr1dyGEY-135">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-46" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.63;entryX=0;entryY=0.49;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-18">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="354" />
+                <mxPoint x="852" y="404" />
+                <mxPoint x="1218" y="404" />
+                <mxPoint x="1218" y="448" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="庫存採購服務使用" mermaidId="e:S004-&gt;D051#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.38;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="庫存採購服務使用" id="dnMxExfLurPnsr1dyGEY-136">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-48" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.38;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-34">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="852" y="501" />
+                <mxPoint x="852" y="496" />
+                <mxPoint x="1065" y="496" />
+                <mxPoint x="1298" y="496" />
+                <mxPoint x="1298" y="540" />
+                <mxPoint x="1624" y="540" />
+                <mxPoint x="1742" y="540" />
+                <mxPoint x="1742" y="496" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="庫存採購服務使用" mermaidId="e:S004-&gt;D057#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.63;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="庫存採購服務使用" id="dnMxExfLurPnsr1dyGEY-137">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-48" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.63;entryX=0;entryY=0.31;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-38">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1258" y="522" />
+                <mxPoint x="1258" y="825" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="報表查詢服務使用" mermaidId="e:S005-&gt;D062#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=16;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;" mermaidBaseValue="報表查詢服務使用" id="dnMxExfLurPnsr1dyGEY-138">
+          <mxCell edge="1" parent="dnMxExfLurPnsr1dyGEY-1" source="dnMxExfLurPnsr1dyGEY-50" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;dashed=1;startArrow=none;endArrow=classic;endSize=9;jumpStyle=arc;jumpSize=12;strokeColor=#D97757;html=1;fontSize=14;labelBackgroundColor=#FFFFFF;fontFamily=Recursive;fontColor=#C96442;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeWidth=2;dashPattern=2 2;fixDash=1;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="dnMxExfLurPnsr1dyGEY-40">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="2268" y="857" />
+                <mxPoint x="2268" y="898" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
