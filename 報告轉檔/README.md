@@ -15,7 +15,8 @@
 | `apply_format.py` | 另負責把 `$$...$$`／`$...$` 換成 ODT 內嵌公式物件（Object N） |
 | `formula-settings.xml` | 內嵌公式物件的 settings 範本（`FontNameText` 改成標楷體，避免中文量寬錯誤、字重疊） |
 | `build.sh` | 一鍵：`mermaid → PNG`、`md → odt → 套格式 → 插入目錄索引 → pdf` |
-| `tools/` | `@mermaid-js/mermaid-cli` 與設定（`puppeteer-config.json`、`mermaid-config.json`） |
+| `tools/` | `@mermaid-js/mermaid-cli`、`mermaid` 13（sequence／usecase 圖用）與設定（`puppeteer-config.json`、`mermaid-config.json`） |
+| `tools/render_mermaid13.cjs` | 用 `mermaid` 13 + puppeteer 渲染 sequenceDiagram（支援 `<u>…</u>` 底線）與 usecase（use case 圖，actor 為 UML 小人） |
 
 ## 用法
 
@@ -74,6 +75,41 @@ flowchart LR
   ```
 
 - 圖產生後一律放在 `報告轉檔/mermaid/mermaid_<雜湊>.png`，未改內容時下次 build 會直接重用。
+
+### Sequence diagram 的 UML 底線（mermaid 13）
+
+- `mmdc` 12.2.0 內建的 mermaid 12 在 `sequenceDiagram` 的 participant／訊息／note 標籤**不支援 HTML 標籤**，寫 `<u>…</u>` 會變成字面文字；所以 `sequenceDiagram` 區塊改由 `render_mermaid.py` 呼叫 `tools/render_mermaid13.cjs`（`tools/node_modules/mermaid` 13.0.0 + puppeteer，`-s 3`、白底）渲染。其他圖種照舊走 `mmdc`。
+- 色彩／外觀：mermaid 13 的 `default` 主題換過配色，腳本會把 `mermaid-config.json` 的 `theme: default` 對應到 v13 的 `classic`（即 v12 的 default），sequence 圖和其他 mmdc 圖風格一致；字型、`useMaxWidth` 等設定沿用同一份 `mermaid-config.json`。
+- **自動底線**：`participant ID as :訂單畫面` 或 `participant ID as 物件:類別` 這種實例 lifeline，渲染時自動包成 `<u>…</u>`（依 UML 慣例，實例名稱畫底線；`actor 員工` 這種沒有冒號的角色名稱不變）。原 mermaid 原始碼不用改。
+- **手動底線**：任何 participant／actor／訊息／note 文字都可以自己寫 `<u>…</u>`（例如 `A->>B: <u>createOrder()</u>`）；已含 `<u>` 的標籤不會重複包。
+- 快取 key 多了 `sequence-mermaid13` 與 mermaid 13 版本，所以改版後第一次 build 只會重畫 sequence 圖；舊的（mmdc 12 畫的、沒底線的）sequence PNG 不會被沿用。
+- 重新安裝 tools：`cd tools && npm install`（需要 `mermaid@13.0.0`；`package.json` 已列）。舊圖若只想用 mermaid 12 的 sequence 外觀會有些微差異（v13 版面略不同）。
+
+### Use case 圖（`usecase`，mermaid 13）
+
+- mermaid 的 use case 圖用 `usecase` 開頭（mermaid 12 只認 `usecase-beta`），`render_mermaid.py` 會把含 `usecase`／`usecase-beta` 的區塊改走 `tools/render_mermaid13.cjs`（mermaid 13），和 sequence 圖一樣快取 key 帶 `usecase-mermaid13`。
+- **actor 預設就是 UML 小人**（stick figure，紫色線條）。`@{ type: hollow }`／`@{ type: awesome }`／`@{ icon: "fa:user" }` 是其他變體。
+- 語法重點（`usecase` 不是 flowchart，寫法不同）：
+
+  ````markdown
+  ```mermaid
+  usecase
+    direction LR
+    actor Customer("顧客")
+    actor Admin("管理員")@{ type: hollow }
+    systemBoundary OrderSystem["訂單系統"]
+      Checkout("下單")
+      Login("登入")
+    end
+    Customer --> Checkout
+    Customer --> Login
+    Checkout ..> : include Login
+  ```
+  ````
+
+  - ID 只能用 `[A-Za-z0-9_]`，中文要放括號標籤：`actor Customer("顧客")`（不能寫 `actor 顧客(...)`）。
+  - 每行一句 statement；`systemBoundary 名稱["顯示文字"]` … `end` 包住框內 use case；boundary 本身不能當連線端點（要連到框內某個 use case）。
+  - `A --> B` 關聯、`A ..> : include B`／`..> : extend B`、`A --|> B` 一般化（endpoint 必須都是 actor 或都是 use case）。
 
 ## LaTeX 數學式（自動轉成 ODT 公式物件）
 

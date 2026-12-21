@@ -62,15 +62,17 @@ def para_props(
     keep=False,
     keep_together=False,
     break_before=False,
+    indent=None,
 ):
     a = f' fo:text-align="{align}"' if align else ""
     k = ' fo:keep-with-next="always"' if keep else ""
     t = ' fo:keep-together="always"' if keep_together else ""
     b = ' fo:break-before="page"' if break_before else ""
+    i = f' fo:text-indent="{indent}"' if indent is not None else ""
     return (
         f'<style:paragraph-properties{a} fo:margin-top="{top}" '
         f'fo:margin-bottom="{bottom}" style:contextual-spacing="false" '
-        f'fo:line-height="{line}"{k}{t}{b}/>'
+        f'fo:line-height="{line}"{i}{k}{t}{b}/>'
     )
 
 
@@ -228,7 +230,7 @@ def patch_styles(xml, has_front=True):
             "paragraph",
             '<style:paragraph-properties fo:text-align="justify" style:justify-single-word="false" '
             'fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false" '
-            'fo:line-height="150%"/>' + text_props(12),
+            'fo:line-height="150%" fo:text-indent="0.99cm"/>' + text_props(12),
         ),
         "Heading": ("paragraph", para_props(keep=True) + text_props(18, bold=True)),
         "Heading_20_1": (
@@ -319,7 +321,8 @@ def patch_styles(xml, has_front=True):
         # 標題後的短說明段 + 緊接的圖（如圖 3-23 所示…）：與標題、圖、圖說同頁
         "FigureIntro": (
             "paragraph",
-            para_props(align="justify", keep=True, keep_together=True) + text_props(12),
+            para_props(align="justify", keep=True, keep_together=True, indent="0.99cm")
+            + text_props(12),
         ),
         # 使用案例圖前的粗體小標（`08 會員與優惠管理`）：與下一張圖同頁
         "FigureLabel": (
@@ -767,7 +770,7 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
             '<style:style style:name="LeftNoJustify" style:family="paragraph" '
             'style:parent-style-name="Text_20_body">'
             '<style:paragraph-properties fo:text-align="left" '
-            'style:justify-single-word="false"/></style:style>',
+            'style:justify-single-word="false" fo:text-indent="0in"/></style:style>',
             1,
         )
 
@@ -797,11 +800,10 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
         flags=re.S,
     )
 
-    # 4d) Markdown 粗體留下來的空殼字元 span（T1，只設 fo:font-weight="bold"、沒有字型）：
+    # 4d) Markdown 粗體 span（LibreOffice 匯入成只有 fo:font-weight="bold"、沒有字型的 T* 樣式）：
     #     LibreOffice 對這種 span 會改用預設的 CJK 字型（Noto Sans Mono CJK）排字，
-    #     而不是段落樣式指定的標楷體 —— 圖說/表說、表格內粗體都會變成 Noto。
-    #     修正：直接拆掉 T1 span；粗體由 FigureCaption/TableCaption 樣式本身、或 Bold 樣式負責
-    #     （Bold 也補上完整字型設定，不會落到 Noto）。
+    #     而不是段落樣式指定的標楷體。修正：把它們改成 Bold（完整標楷體／Times New Roman 12pt
+    #     粗體設定），保留粗體、不會落到 Noto。內文粗體（**風險情境**、清單開頭標籤等）才不會消失。
     if 'style:name="Bold"' not in xml:
         xml = xml.replace(
             "<office:automatic-styles>",
@@ -820,12 +822,16 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
             flags=re.S,
         )
 
-    xml = re.sub(
-        r'<text:span text:style-name="T1">(.*?)</text:span>',
-        r"\1",
+    bold_span_styles = re.findall(
+        r'<style:style style:name="(T\d+)" style:family="text">'
+        r'<style:text-properties fo:font-weight="bold"/></style:style>',
         xml,
-        flags=re.S,
     )
+    for name in bold_span_styles:
+        xml = xml.replace(
+            f'<text:span text:style-name="{name}">',
+            '<text:span text:style-name="Bold">',
+        )
 
     # 4e) 封面欄位：從 front matter 產生、內含粗體的「專題名稱／日期」列
     #     專題名稱 → CoverBold（14pt 粗體置中）
@@ -867,7 +873,9 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
     def caption_para(kind: str):
         def repl(m):
             style = "FigureCaption" if kind == "圖" else "TableCaption"
-            return f'<text:p text:style-name="{style}">{m.group(1)}</text:p>'
+            # 圖說／表說不加粗：Markdown 的 `**圖 X-Y ...**` 只是辨識用，粗體 span 拆掉
+            inner = re.sub(r"</?text:span[^>]*>", "", m.group(1))
+            return f'<text:p text:style-name="{style}">{inner}</text:p>'
 
         return repl
 
@@ -907,14 +915,57 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
         flags=re.S,
     )
     # 圖前的兩碼粗體小標（`08 會員與優惠管理`）→ FigureLabel，與下一張圖同頁
+    # 粗體小標可能是任意段落樣式（P5／P36 等）且字被包在 span 裡，不能只比 Text_20_body。
     xml = re.sub(
-        r'<text:p text:style-name="Text_20_body">([0-9]{2} [^<]*)</text:p>(\s*<text:p text:style-name="FigureHolder")',
+        r'<text:p text:style-name="[^"]+">\s*(?:<text:span[^>]*>)?([0-9]{2} [^<]+?)(?:</text:span>)?\s*</text:p>(\s*<text:p[^>]*text:style-name="FigureHolder")',
         r'<text:p text:style-name="FigureLabel">\1</text:p>\2',
         xml,
     )
     xml = re.sub(
         r'<text:p text:style-name="Text_20_body">([^<]*（式\s*\d+-\d+）)</text:p>',
         r'<text:p text:style-name="Equation">\1</text:p>',
+        xml,
+    )
+
+    # 5b) 首行縮排只套在一般本文段落（Text_20_body）：
+    #     - 清單段落（P* + list-style-name，parent 是 Text_20_body）覆寫成不縮排
+    #     - 整段只有一個粗體 span 的粗體小標（例：**風險情境**、**主管**）改用 LeftNoJustify（靠左、不縮排）
+    def list_no_indent(m):
+        s = m.group(0)
+        if "list-style-name" not in s:
+            return s
+        if s.endswith("/>"):
+            return s[:-2] + '><style:paragraph-properties fo:text-indent="0in"/></style:style>'
+        if "<style:paragraph-properties" in s:
+            return s.replace(
+                "<style:paragraph-properties",
+                '<style:paragraph-properties fo:text-indent="0in"',
+                1,
+            )
+        return s.replace(
+            "</style:style>",
+            '<style:paragraph-properties fo:text-indent="0in"/></style:style>',
+        )
+
+    xml = re.sub(
+        r'<style:style style:name="P\d+"[^>]*?(?:/>|>.*?</style:style>)',
+        list_no_indent,
+        xml,
+        flags=re.S,
+    )
+    xml = re.sub(
+        r'<text:p text:style-name="Text_20_body">'
+        r'<text:span text:style-name="Bold">[^<]+</text:span></text:p>',
+        lambda m: m.group(0).replace(
+            'text:style-name="Text_20_body"', 'text:style-name="LeftNoJustify"', 1
+        ),
+        xml,
+    )
+    # 上面的粗體小標轉換可能改掉段落樣式，最後再套一次 FigureLabel，
+    # 確保使用案例圖的小標（01～09）都以 keep-with-next 綁住下一張圖。
+    xml = re.sub(
+        r'<text:p text:style-name="[^"]+">\s*(?:<text:span[^>]*>)?([0-9]{2} [^<]+?)(?:</text:span>)?\s*</text:p>(\s*<text:p[^>]*text:style-name="FigureHolder")',
+        r'<text:p text:style-name="FigureLabel">\1</text:p>\2',
         xml,
     )
 
