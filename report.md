@@ -2642,16 +2642,24 @@ sequenceDiagram
     autonumber
     actor 員工 as 員工
     participant UI as :結帳畫面
-    participant C as :結帳管理
+    participant C as :訂單結帳服務
     participant O as :訂單
+    participant OD as :訂單明細
+    participant CH as :結帳紀錄
 
     員工->>UI: 輸入訂單編號
     UI->>C: 查詢訂單(訂單編號)
-    C->>O: 查詢(訂單編號)
-    O-->>C: 訂單資料
-    C->>O: 取得應付金額()
-    O-->>C: 小計／應付金額
-    C-->>UI: 顯示訂單明細與應付金額
+    C->>O: 查詢訂單(訂單編號)
+    O-->>C: 訂單資料(訂單ID, 桌位ID, 訂單狀態)
+    loop 每一筆訂單明細
+        C->>OD: 計算明細金額()
+        OD-->>C: 明細金額
+    end
+    C->>CH: <<create>> 結帳紀錄(訂單ID, 小計, 折扣金額=0)
+    CH-->>C: 結帳紀錄(結帳ID)
+    C->>CH: 計算應付金額()
+    CH-->>C: 應付金額
+    C-->>UI: 訂單明細、小計與應付金額
     UI-->>員工: 顯示訂單明細與應付金額
 ```
 
@@ -2664,18 +2672,19 @@ sequenceDiagram
     autonumber
     actor 員工 as 員工
     participant UI as :結帳畫面
-    participant C as :結帳管理
+    participant C as :訂單結帳服務
     participant M as :會員
+    participant P as :會員點數紀錄
     participant CP as :優惠券
 
     員工->>UI: 輸入會員電話 / 掃會員條碼
-    UI->>C: 識別會員(電話／條碼)
-    C->>M: 識別(電話／條碼)
-    M-->>C: 會員資料
-    C->>M: 取得可用點數與優惠券()
-    M->>CP: 取得有效優惠券(會員ID)
-    CP-->>M: 優惠券清單
-    M-->>C: 可用點數／優惠券
+    UI->>C: 查詢會員權益(電話／條碼)
+    C->>M: 查詢會員(電話／條碼)
+    M-->>C: 會員資料(會員ID, 帳號狀態)
+    C->>P: 計算有效點數(日期)
+    P-->>C: 可用點數
+    C->>CP: 判斷優惠券有效(日期)
+    CP-->>C: 有效優惠券清單
     C-->>UI: 顯示可用點數／優惠券
     UI-->>員工: 顯示可用點數／優惠券
 ```
@@ -2689,19 +2698,31 @@ sequenceDiagram
     autonumber
     actor 員工 as 員工
     participant UI as :結帳畫面
-    participant C as :結帳管理
+    participant C as :訂單結帳服務
     participant O as :訂單
-    participant M as :會員
+    participant CH as :結帳紀錄
     participant CP as :優惠券
+    participant P as :會員點數紀錄
 
     員工->>UI: 選擇優惠券或點數折抵
-    UI->>C: 套用優惠(優惠券ID／點數)
-    C->>CP: 驗證使用條件()
-    CP-->>C: 驗證結果
-    C->>M: 檢查點數餘額()
-    M-->>C: 餘額
-    C->>O: 重新計算應付金額(折扣)
-    O-->>C: 折扣後應付金額
+    UI->>C: 套用會員優惠(訂單ID, 會員ID)
+    C->>O: 查詢訂單(訂單ID)
+    O-->>C: 訂單資料
+
+    alt 使用優惠券
+        C->>CP: 判斷優惠券有效(日期)
+        CP-->>C: 有效／已失效
+        C->>CP: 檢查使用條件(訂單)
+        CP-->>C: 符合／不符使用條件
+    else 使用點數折抵
+        C->>P: 計算有效點數(日期)
+        P-->>C: 可用點數
+    end
+
+    C->>CH: 計算折扣(優惠資料)
+    CH-->>C: 折扣金額
+    C->>CH: 計算應付金額()
+    CH-->>C: 折扣後應付金額
     C-->>UI: 顯示折扣後應付金額
     UI-->>員工: 顯示折扣後應付金額
 ```
@@ -2715,29 +2736,35 @@ sequenceDiagram
     autonumber
     actor 員工 as 員工
     participant UI as :結帳畫面
-    participant C as :結帳管理
+    participant C as :訂單結帳服務
     participant CH as :結帳紀錄
     participant PT as :付款交易
     participant GT as :金流交易
     participant TERM as :支付終端
 
     員工->>UI: 選擇付款方式、輸入實收金額、確認付款
-    UI->>C: 確認付款(付款方式, 實收金額)
-    C->>CH: 建立(訂單ID, 小計, 折扣, 應付金額, 實付金額)
-    CH-->>C: 結帳紀錄
-    C->>PT: 建立(結帳ID, 付款方式, 付款金額)
+    UI->>C: 提出付款申請(結帳ID, 付款方式)
+    C->>CH: 計算應付金額()
+    CH-->>C: 應付金額
+    C->>PT: <<create>> 付款交易(結帳ID, 付款方式, 付款金額)
     PT-->>C: 付款交易
 
     alt 非現金付款
-        C->>GT: 建立金流交易(付款交易ID)
+        C->>GT: <<create>> 金流交易(付款交易ID)
         GT->>TERM: 請求授權(付款金額)
         TERM-->>GT: 授權結果
-        GT-->>C: 授權成功
+        GT->>GT: 記錄授權結果(授權結果)
+        GT-->>C: 金流交易
+        C->>C: 處理付款回傳(交易結果)
+        C->>PT: 更新交易狀態(交易結果)
     else 現金付款
-        C->>PT: 記錄實收金額與找零()
+        C->>PT: 更新交易狀態(成功)
     end
 
-    C->>PT: 更新交易狀態(成功)
+    C->>PT: 判斷付款成功()
+    PT-->>C: 付款結果
+    C->>CH: 檢查付款完成(付款交易)
+    CH-->>C: 付款完成
     C-->>UI: 交易結果與結帳編號
     UI-->>員工: 顯示交易結果與結帳編號
 ```
@@ -2751,23 +2778,41 @@ sequenceDiagram
     autonumber
     actor 員工 as 員工
     participant UI as :結帳畫面
-    participant C as :結帳管理
+    participant C as :訂單結帳服務
     participant O as :訂單
-    participant M as :會員
+    participant T as :桌位
     participant CP as :優惠券
+    participant CR as :優惠券核銷紀錄
+    participant P as :會員點數紀錄
     participant PR as :付款憑證
 
-    C->>O: 更新狀態為「已結帳」()
-    O-->>C: 已釋出桌位
-    C->>CP: 核銷(訂單ID)
-    C->>M: 扣減點數(點數, 訂單ID)
-    C->>PR: 產生付款憑證(付款交易ID)
-    PR-->>C: 憑證
+    C->>O: 完成訂單()
+    O-->>C: 訂單狀態=已結帳
+    C->>T: 更新桌位狀態(可用)
+    T-->>C: 桌位狀態=可用
+
+    alt 使用優惠券
+        C->>CR: 檢查重複核銷(訂單ID)
+        CR-->>C: 檢查結果
+        C->>CR: 記錄核銷(訂單ID)
+        CR-->>C: 核銷紀錄
+        C->>CP: 標記已使用()
+        CP-->>C: 使用狀態=已使用
+    else 使用點數折抵
+        C->>P: <<create>> 會員點數紀錄(會員ID, 訂單ID, 異動類型=折抵, 點數數量)
+        P-->>C: 點數紀錄
+    end
+
+    C->>PR: <<create>> 付款憑證(付款交易ID, 憑證類型=收據)
+    PR-->>C: 付款憑證(憑證ID)
+    C->>PR: 記錄憑證資訊(開立時間)
+    PR-->>C: 憑證編號
 
     員工->>UI: 列印收據
     UI->>C: 列印收據()
-    C->>PR: 輸出收據與付款憑證()
-    PR-->>UI: 收據與付款憑證
+    C->>PR: 取得憑證資訊()
+    PR-->>C: 憑證資訊
+    C-->>UI: 收據與付款憑證
     UI-->>員工: 輸出收據與付款憑證
 ```
 
