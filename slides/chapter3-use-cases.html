@@ -1,166 +1,113 @@
-<section class="slide ch32-list">
-  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">75 筆使用案例如何編號</h2>
-  <div class="body">
-    <table aria-label="使用案例編號分類">
-      <thead><tr><th scope="col">編號</th><th scope="col">角色與適用範圍</th><th scope="col">案例數</th></tr></thead>
-      <tbody>
-        <tr><td>UC</td><td>店長、總部管理者、股東、供應商，或多角色共用</td><td>38</td></tr>
-        <tr><td>E</td><td>員工專用</td><td>18</td></tr>
-        <tr><td>C</td><td>客人相關，包含第三方金流平台確認支付</td><td>19</td></tr>
-      </tbody>
-    </table>
-    <p>表 3-6 逐筆列出功能模組、編號、角色、使用案例名稱與功能簡述。</p>
-  </div>
-</section>
-
-<section class="slide">
-  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">E13 建立訂單在清單中的位置</h2>
-  <div class="body">
-    <table aria-label="E13 在使用案例清單中的資料">
-      <thead><tr><th scope="col">功能模組</th><th scope="col">編號</th><th scope="col">角色</th><th scope="col">使用案例</th></tr></thead>
-      <tbody><tr><td>07 點餐與結帳管理</td><td>E13</td><td>員工</td><td>建立訂單</td></tr></tbody>
-    </table>
-    <p>員工為已入座的顧客選擇桌號與餐點、輸入數量，建立訂單並將出餐工作通知內場。</p>
-  </div>
-</section>
-
-<section class="slide ch32-modules">
+<section class="slide ch32">
   <style>
-    .slide.ch32-modules .card { padding: .9em 1em; }
-    .slide.ch32-modules ul { list-style: none; padding: 0; }
-    .slide.ch32-modules li { margin: .55em 0; }
-    .slide.ch32-modules li strong { color: var(--terracotta-deep); margin-right: .35em; }
-    .slide.ch32-uc { padding-block: 2.5%; }
-    .slide.ch32-uc h2 { margin-bottom: .6em; }
-    .slide.ch32-uc figure { width: 100%; gap: .35em; }
-    .slide.ch32-uc .uc07-diagram { display: block; width: 100%; flex: 1; min-height: 0; }
-    .slide.ch32-list th:nth-child(2), .slide.ch32-list td:nth-child(2) { text-align: left; }
-    .slide.ch32-detail { padding-block: 3%; }
-    .slide.ch32-detail h2 { margin-bottom: .65em; }
-    .slide.ch32-detail table { line-height: 1.4; }
-    .slide.ch32-detail th, .slide.ch32-detail td { text-align: left; padding: .45em .7em; }
-    .slide.ch32-detail td:first-child { width: 34%; }
-    .uc07-diagram text { font-family: var(--font-sans); font-size: 21px; fill: var(--ink); }
+    .slide.ch32-list { padding-block: 3%; }
+    .ch32-list h2 { margin-bottom: .65em; }
+    .ch32-list th, .ch32-list td { text-align: left; padding: .45em .6em; }
+    .ch32-list td:first-child { font: inherit; }
+    .ch32-list td:not(:last-child) { white-space: nowrap; }
   </style>
-  <h2 data-kicker="3-2 使用案例 · 3-2-2 使用案例圖">九個功能模組</h2>
+  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">使用案例編號如何對應角色？</h2>
   <div class="body">
     <div class="cols-3">
-      <div class="card"><ul>
-          <li><strong>01</strong> 員工、出勤與薪資管理</li>
-          <li><strong>02</strong> 菜單管理</li>
-          <li><strong>03</strong> 排班管理</li>
-        </ul></div>
-      <div class="card"><ul>
-          <li><strong>04</strong> 滿意度問卷與回饋管理</li>
-          <li><strong>05</strong> 庫存、備料與採購管理</li>
-          <li><strong>06</strong> 座位預約與候位管理</li>
-        </ul></div>
-      <div class="card"><ul>
-          <li><strong>07</strong> 點餐與結帳管理</li>
-          <li><strong>08</strong> 會員與優惠管理</li>
-          <li><strong>09</strong> 營運分析與股東報表</li>
-        </ul></div>
+      <div class="card"><h3>UC｜管理與共用</h3><p>店長、總部管理者、股東、供應商的作業，或由多個角色共用的作業。</p></div>
+      <div class="card"><h3>E｜員工作業</h3><p>員工在門市執行的作業，例如為顧客建立訂單（E13）。</p></div>
+      <div class="card"><h3>C｜客人作業</h3><p>客人自行辦理的作業，例如建立網路訂單（C09）。線上支付的金流確認也歸在這一類。</p></div>
     </div>
-    <p>使用案例圖依九個功能模組繪製。接著以 07「點餐與結帳管理」說明角色與使用案例的關係。</p>
+    <p>字母代表角色類型，後面的數字依功能模組順序編排。以模組 07「點餐與結帳管理」為例，列表包含 E13–E16 與 C09–C15。</p>
   </div>
 </section>
 
-<section class="slide ch32-uc">
-  <h2 data-kicker="3-2 使用案例 · 3-2-2 使用案例圖">07 點餐與結帳管理</h2>
-  <div class="body figure">
-    <figure>
-      <svg class="uc07-diagram" viewBox="0 0 1100 444" role="img" aria-labelledby="uc07-title uc07-desc">
-        <title id="uc07-title">07 點餐與結帳管理使用案例圖</title>
-        <desc id="uc07-desc">員工可建立、查詢及修改訂單與協助結帳。客人可建立網路訂單、查詢及修改個人訂單、查詢結帳金額、查詢付款紀錄與提出線上支付申請。第三方金流平台確認線上支付申請。</desc>
-        <rect x="123" y="8" width="817" height="400" rx="4" fill="var(--paper)" stroke="var(--ink-3)" stroke-width="1.6"/>
-        <text x="145" y="37" fill="var(--ink-2)" font-weight="700">餐廳管理資訊系統</text>
-        <path d="M80 157 L200 76" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M80 157 L200 125" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M80 157 L200 174" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M80 157 L200 223" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 76" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 125" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 174" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 223" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 272" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 195 L886 321" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <path d="M978 367 L886 370" fill="none" stroke="var(--ink-2)" stroke-width="1.5"/>
-        <ellipse cx="353" cy="76" rx="153" ry="18.5" fill="var(--terracotta-soft)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="353" y="76" text-anchor="middle" dominant-baseline="central">E13 建立訂單</text>
-        <ellipse cx="353" cy="125" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="353" y="125" text-anchor="middle" dominant-baseline="central">E14 查詢訂單</text>
-        <ellipse cx="353" cy="174" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="353" y="174" text-anchor="middle" dominant-baseline="central">E15 修改訂單</text>
-        <ellipse cx="353" cy="223" rx="153" ry="18.5" fill="var(--terracotta-soft)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="353" y="223" text-anchor="middle" dominant-baseline="central">E16 協助顧客結帳</text>
-        <ellipse cx="733" cy="76" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="76" text-anchor="middle" dominant-baseline="central">C09 建立網路訂單</text>
-        <ellipse cx="733" cy="125" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="125" text-anchor="middle" dominant-baseline="central">C10 查詢個人訂單</text>
-        <ellipse cx="733" cy="174" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="174" text-anchor="middle" dominant-baseline="central">C11 修改訂單</text>
-        <ellipse cx="733" cy="223" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="223" text-anchor="middle" dominant-baseline="central">C12 查詢結帳金額</text>
-        <ellipse cx="733" cy="272" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="272" text-anchor="middle" dominant-baseline="central">C15 查詢付款紀錄</text>
-        <ellipse cx="733" cy="321" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="321" text-anchor="middle" dominant-baseline="central">C13 提出線上支付申請</text>
-        <ellipse cx="733" cy="370" rx="153" ry="18.5" fill="var(--paper-2)" stroke="var(--ink-3)" stroke-width="1.4"/>
-        <text x="733" y="370" text-anchor="middle" dominant-baseline="central">C14 確認線上支付申請</text>
-        <g transform="translate(58 162)">
-          <circle cx="0" cy="-22" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M0 -14 V10 M-22 -5 H22 M0 10 l-13 17 M0 10 l13 17"
-                fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-          <text y="49" text-anchor="middle">員工</text>
-        </g>
-        <g transform="translate(1000 200)">
-          <circle cx="0" cy="-22" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M0 -14 V10 M-22 -5 H22 M0 10 l-13 17 M0 10 l13 17"
-                fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-          <text y="49" text-anchor="middle">客人</text>
-        </g>
-        <g transform="translate(1000 372)">
-          <circle cx="0" cy="-22" r="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M0 -14 V10 M-22 -5 H22 M0 10 l-13 17 M0 10 l13 17"
-                fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-          <text y="65" text-anchor="middle">第三方金流平台</text>
-        </g>
-      </svg>
-      <figcaption>員工的 E13「建立訂單」與 E16「協助顧客結帳」另有詳細使用案例描述。</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="slide">
-  <h2 data-kicker="3-2 使用案例 · 3-2-3 使用案例詳細描述">兩份使用案例詳細描述</h2>
+<section class="slide ch32 ch32-list">
+  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">07 點餐與結帳管理｜員工使用案例</h2>
   <div class="body">
-    <div class="cols-2">
-      <div class="card accent">
-        <h3>E13 建立訂單</h3>
-        <p>員工為已入座的顧客點餐，確認後由系統建立訂單、明細及出餐工作。</p>
-      </div>
-      <div class="card">
-        <h3>E16 協助顧客結帳</h3>
-        <p>員工查詢應付金額，依顧客需求套用會員折抵，再完成付款與收據輸出。</p>
-      </div>
-    </div>
-    <p>詳細描述記錄觸發事件、前後條件、員工與系統的主流程，以及發生例外時如何處理。</p>
-  </div>
-</section>
-
-<section class="slide ch32-detail">
-  <h2 data-kicker="3-2 使用案例 · 3-2-3 使用案例詳細描述">E13 建立訂單的主流程與例外</h2>
-  <div class="body">
-    <p>顧客入座後要求點餐，員工選擇「新增訂單」。本店菜單須已設定，且至少有一項餐點供應中。</p>
-    <table aria-label="E13 員工操作與系統回應">
-      <thead><tr><th scope="col">員工操作</th><th scope="col">系統回應</th></tr></thead>
+    <table aria-label="07 點餐與結帳管理｜員工使用案例">
+      <thead><tr><th scope="col">功能模組</th><th scope="col">編號</th><th scope="col">角色</th><th scope="col">使用案例名稱</th><th scope="col">功能簡述</th></tr></thead>
       <tbody>
-        <tr><td>選擇桌號</td><td>確認桌位有效且已入座，顯示本店供應中的菜單。</td></tr>
-        <tr><td>加入餐點、數量和客製需求</td><td>檢查供應狀態與數量，依有效單價更新明細與小計。</td></tr>
-        <tr><td>選擇「確認送出」</td><td>顯示桌號、餐點、數量、客製需求及總金額。</td></tr>
-        <tr><td>確認訂單內容無誤</td><td>儲存訂單與明細，標記「已送出」，逐筆建立出餐工作、傳送至內場並回傳訂單編號。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>E13</td><td>員工</td><td>建立訂單</td><td>協助顧客選擇餐點、數量及桌號，建立訂單並傳送至內場。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>E14</td><td>員工</td><td>查詢訂單</td><td>查詢顧客訂單內容與處理狀態。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>E15</td><td>員工</td><td>修改訂單</td><td>依狀態限制協助加點或修改訂單。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>E16</td><td>員工</td><td>協助顧客結帳</td><td>查詢應付金額、套用會員權益、協助付款並記錄結帳結果。</td></tr>
       </tbody>
     </table>
-    <p><strong>例外</strong>　若傳送至內場失敗，系統保留訂單，員工可重新傳送或通知內場。</p>
+  </div>
+</section>
+
+<section class="slide ch32 ch32-list">
+  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">07 點餐與結帳管理｜客人與金流平台使用案例</h2>
+  <div class="body">
+    <table aria-label="07 點餐與結帳管理｜客人與金流平台使用案例">
+      <thead><tr><th scope="col">功能模組</th><th scope="col">編號</th><th scope="col">角色</th><th scope="col">使用案例名稱</th><th scope="col">功能簡述</th></tr></thead>
+      <tbody>
+        <tr><td>07 點餐與結帳管理</td><td>C09</td><td>客人</td><td>建立網路訂單</td><td>自主選擇餐點與數量，確認後送出網路訂單。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C10</td><td>客人</td><td>查詢個人訂單</td><td>查看個人訂單內容及處理狀態。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C11</td><td>客人</td><td>修改訂單</td><td>依訂單狀態加點或修改餐點。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C12</td><td>客人</td><td>查詢結帳金額</td><td>查看應付金額、折扣與結帳明細。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C13</td><td>客人</td><td>提出線上支付申請</td><td>選擇支付方式並提出線上支付申請。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C14</td><td>第三方金流平台</td><td>確認線上支付申請</td><td>授權並確認付款結果，回傳交易成功或失敗。</td></tr>
+        <tr><td>07 點餐與結帳管理</td><td>C15</td><td>客人</td><td>查詢付款紀錄</td><td>查詢本人付款狀態、歷史交易及付款憑證。</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide ch32 ch32-modules">
+  <style>
+    .ch32-modules .cols-3 { align-content: start; gap: .75em; }
+    .ch32-modules .card { padding: .65em .85em; font-weight: 600; }
+    .ch32-modules .module-id { color: var(--terracotta-deep); margin-right: .35em; font-variant-numeric: tabular-nums; }
+    .slide.ch32-uc { padding-block: 2%; }
+    .slide.ch32-uc h2 { margin-bottom: .6em; }
+    .ch32-uc .diagram-link { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+    .ch32-uc img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .slide.ch32-detail { padding-block: 3.2%; }
+    .ch32-detail h2 { margin-bottom: .65em; }
+    .ch32-detail .cols-2 { grid-template-columns: 1.35fr 1fr; align-content: start; gap: .9em; }
+    .ch32-detail .card { padding: .7em .85em; }
+    .ch32-detail ol li { margin: .25em 0; }
+  </style>
+  <h2 data-kicker="3-2 使用案例 · 3-2-1 使用案例列表">餐廳作業分為九個模組</h2>
+  <div class="body">
+    <div class="cols-3" aria-label="使用案例的九個功能模組">
+      <div class="card"><span class="module-id">01</span> 員工、出勤與薪資管理</div>
+      <div class="card"><span class="module-id">02</span> 菜單管理</div>
+      <div class="card"><span class="module-id">03</span> 排班管理</div>
+      <div class="card"><span class="module-id">04</span> 滿意度問卷與回饋管理</div>
+      <div class="card"><span class="module-id">05</span> 庫存、備料與採購管理</div>
+      <div class="card"><span class="module-id">06</span> 座位預約與候位管理</div>
+      <div class="card accent"><span class="module-id">07</span> 點餐與結帳管理</div>
+      <div class="card"><span class="module-id">08</span> 會員與優惠管理</div>
+      <div class="card"><span class="module-id">09</span> 營運分析與股東報表</div>
+    </div>
+    <p>以 07「點餐與結帳管理」為例，說明員工、客人與第三方金流平台各自執行的作業。</p>
+  </div>
+</section>
+
+<section class="slide ch32 ch32-uc">
+  <h2 data-kicker="3-2 使用案例 · 3-2-2 使用案例圖">07 點餐與結帳管理</h2>
+  <div class="body figure">
+    <a class="diagram-link" href="img/uc07-order-checkout.png" target="_blank" rel="noopener" aria-label="另開 07 使用案例原圖">
+      <img src="img/uc07-order-checkout.png" alt="07 點餐與結帳管理使用案例原圖，顯示員工、客人與第三方金流平台各自對應的案例">
+    </a>
+  </div>
+</section>
+
+<section class="slide ch32 ch32-detail">
+  <h2 data-kicker="3-2 使用案例 · 3-2-3 使用案例詳細描述">從建立訂單到結帳</h2>
+  <div class="body cols-2">
+    <div class="card accent">
+      <h3>E13 建立訂單</h3>
+      <p>顧客入座後，員工為該桌建立內用訂單。</p>
+      <ol>
+        <li>選桌後，系統顯示供應中的餐點。</li>
+        <li>加入餐點、數量與客製需求，系統計算小計。</li>
+        <li>員工核對摘要，系統儲存訂單並把出餐工作傳至內場。</li>
+      </ol>
+      <p class="note">傳送失敗時，系統保留訂單，員工可重傳或通知內場。</p>
+    </div>
+    <div class="card">
+      <h3>E16 協助顧客結帳</h3>
+      <p>員工查詢應付金額，依需要套用會員折抵，完成付款後輸出收據。</p>
+    </div>
+    <p class="note span-2">接著從訂單與付款切入，說明系統需要哪些資料，以及畫面、服務與資料物件如何互動。</p>
   </div>
 </section>
