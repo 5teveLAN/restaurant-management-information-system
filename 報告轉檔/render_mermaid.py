@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MMDC = ROOT / "tools" / "node_modules" / ".bin" / "mmdc"
+MERMAID13_RENDERER = ROOT / "tools" / "render_mermaid13.cjs"
 PUPPETEER_CONFIG = ROOT / "tools" / "puppeteer-config.json"
 MERMAID_CONFIG = ROOT / "tools" / "mermaid-config.json"
 # mermaid PNG 的輸出資料夾（在報告轉檔/ 底下，不管 md 放在哪都放這裡）
@@ -34,6 +35,46 @@ FM_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 # 區塊第一行有 `%% swimlane` 時改走 render_swimlane.py（雙泳道直式活動圖，版型同 E16 原圖）
 SWIMLANE_RE = re.compile(r"^[ \t]*%%[ \t]*swimlane\b", re.M)
 SWIMLANE_SCALE = 2
+
+# sequenceDiagram 改走 mermaid 13（mmdc 12.2.0 內建的 mermaid 12 不支援標籤裡的 <u>...</u>）
+SEQUENCE_RE = re.compile(r"^[ \t]*sequenceDiagram\b", re.M)
+MERMAID13_SCALE = 3
+# participant / actor 宣告：participant ID as 顯示名稱
+PARTICIPANT_RE = re.compile(r"^(\s*)(participant|actor)(\s+)([^\s@{]+)(\s+as\s+)(.+?)\s*$")
+
+
+def _underline_sequence_instances(code: str) -> str:
+    """把 sequence 圖的物件實例 lifeline 自動加上 UML 底線。
+
+    UML 慣例：`:類別` 或 `物件:類別` 這種實例名稱要加底線（`actor 員工` 這種角色名稱不加）。
+    標籤裡已經有 `<u>` 或 HTML 標籤就不重複包；訊息、note 的其他文字不自動加底線，
+    需要時在 mermaid 原始碼自己寫 `<u>...</u>`。
+    """
+    out = []
+    for line in code.splitlines():
+        m = PARTICIPANT_RE.match(line)
+        if m:
+            indent, kind, sp, pid, as_kw, label = m.groups()
+            bare = label.strip().strip('"')
+            is_instance = bare.startswith(":") or bool(
+                re.match(r"^[^\s:：]+:[^\s:]", bare)
+            )
+            if is_instance and "<u>" not in label and "<" not in label:
+                label = f"<u>{label}</u>"
+            line = f"{indent}{kind}{sp}{pid}{as_kw}{label}"
+        out.append(line)
+    return "\n".join(out) + "\n"
+
+
+def _mermaid13_version() -> str:
+    """tools/node_modules/mermaid（v13）版本，進 sequence 圖的快取 key。"""
+    try:
+        import json
+
+        pkg = ROOT / "tools" / "node_modules" / "mermaid" / "package.json"
+        return json.loads(pkg.read_text(encoding="utf-8")).get("version", "")
+    except (OSError, ValueError):
+        return ""
 
 
 def parse_frontmatter(md: str) -> dict:
@@ -173,14 +214,19 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
         cfg = ""
     ver = _mmdc_version()
     swimlane = bool(SWIMLANE_RE.search(code))
-    key = _cache_key(code, cfg, ver, tag="swimlane" if swimlane else "")
+    sequence = bool(SEQUENCE_RE.search(code))
+    if sequence:
+        ver = f"{ver}|mermaid13:{_mermaid13_version()}"
+    tag = "swimlane" if swimlane else ("sequence-mermaid13" if sequence else "")
+    key = _cache_key(code, cfg, ver, tag=tag)
     png = outdir / f"mermaid_{key}.png"
     if png.is_file() and png.stat().st_size > 0:
         print(f"mermaid: 重用快取 {png.name}")
         return png
     # 向後相容：舊版 key 只算區塊內容（沒有 config/版本），
     # 若舊檔名的 PNG 還在且新 key 不存在，直接改名沿用，不必重畫。
-    if not swimlane:
+    # sequence 不沿用（舊版是 mmdc 12 畫的，沒有底線，要重畫）。
+    if not swimlane and not sequence:
         old_key = hashlib.sha1(code.encode("utf-8")).hexdigest()[:10]
         old_png = outdir / f"mermaid_{old_key}.png"
         if old_png.is_file() and old_png.stat().st_size > 0:
@@ -199,6 +245,32 @@ def render(code: str, outdir: Path = MERMAID_DIR) -> Path:
             sys.exit(f"swimlane 渲染失敗（{exc}）:\n{code}")
         tmp_png.replace(png)
         print(f"mermaid: 輸出 {png.name}（swimlane）")
+        return png
+    if sequence:
+        # sequenceDiagram：改用 mermaid 13（支援 participant/訊息/note 標籤裡的 <u> 底線），
+        # 並把 `:類別` 這種實例 lifeline 依 UML 慣例自動加底線。
+        if not MERMAID13_RENDERER.is_file():
+            sys.exit(f"找不到 {MERMAID13_RENDERER}")
+        with tempfile.TemporaryDirectory() as td:
+            mmd = Path(td) / "diagram.mmd"
+            mmd.write_text(_underline_sequence_instances(code), encoding="utf-8")
+            tmp_png = Path(td) / "out.png"
+            cmd = [
+                "node",
+                str(MERMAID13_RENDERER),
+                str(mmd),
+                str(tmp_png),
+                str(MERMAID_CONFIG),
+                str(PUPPETEER_CONFIG),
+                str(MERMAID13_SCALE),
+                "white",
+            ]
+            r = subprocess.run(cmd, capture_output=True, text=True)
+            if r.returncode != 0 or not tmp_png.is_file() or tmp_png.stat().st_size == 0:
+                sys.stderr.write(r.stdout + r.stderr)
+                sys.exit(f"mermaid 13（sequence）渲染失敗:\n{code}")
+            shutil.move(str(tmp_png), str(png))
+        print(f"mermaid: 輸出 {png.name}（sequence, mermaid 13）")
         return png
     if not MMDC.is_file():
         sys.exit(
