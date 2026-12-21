@@ -13,7 +13,7 @@
   <div class="kicker">3-3 · 物件導向設計</div>
   <h1>把需求化成<em>物件模型</em>。</h1>
   <div class="rule"></div>
-  <p class="subtitle">資料類別圖看「有哪些資料、彼此怎麼連」；循序圖看「誰呼叫誰、照什麼順序」。</p>
+  <p class="subtitle">資料類別圖看「有哪些資料、彼此怎麼連」；循序圖看「誰呼叫誰、照什麼順序」；狀態機圖看「物件有哪些狀態、怎麼轉移」。</p>
 </section>
 
 <section class="slide">
@@ -33,20 +33,19 @@
       <img src="chapter3_cdsd/cd_outline.svg" alt="餐廳管理資訊系統主要類別總覽（20 個資料類別、5 個服務類別）" style="max-width:100%;max-height:100%;width:auto;height:auto">
     </div>
     <div class="cols-2" style="gap:.8em;font-size:.72em;line-height:1.45">
-      <div class="card accent" style="padding:.6em 1em">
+      <div class="card" style="padding:.6em 1em">
         <h3 style="font-size:1.08em;margin-bottom:.2em">資料類別（白色）</h3>
         <ul class="tight">
           <li><strong>總店</strong>：分店、菜單、滿意度問卷、供應商</li>
           <li><strong>分店</strong>：員工、班表、桌位、預約、候位、庫存、採購</li>
-          <li>主線：桌位→訂單→訂單明細；結帳紀錄→付款交易（一對一）</li>
+          <li>實線＝包含（總店→分店、分店→員工、桌位→訂單）</li>
         </ul>
       </div>
-      <div class="card" style="padding:.6em 1em">
+      <div class="card accent" style="padding:.6em 1em">
         <h3 style="font-size:1.08em;margin-bottom:.2em">服務類別（橘色，虛線依賴）</h3>
         <ul class="tight">
           <li>排班、訂單結帳、預約候位、庫存採購、報表查詢（非資料表）</li>
-          <li>實線＝包含（總店→分店、分店→員工、桌位→訂單）</li>
-          <li>虛線＝參照（會員–預約、餐點品項–訂單明細、供應商–採購單）</li>
+          <li>Control，非原本的 Things</li>
         </ul>
       </div>
     </div>
@@ -54,40 +53,30 @@
 </section>
 
 <section class="slide">
-  <h2 data-kicker="3-3-1 資料類別圖 · 拆分">7 張模組圖，挑「訂單結帳」來講</h2>
-  <div class="body cols-2 wide-left">
-    <div>
-      <p class="tight"><strong>7 張拆分圖：</strong>組織人員排班、菜單餐點、訂單結帳、預約候位、會員問卷、庫存採購、報表稽核</p>
-      <p class="tight"><strong>訂單結帳：</strong>訂單包含明細，結帳後付款</p>
-      <ul class="tight">
-        <li>訂單（D030）包含訂單明細（D031）、異動紀錄（D032）、出餐工作（D033）</li>
-        <li>訂單一對一連到結帳紀錄（D034）</li>
-        <li>結帳紀錄包含付款交易（D035），再連到金流交易（D036）、付款憑證（D037）</li>
-        <li>訂單另有一對一 POS 交易（D038）</li>
-        <li>訂單結帳服務（S002）以虛線依賴：訂單、結帳紀錄、付款交易</li>
-      </ul>
+  <h2 data-kicker="3-3-1 資料類別圖 · 拆分">拆成小張：7 張模組圖，按需檢索</h2>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1em;align-content:center">
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">👥</div><div style="font-weight:600;margin-top:.3em">組織人員排班</div></div>
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">🍽️</div><div style="font-weight:600;margin-top:.3em">菜單餐點</div></div>
+      <div class="card accent" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">🧾</div><div style="font-weight:600;margin-top:.3em">訂單結帳</div></div>
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">📅</div><div style="font-weight:600;margin-top:.3em">預約候位</div></div>
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">📝</div><div style="font-weight:600;margin-top:.3em">會員問卷</div></div>
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">📦</div><div style="font-weight:600;margin-top:.3em">庫存採購</div></div>
+      <div class="card" style="text-align:center;padding:1em .6em"><div style="font-size:2em;line-height:1.1">📊</div><div style="font-weight:600;margin-top:.3em">報表稽核</div></div>
     </div>
-    <div class="figure">
-      <img src="chapter3_cdsd/mermaid.order-pay-cd.svg" alt="訂單與結帳管理設計類別圖">
-    </div>
+  </div>
+</section>
+
+<section class="slide" style="padding:0">
+  <div class="body figure" style="width:100%;height:100%">
+    <img src="chapter3_cdsd/mermaid.order-pay-cd.svg" alt="訂單與結帳管理設計類別圖" style="width:100%;height:100%;max-width:none;max-height:none;object-fit:contain">
   </div>
 </section>
 
 <section class="slide">
   <h2 data-kicker="3-3-1 資料類別圖 · 付款" style="margin-bottom:.5em">從訂單結帳模組擷取：訂單結帳服務、付款交易、金流交易</h2>
-  <div class="body" style="display:flex;flex-direction:column;gap:.5em">
-    <div class="figure" style="flex:1;min-height:0">
-      <img src="chapter3_cdsd/mermaid.pay-cd.svg" alt="訂單結帳服務、付款交易、金流交易設計類別圖" style="max-width:100%;max-height:100%;width:auto;height:auto">
-    </div>
-    <div style="font-size:.72em;line-height:1.45">
-      <h3 style="font-size:1.15em;margin-bottom:.15em">EBC 模式（Entity－Control－Boundary）</h3>
-      <ul class="tight">
-        <li><strong>E（Entity，實體）</strong>：資料物件，對應 class diagram 的資料類別（如結帳紀錄、付款交易、金流交易）</li>
-        <li><strong>C（Control，控制）</strong>：服務物件，負責協調流程（如訂單結帳服務 S002）</li>
-        <li><strong>B（Boundary，邊界）</strong>：畫面／UI，負責與員工、顧客互動</li>
-        <li>循序圖依此分工：員工 → 畫面（B）→ 控制器（C）→ 資料物件（E）→ 回應</li>
-      </ul>
-    </div>
+  <div class="body figure">
+    <img src="chapter3_cdsd/mermaid.pay-cd.svg" alt="訂單結帳服務、付款交易、金流交易設計類別圖">
   </div>
 </section>
 
@@ -108,7 +97,7 @@
         <li><strong>SD-1</strong> 查詢訂單</li>
         <li><strong>SD-2</strong> 識別會員並查詢權益</li>
         <li><strong>SD-3</strong> 套用優惠券／點數折抵</li>
-        <li><strong>SD-4</strong> 確認付款</li>
+        <li style="background:var(--terracotta-soft);border-radius:6px;padding:.15em .5em;margin-left:-.5em"><strong>SD-4</strong> 確認付款</li>
         <li><strong>SD-5</strong> 更新狀態、核銷與列印收據</li>
       </ul>
     </div>
@@ -117,13 +106,23 @@
 </section>
 
 <section class="slide">
-  <h2 data-kicker="3-3-2 循序圖 · 挑一個來講">E16 SD-4：確認付款（1/2）</h2>
+  <h2 data-kicker="3-3-2 循序圖 · 挑一個來講">EBC 模式（Entity－Control－Boundary）</h2>
+  <div class="body" style="display:flex;flex-direction:column;justify-content:center">
+    <ul style="font-size:1.25em;line-height:1.9;gap:.6em">
+      <li><strong>E（Entity，實體）</strong>：資料物件，對應 class diagram 的資料類別（如結帳紀錄、付款交易、金流交易）</li>
+      <li><strong>C（Control，控制）</strong>：服務物件，負責協調流程（如訂單結帳服務 S002）</li>
+      <li><strong>B（Boundary，邊界）</strong>：畫面／UI，負責與員工、顧客互動</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 data-kicker="3-3-2 循序圖 · 挑一個來講" style="margin-bottom:.5em">E16 SD-4：確認付款（1/2）</h2>
   <div class="body sd-stack">
-    <p class="note">先確認結帳紀錄與應付金額 → 建付款交易</p>
+    <p class="note" style="font-size:.92em">角色：<code>:結帳畫面</code> 是畫面（Boundary）；<code>:訂單結帳服務</code> 是服務（Control）；<code>:支付終端</code> 是外部實體（外部系統）</p>
     <div class="figure">
       <img src="chapter3_cdsd/mermaid.e16-sd4-1.svg" alt="E16 協助顧客結帳 SD-4 確認付款 循序圖（1/2）">
     </div>
-    <p class="note"><strong>畫面</strong>：:結帳畫面（Boundary）｜<strong>服務</strong>：:訂單結帳服務（Control）｜<strong>外部實體</strong>：:支付終端（外部系統）</p>
   </div>
 </section>
 

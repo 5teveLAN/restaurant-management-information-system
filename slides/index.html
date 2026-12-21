@@ -28,6 +28,7 @@
  * 1. 依 CHAPTERS 抓取各章 html 片段（../chapterN.html），依序插入 #stage。
  * 2. ?ch=1 或 #1 只看某一章。
  * 3. 鍵盤 ←/→/空白鍵/PageUp/PageDown 翻頁，Home/End 首尾，F 全螢幕。
+ * 4. 載入後自動在封面後插入「目錄」頁，並替每頁加上頁碼。
  */
 const CHAPTERS = [
   { id: "intro",    file: "intro.html",    title: "開場" },
@@ -85,7 +86,56 @@ async function render() {
       再用瀏覽器開 <code>http://localhost:8000/</code>。</p></div>`;
     return;
   }
+
+  insertToc();
+  addPageNumbers();
   show(0);
+}
+
+/* 依各頁 h2 的 data-kicker 主段（「 · 」之前）分組，產生可點擊跳頁的目錄 */
+function insertToc() {
+  const entries = [];
+  slides.forEach((s, i) => {
+    const h2 = s.querySelector("h2[data-kicker]");
+    if (!h2) return;
+    const label = h2.getAttribute("data-kicker").split("·")[0].trim();
+    if (!label) return;
+    if (!entries.length || entries[entries.length - 1].label !== label) {
+      entries.push({ label, page: i + 2 }); // 封面後插入一頁目錄，頁碼順延 1
+    }
+  });
+  if (!entries.length) return;
+
+  const toc = document.createElement("section");
+  toc.className = "slide toc";
+  toc.innerHTML = `<h2 data-kicker="目錄">目錄</h2>
+    <div class="body"><div class="toc-grid">${entries.map(e =>
+      `<button type="button" class="toc-item" data-page="${e.page}">
+         <span class="toc-label">${e.label}</span>
+         <span class="toc-dots"></span>
+         <span class="toc-page">${e.page}</span>
+       </button>`).join("")}</div></div>`;
+  toc.querySelectorAll(".toc-item").forEach(b => {
+    b.onclick = () => show(Number(b.dataset.page) - 1);
+  });
+
+  const at = Math.min(1, slides.length);
+  stage.insertBefore(toc, slides[at] || null);
+  slides.splice(at, 0, toc);
+  chapterOf.splice(at, 0, "目錄");
+}
+
+/* 每頁右下角頁碼 */
+function addPageNumbers() {
+  slides.forEach((s, i) => {
+    let el = s.querySelector(".slide-page");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "slide-page";
+      s.appendChild(el);
+    }
+    el.textContent = i + 1;
+  });
 }
 
 function show(i) {

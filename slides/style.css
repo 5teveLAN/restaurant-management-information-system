@@ -334,3 +334,50 @@ html, body {
 .slide ul.tight { margin: .2em 0; }
 .slide ul.tight li { margin: .28em 0; }
 .slide .center { text-align: center; }
+
+/* ---------- 目錄與頁碼 ---------- */
+.slide .slide-page {
+  position: absolute;
+  right: 2.6%;
+  bottom: 2.2%;
+  padding: 0 .35em;
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: .68em;
+  font-weight: 500;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  line-height: 1.4;
+}
+.slide.toc .body { overflow: visible; }
+.slide .toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2em 2.6em;
+  align-content: start;
+  font-size: 1.1em;
+}
+.slide .toc-item {
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  width: 100%;
+  padding: .6em .2em;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+}
+.slide .toc-item:hover { color: var(--terracotta-deep); }
+.slide .toc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide .toc-dots { flex: 1; border-bottom: 1px dotted var(--border); min-width: 1em; transform: translateY(-.25em); }
+.slide .toc-page {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+  font-size: .85em;
+}
