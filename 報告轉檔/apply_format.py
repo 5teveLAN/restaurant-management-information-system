@@ -915,8 +915,9 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
         flags=re.S,
     )
     # 圖前的兩碼粗體小標（`08 會員與優惠管理`）→ FigureLabel，與下一張圖同頁
+    # 粗體小標可能是任意段落樣式（P5／P36 等）且字被包在 span 裡，不能只比 Text_20_body。
     xml = re.sub(
-        r'<text:p text:style-name="Text_20_body">([0-9]{2} [^<]*)</text:p>(\s*<text:p text:style-name="FigureHolder")',
+        r'<text:p text:style-name="[^"]+">\s*(?:<text:span[^>]*>)?([0-9]{2} [^<]+?)(?:</text:span>)?\s*</text:p>(\s*<text:p[^>]*text:style-name="FigureHolder")',
         r'<text:p text:style-name="FigureLabel">\1</text:p>\2',
         xml,
     )
@@ -958,6 +959,13 @@ def patch_content(xml, image_names, image_sizes=None, formulas=None):
         lambda m: m.group(0).replace(
             'text:style-name="Text_20_body"', 'text:style-name="LeftNoJustify"', 1
         ),
+        xml,
+    )
+    # 上面的粗體小標轉換可能改掉段落樣式，最後再套一次 FigureLabel，
+    # 確保使用案例圖的小標（01～09）都以 keep-with-next 綁住下一張圖。
+    xml = re.sub(
+        r'<text:p text:style-name="[^"]+">\s*(?:<text:span[^>]*>)?([0-9]{2} [^<]+?)(?:</text:span>)?\s*</text:p>(\s*<text:p[^>]*text:style-name="FigureHolder")',
+        r'<text:p text:style-name="FigureLabel">\1</text:p>\2',
         xml,
     )
 
