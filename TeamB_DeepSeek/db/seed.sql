@@ -1,0 +1,49 @@
+-- ============================================================
+-- 共用基礎種子資料（開發用）
+-- 角色權限範圍對應 uc 總表「角色與權限原則」
+-- ============================================================
+BEGIN;
+
+INSERT INTO head_office (head_office_name) VALUES ('總部');
+
+INSERT INTO branch (branch_name, branch_address, contact_phone) VALUES
+  ('台北信義店', '台北市信義區信義路五段 7 號', '02-2720-0001'),
+  ('台中公益店', '台中市西區公益路 100 號',     '04-2300-0002');
+
+INSERT INTO role (role_name, permission_scope) VALUES
+  ('總部管理者', 'ALL'),
+  ('店長',       'BRANCH'),
+  ('員工',       'SELF'),
+  ('客人',       'SELF'),
+  ('股東',       'OVERALL_READ'),
+  ('供應商',     'SUPPLIER');
+
+-- 兩個分店各一位店長、一位員工
+INSERT INTO employee (branch_id, name, contact_info, hired_at)
+SELECT b.branch_id, v.name, v.contact, v.hired_at
+FROM branch b
+CROSS JOIN (VALUES
+  ('王小明', '0912-000-001', DATE '2024-01-01'),
+  ('陳小華', '0912-000-002', DATE '2025-06-01')
+) AS v(name, contact, hired_at)
+WHERE b.branch_name = '台北信義店';
+
+INSERT INTO employee (branch_id, name, contact_info, hired_at)
+SELECT b.branch_id, v.name, v.contact, v.hired_at
+FROM branch b
+CROSS JOIN (VALUES
+  ('林小美', '0912-000-003', DATE '2024-03-01'),
+  ('張小強', '0912-000-004', DATE '2025-09-01')
+) AS v(name, contact, hired_at)
+WHERE b.branch_name = '台中公益店';
+
+-- 每位員工的第一位指派為店長（負責人自己），第二位為員工
+INSERT INTO employee_role (employee_id, role_id, branch_id, effective_date)
+SELECT e.employee_id, r.role_id, e.branch_id, e.hired_at
+FROM employee e
+JOIN role r ON r.role_name = CASE
+  WHEN e.name IN ('王小明', '林小美') THEN '店長'
+  ELSE '員工'
+END;
+
+COMMIT;
