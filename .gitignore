@@ -23,3 +23,9 @@
 !/.github/workflows/
 /.github/workflows/*
 !/.github/workflows/pages.yml
+
+!/app/
+node_modules/
+dist/
+.env
+!/.github/workflows/ci.yml
