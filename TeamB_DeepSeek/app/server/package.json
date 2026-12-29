@@ -1,0 +1,29 @@
+{
+  "name": "server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "共用基礎（總部、分店、員工、角色權限）",
+  "scripts": {
+    "dev": "node --watch src/main.ts",
+    "start": "node src/main.ts",
+    "migrate": "node scripts/migrate.ts",
+    "seed": "node scripts/seed.ts",
+    "test": "node --test tests/unit/*.test.ts tests/api/*.test.ts",
+    "test:bdd": "cucumber-js",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0",
+    "redis": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^26.0.0",
+    "@types/pg": "^8.0.0",
+    "typescript": "^5.9.0"
+  }
+}
