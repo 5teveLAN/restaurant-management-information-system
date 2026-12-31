@@ -50,6 +50,6 @@ web/
 
 ## 架構與規則
 
-- 規格：[`TeamB_DeepSeek/01-架構與技術.md`](../TeamB_DeepSeek/01-架構與技術.md)、[`TeamB_DeepSeek/02-專案骨架與測試環境.md`](../TeamB_DeepSeek/02-專案骨架與測試環境.md)
+- 規格：[`TeamB_DeepSeek/01-架構與技術.md`](../01-架構與技術.md)、[`TeamB_DeepSeek/02-專案骨架與測試環境.md`](../02-專案骨架與測試環境.md)
 - 跨模組只能呼叫對方 `index.ts` 公開的函式，不可直接查對方的資料表。
 - TypeScript 由 Node.js 24 直接執行（不經編譯）；改完請跑 `npm run typecheck`。

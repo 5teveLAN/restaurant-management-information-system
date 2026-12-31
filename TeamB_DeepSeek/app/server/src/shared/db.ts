@@ -11,3 +11,21 @@ export function createPool(
 ): pg.Pool {
   return new pg.Pool({ connectionString: databaseUrl });
 }
+
+export type Queryable = pg.Pool | pg.PoolClient;
+
+/** 在同一個交易內執行，任何錯誤都整筆回復 */
+export async function withTransaction<T>(pool: pg.Pool, work: (client: pg.PoolClient) => Promise<T>): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await work(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}

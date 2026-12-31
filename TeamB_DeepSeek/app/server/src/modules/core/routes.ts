@@ -1,12 +1,7 @@
 import express, { type Request, type Response, type Router } from 'express';
-import { ServiceError, type Actor, type EmployeeService } from './service.ts';
+import { ServiceError, type EmployeeService } from './service.ts';
 import type { Repository } from './repository.ts';
-
-declare module 'express-serve-static-core' {
-  interface Request {
-    actor?: Actor;
-  }
-}
+import { authenticate } from './auth.ts';
 
 function sendError(res: Response, err: unknown) {
   if (err instanceof ServiceError) {
@@ -23,26 +18,7 @@ function sendError(res: Response, err: unknown) {
 export function createEmployeeRouter(service: EmployeeService, repo: Repository): Router {
   const router = express.Router();
 
-  router.use(async (req, res, next) => {
-    try {
-      const employeeId = req.header('x-employee-id');
-      if (!employeeId) {
-        return res.status(401).json({ error: '缺少操作者身分（x-employee-id）' });
-      }
-      const employee = await repo.getEmployee(Number(employeeId));
-      if (!employee) {
-        return res.status(401).json({ error: '查無操作者員工資料' });
-      }
-      req.actor = {
-        employeeId: employee.employeeId,
-        branchId: employee.branchId,
-        roles: await repo.listEmployeeRoles(employee.employeeId),
-      };
-      next();
-    } catch (err) {
-      next(err);
-    }
-  });
+  router.use(authenticate(repo));
 
   // UC01 查詢員工資料
   router.get('/', async (req: Request, res: Response) => {

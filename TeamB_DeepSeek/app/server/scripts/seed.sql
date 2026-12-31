@@ -46,4 +46,21 @@ JOIN role r ON r.role_name = CASE
   ELSE '員工'
 END;
 
+-- 菜單與桌位（點餐結帳開發用）
+WITH items AS (
+  INSERT INTO menu_item (item_name) VALUES ('牛肉麵'), ('滷肉飯'), ('酸梅湯')
+  RETURNING menu_item_id, item_name
+), prices AS (
+  INSERT INTO price_record (menu_item_id, price)
+  SELECT menu_item_id, CASE item_name WHEN '牛肉麵' THEN 180 WHEN '滷肉飯' THEN 60 ELSE 40 END FROM items
+)
+INSERT INTO branch_item_availability (branch_id, menu_item_id, availability_status)
+SELECT b.branch_id, i.menu_item_id, CASE i.item_name WHEN '酸梅湯' THEN 'SUSPENDED' ELSE 'AVAILABLE' END
+FROM branch b CROSS JOIN items i;
+
+INSERT INTO dining_table (branch_id, table_number, capacity, table_status)
+SELECT b.branch_id, v.number, 4, v.status
+FROM branch b
+CROSS JOIN (VALUES ('A1', 'OCCUPIED'), ('A2', 'OCCUPIED'), ('B1', 'AVAILABLE')) AS v(number, status);
+
 COMMIT;

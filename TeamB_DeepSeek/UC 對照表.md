@@ -1,19 +1,20 @@
 # UC 對照表
 
-這份表依 [[uc 總表]] 的 9 個模組、75 個使用案例建立，用來追蹤每個案例的「功能／程式／測試／負責人／狀態」，分工與時程依 [[PLAN]]。編號、名稱與角色皆以 [[uc 總表]] 為準；「負責人」依 [[PLAN]] 的分工規則填寫，「進度」「程式」「測試」欄先統一填「未開始」，之後邊做邊更新。
+這份表依 [[uc 總表]] 的 9 個模組、78 個使用案例建立，用來追蹤每個案例的「功能／程式／測試／負責人／狀態」，分工與時程依 [[PLAN]]。編號、名稱與角色皆以 [[uc 總表]] 為準；「負責人」依 [[PLAN]] 的分工規則填寫，「進度」「程式」「測試」欄先統一填「未開始」，之後邊做邊更新。
 
 ## 01 員工、出勤與薪資管理
 
 | 編號 | 模組 | Use Case 名稱 | 角色 | 負責人 | 進度 | 程式 | 測試 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| UC01 | 01 員工、出勤與薪資管理 | 查詢員工資料 | 店長 | 一起 | 後端完成 | TeamB_DeepSeek/src/services/employeeService.js（listEmployees、getEmployee）、src/routes/employeeRoutes.js | TeamB_DeepSeek/test/employeeService.test.js、test/api.test.js |
-| UC02 | 01 員工、出勤與薪資管理 | 編輯員工資料 | 店長 | 一起 | 後端完成 | TeamB_DeepSeek/src/services/employeeService.js（createEmployee、updateEmployee、deactivateEmployee）、src/routes/employeeRoutes.js | TeamB_DeepSeek/test/employeeService.test.js、test/api.test.js |
+| UC01 | 01 員工、出勤與薪資管理 | 查詢員工資料 | 店長 | 一起 | 後端完成 | app/server/src/modules/core/service.ts（listEmployees、getEmployee）、routes.ts | app/server/tests/unit/employeeService.test.ts、tests/api/api.test.ts |
+| UC02 | 01 員工、出勤與薪資管理 | 編輯員工資料 | 店長 | 一起 | 後端完成 | app/server/src/modules/core/service.ts（createEmployee、updateEmployee、deactivateEmployee）、routes.ts | app/server/tests/unit/employeeService.test.ts、tests/api/api.test.ts |
 | UC03 | 01 員工、出勤與薪資管理 | 查詢員工出勤紀錄 | 店長 | A | 未開始 | | |
 | UC04 | 01 員工、出勤與薪資管理 | 審核員工出勤紀錄 | 店長 | A | 未開始 | | |
 | E01 | 01 員工、出勤與薪資管理 | 上下班打卡 | 員工 | A | 未開始 | | |
 | E02 | 01 員工、出勤與薪資管理 | 查詢個人出勤紀錄 | 員工 | A | 未開始 | | |
 | E03 | 01 員工、出勤與薪資管理 | 申請出勤紀錄補登 | 員工 | A | 未開始 | | |
 | E04 | 01 員工、出勤與薪資管理 | 查詢個人薪資明細 | 員工 | A | 未開始 | | |
+| UC39 | 01 員工、出勤與薪資管理 | 登入與登出系統 | 所有登入角色 | 一起 | 未開始 | | app/server/tests/features/core/UC39_登入與登出.feature |
 
 ## 02 菜單管理
 
@@ -90,17 +91,19 @@
 
 | 編號 | 模組 | Use Case 名稱 | 角色 | 負責人 | 進度 | 程式 | 測試 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| E13 | 07 點餐與結帳管理 | 建立訂單 | 員工 | 一起 | 未開始 | | |
-| E14 | 07 點餐與結帳管理 | 查詢訂單 | 員工 | 一起 | 未開始 | | |
-| E15 | 07 點餐與結帳管理 | 修改訂單 | 員工 | 一起 | 未開始 | | |
-| E16 | 07 點餐與結帳管理 | 協助顧客結帳 | 員工 | 一起 | 未開始 | | |
-| C09 | 07 點餐與結帳管理 | 建立網路訂單 | 客人 | 一起 | 未開始 | | |
-| C10 | 07 點餐與結帳管理 | 查詢個人訂單 | 客人 | 一起 | 未開始 | | |
-| C11 | 07 點餐與結帳管理 | 修改訂單 | 客人 | 一起 | 未開始 | | |
-| C12 | 07 點餐與結帳管理 | 查詢結帳金額 | 客人 | 一起 | 未開始 | | |
-| C13 | 07 點餐與結帳管理 | 提出線上支付申請 | 客人 | 一起 | 未開始 | | |
-| C14 | 07 點餐與結帳管理 | 確認線上支付申請 | 第三方金流平台 | 一起 | 未開始 | | |
-| C15 | 07 點餐與結帳管理 | 查詢付款紀錄 | 客人 | 一起 | 未開始 | | |
+| E13 | 07 點餐與結帳管理 | 建立訂單 | 員工 | 一起 | 未開始 | | app/server/tests/features/order/E13_建立訂單.feature |
+| E14 | 07 點餐與結帳管理 | 查詢訂單 | 員工 | 一起 | 未開始 | | app/server/tests/features/order/E14_查詢訂單.feature |
+| E15 | 07 點餐與結帳管理 | 修改訂單 | 員工 | 一起 | 未開始 | | app/server/tests/features/order/E15_修改訂單.feature |
+| E16 | 07 點餐與結帳管理 | 協助顧客結帳 | 員工 | 一起 | 未開始 | | app/server/tests/features/order/E16_協助顧客結帳.feature |
+| C09 | 07 點餐與結帳管理 | 建立網路訂單 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C09_建立網路訂單.feature |
+| C10 | 07 點餐與結帳管理 | 查詢個人訂單 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C10_查詢個人訂單.feature |
+| C11 | 07 點餐與結帳管理 | 修改訂單 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C11_修改訂單.feature |
+| C12 | 07 點餐與結帳管理 | 查詢結帳金額 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C12_查詢結帳金額.feature |
+| C13 | 07 點餐與結帳管理 | 提出線上支付申請 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C13_提出線上支付申請.feature |
+| C14 | 07 點餐與結帳管理 | 確認線上支付申請 | 第三方金流平台 | 一起 | 未開始 | | app/server/tests/features/order/C14_確認線上支付申請.feature |
+| C15 | 07 點餐與結帳管理 | 查詢付款紀錄 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C15_查詢付款紀錄.feature |
+| E19 | 07 點餐與結帳管理 | 取消訂單 | 員工 | 一起 | 未開始 | | app/server/tests/features/order/E19_取消訂單.feature |
+| C20 | 07 點餐與結帳管理 | 取消訂單 | 客人 | 一起 | 未開始 | | app/server/tests/features/order/C20_取消訂單.feature |
 
 > [!note] 核心 BDD
 > E13 建立訂單、E16 協助顧客結帳 為核心 BDD 情境（由團隊一起起草與審核）。
@@ -134,6 +137,6 @@
 | --- | --- |
 | A | 27 |
 | B | 31 |
-| 一起 | 13 |
+| 一起 | 16 |
 | 各半 | 4 |
-| 合計 | 75 |
+| 合計 | 78 |

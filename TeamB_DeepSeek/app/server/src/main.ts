@@ -41,7 +41,7 @@ async function health(): Promise<HealthStatus> {
   return { api: 'ok', db, redis: cache };
 }
 
-const app = createApp({ repo, service, health });
+const app = createApp({ repo, service, health, db: pool });
 
 const port = Number(process.env.PORT ?? 3000);
 app.listen(port, () => {

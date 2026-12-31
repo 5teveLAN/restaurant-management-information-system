@@ -7,6 +7,7 @@ export type {
   EmployeeService,
 } from './service.ts';
 export { createEmployeeRouter } from './routes.ts';
+export { authenticate } from './auth.ts';
 export { createPgRepository, createMemoryRepository } from './repository.ts';
 export type { Repository, MemoryRepository, InsertEmployeeInput, ListEmployeesFilter } from './repository.ts';
 export { Branch } from './domain/Branch.ts';

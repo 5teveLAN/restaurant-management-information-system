@@ -1,9 +1,9 @@
 name: CI
 on:
   push:
-    paths: ["app/**", ".github/workflows/ci.yml"]
+    paths: ["TeamB_DeepSeek/app/**", ".github/workflows/ci.yml"]
   pull_request:
-    paths: ["app/**", ".github/workflows/ci.yml"]
+    paths: ["TeamB_DeepSeek/app/**", ".github/workflows/ci.yml"]
 permissions:
   contents: read
 jobs:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: app
+        working-directory: TeamB_DeepSeek/app
     services:
       postgres:
         image: postgres:17
@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: app/package-lock.json
+          cache-dependency-path: TeamB_DeepSeek/app/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

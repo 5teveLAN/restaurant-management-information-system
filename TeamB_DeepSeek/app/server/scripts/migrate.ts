@@ -11,7 +11,7 @@ try {
     await pool.query(sql);
     console.log(`已套用 migration：${file}`);
   }
-  console.log('資料表建立完成（head_office、branch、employee、role、employee_role）');
+  console.log('資料表建立完成');
 } finally {
   await pool.end();
 }
