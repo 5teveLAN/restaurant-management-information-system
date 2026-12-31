@@ -4,16 +4,16 @@
 
 ## 01 員工、出勤與薪資管理
 
-| 編號 | 模組 | Use Case 名稱 | 角色 | 負責人 | 進度 | 程式 | 測試 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| UC01 | 01 員工、出勤與薪資管理 | 查詢員工資料 | 店長 | 一起 | 後端完成 | TeamB_DeepSeek/src/services/employeeService.js（listEmployees、getEmployee）、src/routes/employeeRoutes.js | TeamB_DeepSeek/test/employeeService.test.js、test/api.test.js |
-| UC02 | 01 員工、出勤與薪資管理 | 編輯員工資料 | 店長 | 一起 | 後端完成 | TeamB_DeepSeek/src/services/employeeService.js（createEmployee、updateEmployee、deactivateEmployee）、src/routes/employeeRoutes.js | TeamB_DeepSeek/test/employeeService.test.js、test/api.test.js |
-| UC03 | 01 員工、出勤與薪資管理 | 查詢員工出勤紀錄 | 店長 | A | 未開始 | | |
-| UC04 | 01 員工、出勤與薪資管理 | 審核員工出勤紀錄 | 店長 | A | 未開始 | | |
-| E01 | 01 員工、出勤與薪資管理 | 上下班打卡 | 員工 | A | 未開始 | | |
-| E02 | 01 員工、出勤與薪資管理 | 查詢個人出勤紀錄 | 員工 | A | 未開始 | | |
-| E03 | 01 員工、出勤與薪資管理 | 申請出勤紀錄補登 | 員工 | A | 未開始 | | |
-| E04 | 01 員工、出勤與薪資管理 | 查詢個人薪資明細 | 員工 | A | 未開始 | | |
+| 編號   | 模組            | Use Case 名稱 | 角色  | 負責人 | 進度               | 程式                                                                                                 | 測試                                                                                                             |
+| ---- | ------------- | ----------- | --- | --- | ---------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| UC01 | 01 員工、出勤與薪資管理 | 查詢員工資料      | 店長  | 一起  | 後端完成、Gherkin 已驗證 | app/server/src/modules/core/service.ts（listEmployees、getEmployee）、routes.ts                        | app/server/tests/features/uc01-query-employee.feature、tests/unit/employeeService.test.ts、tests/api/api.test.ts |
+| UC02 | 01 員工、出勤與薪資管理 | 編輯員工資料      | 店長  | 一起  | 後端完成、Gherkin 已驗證 | app/server/src/modules/core/service.ts（createEmployee、updateEmployee、deactivateEmployee）、routes.ts | app/server/tests/features/uc02-edit-employee.feature、tests/unit/employeeService.test.ts、tests/api/api.test.ts  |
+| UC03 | 01 員工、出勤與薪資管理 | 查詢員工出勤紀錄    | 店長  | A   | 未開始              |                                                                                                    |                                                                                                                |
+| UC04 | 01 員工、出勤與薪資管理 | 審核員工出勤紀錄    | 店長  | A   | 未開始              |                                                                                                    |                                                                                                                |
+| E01  | 01 員工、出勤與薪資管理 | 上下班打卡       | 員工  | A   | 未開始              |                                                                                                    |                                                                                                                |
+| E02  | 01 員工、出勤與薪資管理 | 查詢個人出勤紀錄    | 員工  | A   | 未開始              |                                                                                                    |                                                                                                                |
+| E03  | 01 員工、出勤與薪資管理 | 申請出勤紀錄補登    | 員工  | A   | 未開始              |                                                                                                    |                                                                                                                |
+| E04  | 01 員工、出勤與薪資管理 | 查詢個人薪資明細    | 員工  | A   | 未開始              |                                                                                                    |                                                                                                                |
 
 ## 02 菜單管理
 
