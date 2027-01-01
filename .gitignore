@@ -1,8 +1,6 @@
 # Whitelist: track only the items below
 /*
 !/.gitignore
-!/1 SP/
-!/2 SA and SD/
 !/3 系統分析與設計/
 !/3 其他設計/
 !/4 AI 實作/
